@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IT DAY’Z Édition 12 — The Invisible Infrastructure: The Tech Behind Everyday Life | Tanger, Maroc</title>
-  <meta name="description" content="IT DAY’Z Édition 12 — The Invisible Infrastructure: The Tech Behind Everyday Life. Tanger, Maroc. Date et lieu exacts à venir." />
+  <title>IT DAY’Z Edition 12 — The Invisible Infrastructure: The Tech Behind Everyday Life | Tangier, Morocco</title>
+  <meta name="description" content="IT DAY’Z Edition 12 — The Invisible Infrastructure: The Tech Behind Everyday Life. Organized by Computer Science Club at ENSA Tanger, Université Abdelmalek Essaâdi." />
 
   <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,7 +36,6 @@
   </script>
 
   <style>
-    /* Grille architecturale et transitions */
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background-color: #f8fafc;
@@ -103,65 +102,65 @@
 <body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
 
   <!-- =====================================================================
-       BARRE DE NAVIGATION FIXE
+       STICKY NAVIGATION BAR
        ===================================================================== -->
   <nav class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-white/10 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Logo / Marque -->
+      <!-- Logo / Brand -->
       <a href="#top" class="flex items-center gap-3 group shrink-0">
         <div id="navLogoContainer" class="w-9 h-9 rounded-lg border border-cyan-400/50 bg-cyan-950/40 flex items-center justify-center overflow-hidden group-hover:border-cyan-400 transition">
           <span class="font-mono text-[10px] font-bold text-cyan-300 leading-tight text-center">IT<br/>12</span>
         </div>
         <div>
-          <span class="font-display font-bold text-lg tracking-tight text-white">IT DAY’Z <span class="text-cyan-400">Édition 12</span></span>
-          <span class="hidden sm:inline-block ml-2 font-mono text-[10px] uppercase tracking-widest text-slate-400 border border-white/10 px-2 py-0.5 rounded">Tanger</span>
+          <span class="font-display font-bold text-lg tracking-tight text-white">IT DAY’Z <span class="text-cyan-400">Edition 12</span></span>
+          <span class="hidden sm:inline-block ml-2 font-mono text-[10px] uppercase tracking-widest text-slate-400 border border-white/10 px-2 py-0.5 rounded">Tangier</span>
         </div>
       </a>
 
-      <!-- Liens Navigation -->
+      <!-- Navigation Links -->
       <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="#simulator" class="hover:text-cyan-400 transition">Labo Blackout</a>
-        <a href="#program" class="hover:text-cyan-400 transition">Programme</a>
+        <a href="#pillars" class="hover:text-cyan-400 transition">Tracks</a>
+        <a href="#program" class="hover:text-cyan-400 transition">Program</a>
         <a href="#hackathon" class="hover:text-cyan-400 transition">Hackathon</a>
-        <a href="#legacy" class="hover:text-cyan-400 transition">Éditions passées</a>
+        <a href="#legacy" class="hover:text-cyan-400 transition">Past Editions</a>
         <a href="#faq" class="hover:text-cyan-400 transition">FAQ</a>
         <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
       </div>
 
-      <!-- Bouton CTA + Menu Mobile -->
+      <!-- CTA Button + Mobile Menu -->
       <div class="flex items-center gap-3">
         <a id="navHackathonBtn" href="#hackathon" class="hidden sm:inline-flex items-center gap-2 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition shadow-lg shadow-cyan-500/20">
-          <span>S’inscrire au Hackathon</span>
+          <span>Register for Hackathon</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
 
-        <button type="button" id="mobileMenuBtn" aria-label="Ouvrir le menu" class="md:hidden p-2 rounded-lg border border-white/15 text-slate-200 hover:text-cyan-400 hover:border-cyan-400/50 transition">
+        <button type="button" id="mobileMenuBtn" aria-label="Open menu" class="md:hidden p-2 rounded-lg border border-white/15 text-slate-200 hover:text-cyan-400 hover:border-cyan-400/50 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Menu Mobile Déroulant -->
+    <!-- Mobile Dropdown Menu -->
     <div id="mobileMenu" class="hidden md:hidden bg-slateDark border-b border-white/10 px-4 pt-3 pb-5 space-y-3 text-sm text-slate-200">
-      <a href="#simulator" class="block py-1.5 hover:text-cyan-400">Labo Blackout</a>
-      <a href="#program" class="block py-1.5 hover:text-cyan-400">Programme</a>
+      <a href="#pillars" class="block py-1.5 hover:text-cyan-400">Tracks</a>
+      <a href="#program" class="block py-1.5 hover:text-cyan-400">Program</a>
       <a href="#hackathon" class="block py-1.5 hover:text-cyan-400">Hackathon</a>
-      <a href="#legacy" class="block py-1.5 hover:text-cyan-400">Éditions passées</a>
+      <a href="#legacy" class="block py-1.5 hover:text-cyan-400">Past Editions</a>
       <a href="#faq" class="block py-1.5 hover:text-cyan-400">FAQ</a>
       <a href="#contact" class="block py-1.5 hover:text-cyan-400">Contact</a>
-      <a id="mobileHackathonBtn" href="#hackathon" class="block w-full text-center bg-cyan-400 text-slate-950 font-semibold py-2.5 rounded-lg mt-2">S’inscrire au Hackathon</a>
+      <a id="mobileHackathonBtn" href="#hackathon" class="block w-full text-center bg-cyan-400 text-slate-950 font-semibold py-2.5 rounded-lg mt-2">Register for Hackathon</a>
     </div>
   </nav>
 
   <!-- =====================================================================
-       SECTION HÉRO
+       HERO SECTION
        ===================================================================== -->
   <header id="top" class="relative bg-obsidian text-white bg-grid-dark overflow-hidden border-b border-white/10">
-    <!-- Lumières d'ambiance -->
+    <!-- Ambient Glows -->
     <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[460px] bg-cyan-500/15 blur-[130px] rounded-full"></div>
     <div class="pointer-events-none absolute bottom-0 right-0 w-[420px] h-[420px] bg-teal-500/10 blur-[110px] rounded-full"></div>
 
-    <!-- Schéma SVG d'infrastructure -->
+    <!-- Infrastructure SVG Diagram -->
     <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25" xmlns="http://www.w3.org/2000/svg">
       <line x1="8%" y1="18%" x2="32%" y2="42%" stroke="#22d3ee" stroke-width="1" class="svg-flow-line" />
       <line x1="32%" y1="42%" x2="72%" y2="28%" stroke="#22d3ee" stroke-width="1" class="svg-flow-line" />
@@ -173,69 +172,69 @@
     </svg>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-24">
-      <!-- Badge Statut -->
+      <!-- Status Badge -->
       <div class="inline-flex flex-wrap items-center gap-2 sm:gap-3 px-3.5 py-2 rounded-full bg-white/[0.04] border border-cyan-400/35 text-xs font-mono text-cyan-300 mb-8 pulse-badge">
         <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-        <span>ÉDITION 12 // TANGER, MAROC // DATE &amp; LIEU ANNONCÉS PROCHAINEMENT // ACCÈS VISITEUR GRATUIT</span>
+        <span>EDITION 12 // TANGIER, MOROCCO // DATE &amp; VENUE ANNOUNCED SOON // FREE VISITOR ACCESS</span>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- Texte Principal -->
+        <!-- Main Copy -->
         <div class="lg:col-span-8">
           <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-cyan-400 mb-3">
-            CONFÉRENCE TECH, ATELIERS PRATIQUES &amp; DÉFI HACKATHON
+            TECH CONFERENCE, HANDS-ON WORKSHOPS &amp; HACKATHON CHALLENGE
           </p>
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] mb-5">
             The Invisible Infrastructure: The Tech Behind Everyday Life
           </h1>
           <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed mb-9">
-            Des réseaux électriques et dorsales fibre aux serveurs cloud, systèmes de paiement et réseaux hospitaliers — découvrez comment l’IA, la cybersécurité, le DevSecOps, l’IoT et le génie logiciel font tourner un pays moderne lorsque les systèmes critiques sont mis à rude épreuve.
+            From power grids and fiber backbones to cloud servers, payment rails, and hospital networks — discover how AI, cybersecurity, DevSecOps, IoT, and software engineering keep a modern country running when critical systems are put to the test.
           </p>
 
-          <!-- Boutons d'Action -->
+          <!-- Action Buttons -->
           <div class="flex flex-wrap items-center gap-4">
             <a id="heroHackathonBtn" href="#hackathon" class="inline-flex items-center justify-center gap-2.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold px-6 py-3.5 rounded-xl transition transform hover:-translate-y-0.5 shadow-xl shadow-cyan-500/25">
-              <span>S’inscrire au Hackathon</span>
+              <span>Register for Hackathon</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
             <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/20 hover:border-cyan-400/60 font-semibold px-6 py-3.5 rounded-xl transition">
-              <span>Devenir Partenaire / Nous Contacter</span>
+              <span>Become a Partner / Contact Us</span>
             </a>
-            <a href="#simulator" class="inline-flex items-center gap-2 text-sm font-mono text-cyan-300 hover:text-cyan-200 px-2 py-2 transition">
-              <span>▶</span>
-              <span>Lancer le Simulateur Blackout 24h</span>
+            <a href="#program" class="inline-flex items-center gap-2 text-sm font-mono text-cyan-300 hover:text-cyan-200 px-2 py-2 transition">
+              <span>Explore Program</span>
+              <span>↓</span>
             </a>
           </div>
         </div>
 
-        <!-- Panneau Synthèse Édition -->
+        <!-- Edition Overview Panel -->
         <div class="lg:col-span-4">
           <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-6 backdrop-blur-md shadow-2xl">
             <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-              <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">APERÇU DE L’ÉDITION</span>
-              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ACCÈS GRATUIT</span>
+              <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">EDITION OVERVIEW</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">FREE ENTRY</span>
             </div>
             <dl class="space-y-4 text-sm">
               <div class="flex justify-between items-start gap-4">
-                <dt class="font-mono text-xs text-slate-400">VILLE</dt>
-                <dd class="font-semibold text-white text-right">Tanger, Maroc</dd>
+                <dt class="font-mono text-xs text-slate-400">CITY</dt>
+                <dd class="font-semibold text-white text-right">Tangier, Morocco</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
-                <dt class="font-mono text-xs text-slate-400">DATE &amp; LIEU</dt>
-                <dd class="font-mono text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded text-right">Annoncés prochainement</dd>
+                <dt class="font-mono text-xs text-slate-400">DATE &amp; VENUE</dt>
+                <dd class="font-mono text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded text-right">Coming soon</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
                 <dt class="font-mono text-xs text-slate-400">FORMATS</dt>
-                <dd class="font-medium text-slate-200 text-right">Conférence • 2 Ateliers • Hackathon • Table Ronde</dd>
+                <dd class="font-medium text-slate-200 text-right">Conference • 2 Workshops • Hackathon • Roundtable</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
-                <dt class="font-mono text-xs text-slate-400">VISITEURS</dt>
-                <dd class="font-mono text-xs text-emerald-300 text-right">Entrée 100 % gratuite</dd>
+                <dt class="font-mono text-xs text-slate-400">VISITORS</dt>
+                <dd class="font-mono text-xs text-emerald-300 text-right">100% Free Admission</dd>
               </div>
             </dl>
             <div class="mt-6 pt-4 border-t border-white/10">
               <p class="font-mono text-[11px] text-slate-400 leading-relaxed">
-                * Le lieu exact, l’horaire détaillé et les intervenants de la 12ᵉ édition seront annoncés prochainement.
+                * Exact venue, detailed schedule, and 12th edition speakers will be announced soon.
               </p>
             </div>
           </div>
@@ -245,92 +244,58 @@
   </header>
 
   <!-- =====================================================================
-       SECTION 1 : SIMULATEUR BLACKOUT 24H & 5 PILIERS D'INGÉNIERIE
+       INSTITUTIONAL LOGOS BAR (UNIVERSITY + SCHOOL + ORGANIZING CLUB)
        ===================================================================== -->
-  <section id="simulator" class="py-20 sm:py-24 bg-grid-light border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="max-w-3xl mb-12">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 01 — CONCEPT &amp; SIMULATION</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">
-          Que se passe-t-il le jour où tout s’arrête ?
-        </h2>
-        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-          Notre conférence principale part d’une coupure simulée de 24 heures touchant réseaux, électricité, paiements et cloud. Parcourez les étapes ci-dessous pour visualiser la réaction en chaîne et les réponses d’ingénierie.
-        </p>
+  <section id="institutions" class="bg-white border-b border-slate-200 py-10 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-7">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-500">
+          INSTITUTIONAL AFFILIATION &amp; ORGANIZING BODY
+        </span>
       </div>
 
-      <!-- Console Simulateur -->
-      <div class="rounded-2xl bg-obsidian text-white border border-slate-800 shadow-2xl overflow-hidden mb-16">
-        <div class="p-5 sm:p-7 bg-slateDark border-b border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div>
-            <div class="flex items-center gap-2 font-mono text-xs text-cyan-400 mb-1">
-              <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-              <span>SIMULATION // RÉACTION EN CHAÎNE DES INFRASTRUCTURES</span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-white">Choisissez un moment de la coupure :</h3>
-          </div>
-
-          <div class="flex flex-wrap gap-2" id="simTimeButtons" role="tablist"></div>
-        </div>
-
-        <div class="grid lg:grid-cols-12">
-          <!-- Couches critiques -->
-          <div class="lg:col-span-7 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/10">
-            <div class="flex items-center justify-between mb-5">
-              <span class="font-mono text-xs uppercase tracking-wider text-slate-400">COUCHES D’INFRASTRUCTURE CRITIQUE</span>
-              <span id="simClockBadge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">T + 00m</span>
-            </div>
-            <div id="simNodesGrid" class="space-y-3.5"></div>
-          </div>
-
-          <!-- Impact humain & réponses -->
-          <div class="lg:col-span-5 p-6 sm:p-8 bg-white/[0.02] flex flex-col justify-between">
-            <div>
-              <span class="font-mono text-xs uppercase tracking-wider text-amber-400 block mb-2">IMPACT SUR LE QUOTIDIEN</span>
-              <h4 id="simStageHeadline" class="text-xl sm:text-2xl font-bold text-white mb-3"></h4>
-              <p id="simStageSummary" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6"></p>
-
-              <div class="p-4 rounded-xl bg-white/5 border border-white/10 mb-6">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">PREMIERS SECTEURS TOUCHÉS</span>
-                <div id="simAffectedTags" class="flex flex-wrap gap-2"></div>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-xl bg-teal-950/50 border border-teal-500/30">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-teal-300 block mb-1">APPROCHE D’INGÉNIERIE</span>
-              <p id="simDefenseText" class="text-sm text-teal-100 leading-relaxed"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5 Disciplines couvertes -->
-      <div>
-        <div class="flex items-center justify-between mb-6">
-          <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Cinq disciplines d’ingénierie couvertes</h3>
-          <span class="hidden sm:inline-block font-mono text-xs text-slate-500">01 — 05</span>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4" id="pillarsGrid"></div>
-      </div>
+      <div id="institutionalLogosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch"></div>
     </div>
   </section>
 
   <!-- =====================================================================
-       SECTION 2 : PROGRAMME DE L'ÉVÉNEMENT (5 FORMATS)
+       SECTION 1: FIVE ENGINEERING DISCIPLINES COVERED
+       ===================================================================== -->
+  <section id="pillars" class="py-20 sm:py-24 bg-grid-light border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 01 — ENGINEERING TRACKS</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
+            Five engineering disciplines covered
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Every keynote, hands-on workshop, roundtable discussion, and hackathon prototype connects back to five core pillars behind resilient modern infrastructure.
+          </p>
+        </div>
+        <span class="hidden sm:inline-block font-mono text-xs text-slate-500 shrink-0">01 — 05</span>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4" id="pillarsGrid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: EVENT PROGRAM (5 FORMATS)
        ===================================================================== -->
   <section id="program" class="py-20 sm:py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 02 — PROGRAMME</span>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 02 — PROGRAM</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-            Cinq formats. Un seul fil conducteur.
+            Five formats. One unifying thread.
           </h2>
         </div>
 
         <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-mono text-xs">
           <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span>Agenda horaire détaillé et attribution des salles à venir prochainement</span>
+          <span>Detailed hourly schedule and room assignments coming soon</span>
         </div>
       </div>
 
@@ -340,7 +305,7 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 3 : DÉFI HACKATHON
+       SECTION 3: HACKATHON CHALLENGE
        ===================================================================== -->
   <section id="hackathon" class="py-20 sm:py-24 bg-slate-100 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -350,54 +315,54 @@
 
         <div class="relative z-10">
           <div class="flex flex-wrap items-center gap-3 mb-4">
-            <span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">// 03 — DÉFI HACKATHON</span>
-            <span class="font-mono text-xs px-3 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">INSCRIPTIONS OUVERTES</span>
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">// 03 — HACKATHON CHALLENGE</span>
+            <span class="font-mono text-xs px-3 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">REGISTRATION OPEN</span>
           </div>
 
           <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight max-w-3xl mb-4">
-            Résilience des services publics en cas de perturbation
+            Public Service Resilience Under Disruption
           </h2>
           <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
-            Concevez un prototype de résilience pour un service public local face à une perturbation — alliant outils destinés aux citoyens, données et alertes en temps réel, et conception système résiliente lorsque l’infrastructure normale est sous tension.
+            Build a resilience prototype for a local public service facing disruption — combining citizen-facing tools, real-time data and alerts, and resilient system design when standard infrastructure is under strain.
           </p>
 
-          <!-- Sélecteur de Scénarios -->
+          <!-- Scenario Selector -->
           <div class="mb-10 p-5 sm:p-6 rounded-2xl bg-white/[0.04] border border-white/10">
-            <span class="font-mono text-xs uppercase tracking-wider text-slate-400 block mb-3">EXEMPLES DE SITUATIONS À TRAITER :</span>
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-400 block mb-3">EXAMPLE DISRUPTION SCENARIOS:</span>
             <div class="flex flex-wrap gap-2.5 mb-4" id="hackScenarioTabs"></div>
             <p id="hackScenarioDetail" class="text-sm sm:text-base text-cyan-100 leading-relaxed"></p>
           </div>
 
-          <!-- 4 Cartes Repères -->
+          <!-- 4 Key Cards -->
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
             <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">QUI PEUT PARTICIPER</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">WHO CAN PARTICIPATE</span>
               <p id="hackEligibilityText" class="text-sm text-slate-200 leading-relaxed"></p>
             </div>
             <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">AXES DU PROTOTYPE</span>
-              <p class="text-sm text-slate-200 leading-relaxed">Interface citoyenne, alertes &amp; coordination, architecture résiliente.</p>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">PROTOTYPE PILLARS</span>
+              <p class="text-sm text-slate-200 leading-relaxed">Citizen interface, alerts &amp; coordination, resilient system architecture.</p>
             </div>
             <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">LIVRABLE</span>
-              <p class="text-sm text-slate-200 leading-relaxed">Prototype fonctionnel de résilience et présentation devant le jury.</p>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">DELIVERABLE</span>
+              <p class="text-sm text-slate-200 leading-relaxed">Working resilience prototype and live pitch in front of the jury.</p>
             </div>
             <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">INSCRIPTION ÉQUIPE</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">TEAM REGISTRATION</span>
               <p id="hackTeamInfoText" class="text-sm text-slate-200 leading-relaxed"></p>
             </div>
           </div>
 
-          <!-- Bouton Inscription Hackathon & Mention Accès Visiteur Gratuit -->
+          <!-- Hackathon CTA & Free Visitor Notice -->
           <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
             <a id="mainHackathonCta" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold px-7 py-4 rounded-xl transition transform hover:-translate-y-0.5 shadow-xl shadow-cyan-500/25">
-              <span>Inscrire votre équipe au Hackathon</span>
+              <span>Register Your Team for the Hackathon</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
 
             <span class="inline-flex items-center gap-2 font-mono text-xs px-3.5 py-2 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
               <span>✓</span>
-              <span>Accès visiteurs : gratuit (modalités d’accueil annoncées prochainement)</span>
+              <span>Visitor access: free (check-in details announced soon)</span>
             </span>
           </div>
         </div>
@@ -406,19 +371,19 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 4 : ÉDITIONS PASSÉES (GALERIE PHOTOS + ANCIENS INTERVENANTS)
+       SECTION 4: PAST EDITIONS (PHOTO GALLERY + PAST SPEAKERS)
        ===================================================================== -->
   <section id="legacy" class="py-20 sm:py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <!-- Galerie Photos -->
+      <!-- Photo Gallery -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 04 — ÉDITIONS PASSÉES</span>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 04 — PAST EDITIONS</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-2">
-            Souvenirs des éditions précédentes
+            Highlights from previous editions
           </h2>
           <p class="text-slate-600 text-base">
-            Moments forts des conférences, ateliers et hackathons précédents. Cliquez sur une photo pour l’agrandir.
+            Memorable moments from past keynotes, workshops, and hackathons. Click any photo to enlarge.
           </p>
         </div>
 
@@ -427,22 +392,22 @@
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-24" id="galleryGrid"></div>
 
-      <!-- Intervenants des Éditions Précédentes -->
+      <!-- Past Edition Speakers -->
       <div class="pt-16 border-t border-slate-200">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// INTERVENANTS &amp; INVITÉS PRÉCÉDENTS</span>
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// PREVIOUS SPEAKERS &amp; GUESTS</span>
             <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-2">
-              Intervenants et invités de nos éditions passées
+              Speakers and guests from our past editions
             </h2>
             <p class="text-slate-600 text-base max-w-2xl">
-              Professionnels et intervenants ayant participé aux éditions antérieures d’IT DAY’Z.
+              Industry leaders and speakers who joined previous editions of IT DAY’Z.
             </p>
           </div>
 
           <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-900 font-mono text-xs shrink-0">
             <span class="w-2 h-2 rounded-full bg-cyan-600 animate-ping"></span>
-            <span>Programmation IT DAY’Z 12 — Annoncée prochainement</span>
+            <span>IT DAY’Z 12 Lineup — Announced Soon</span>
           </div>
         </div>
 
@@ -452,14 +417,14 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 5 : FAQ
+       SECTION 5: FAQ
        ===================================================================== -->
   <section id="faq" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="text-center mb-12">
         <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 05 — FAQ</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-          Questions fréquentes
+          Frequently asked questions
         </h2>
       </div>
 
@@ -468,77 +433,77 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 6 : COMITÉ D'ORGANISATION & CONTACT
+       SECTION 6: ORGANIZING COMMITTEE & CONTACT
        ===================================================================== -->
   <section id="contact" class="py-20 sm:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="max-w-3xl mb-12">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 06 — COMITÉ &amp; CONTACT</span>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 06 — COMMITTEE &amp; CONTACT</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
-          Comité d’organisation et contact
+          Organizing committee &amp; contact
         </h2>
         <p class="text-slate-600 text-base sm:text-lg">
-          Besoin d’informations, d’une proposition de partenariat ou d’un échange avec l’équipe ? Contactez nos cellules directement.
+          Need information, want to discuss a sponsorship package, or connect with our team? Reach out directly to our committees.
         </p>
       </div>
 
-      <!-- Contacts Généraux & Sponsoring -->
+      <!-- General & Sponsoring Channels -->
       <div class="grid md:grid-cols-2 gap-6 mb-10" id="directChannelsGrid"></div>
 
-      <!-- Cartes Membres / Cellules du Comité -->
-      <h3 class="font-display font-bold text-xl text-slate-900 mb-5">Responsables du comité et cellules</h3>
+      <!-- Committee Leads / Cells -->
+      <h3 class="font-display font-bold text-xl text-slate-900 mb-5">Committee leads &amp; departments</h3>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14" id="committeeGrid"></div>
 
-      <!-- Formulaire Rapide & Infos Lieu -->
+      <!-- Quick Contact Form & Venue Info -->
       <div class="grid lg:grid-cols-12 gap-8 items-start bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10">
         <div class="lg:col-span-5 space-y-6">
           <div>
-            <span class="font-mono text-xs uppercase tracking-wider text-teal-700 font-bold block mb-1">LIEU &amp; STATUT</span>
-            <h4 class="text-2xl font-bold text-slate-900 mb-2">Tanger, Maroc</h4>
+            <span class="font-mono text-xs uppercase tracking-wider text-teal-700 font-bold block mb-1">LOCATION &amp; STATUS</span>
+            <h4 class="text-2xl font-bold text-slate-900 mb-2">Tangier, Morocco</h4>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Le lieu exact et la date de la 12ᵉ édition sont en cours de confirmation par le comité et seront publiés prochainement.
+              The exact venue and date of the 12th edition are currently being finalized by the committee and will be published soon.
             </p>
           </div>
 
           <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
-            <div class="font-mono text-xs font-bold text-slate-800 uppercase">PARTENARIATS &amp; SPONSORING</div>
+            <div class="font-mono text-xs font-bold text-slate-800 uppercase">PARTNERSHIPS &amp; SPONSORING</div>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Échangez avec notre cellule sponsoring pour associer votre organisation aux conférences, ateliers et défis d’ingénierie d’IT DAY’Z 12.
+              Connect with our sponsoring team to feature your organization across keynotes, hands-on workshops, and the IT DAY’Z 12 hackathon challenge.
             </p>
           </div>
         </div>
 
         <div class="lg:col-span-7">
-          <h4 class="text-xl font-bold text-slate-900 mb-4">Envoyer un message</h4>
+          <h4 class="text-xl font-bold text-slate-900 mb-4">Send a message</h4>
           <form id="contactForm" class="space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Nom complet</label>
-                <input type="text" id="formName" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" placeholder="Votre nom" />
+                <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Full Name</label>
+                <input type="text" id="formName" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" placeholder="Your name" />
               </div>
               <div>
-                <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Adresse e-mail</label>
-                <input type="email" id="formEmail" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" placeholder="nom@exemple.com" />
+                <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Email Address</label>
+                <input type="email" id="formEmail" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" placeholder="name@example.com" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Profil</label>
+              <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Profile</label>
               <select id="formRole" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                <option value="Visiteur / Étudiant">Visiteur / Étudiant</option>
-                <option value="Équipe Hackathon">Équipe Hackathon</option>
-                <option value="Sponsor / Partenaire">Sponsor / Partenaire</option>
-                <option value="Intervenant / Formateur">Intervenant / Formateur</option>
+                <option value="Visitor / Student">Visitor / Student</option>
+                <option value="Hackathon Team">Hackathon Team</option>
+                <option value="Sponsor / Partner">Sponsor / Partner</option>
+                <option value="Speaker / Workshop Lead">Speaker / Workshop Lead</option>
               </select>
             </div>
 
             <div>
               <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Message</label>
-              <textarea id="formMessage" rows="4" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" placeholder="Écrivez votre message ici..."></textarea>
+              <textarea id="formMessage" rows="4" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" placeholder="Write your message here..."></textarea>
             </div>
 
             <button type="submit" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-lg">
-              <span>Envoyer par e-mail</span>
+              <span>Send via Email</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
           </form>
@@ -548,17 +513,17 @@
   </section>
 
   <!-- =====================================================================
-       PIED DE PAGE
+       FOOTER
        ===================================================================== -->
   <footer class="bg-obsidian text-slate-400 border-t border-white/10 py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-white/10">
         <div>
           <div class="flex items-center gap-2.5 text-white font-display font-bold text-xl mb-2">
-            <span>IT DAY’Z <span class="text-cyan-400">Édition 12</span></span>
+            <span>IT DAY’Z <span class="text-cyan-400">Edition 12</span></span>
           </div>
           <p class="text-sm text-slate-400">
-            Organisé par <span id="footerOrgName" class="text-slate-200 font-medium"></span> — Tanger, Maroc
+            Organized by <span id="footerOrgName" class="text-slate-200 font-medium"></span> — ENSA Tanger, Université Abdelmalek Essaâdi
           </p>
         </div>
 
@@ -566,20 +531,20 @@
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono">
-        <a href="#top" class="text-cyan-400 hover:text-cyan-300 transition">↑ RETOUR EN HAUT</a>
-        <p>© 2026 IT DAY’Z Édition 12. Tous droits réservés.</p>
+        <a href="#top" class="text-cyan-400 hover:text-cyan-300 transition">↑ BACK TO TOP</a>
+        <p>© 2026 IT DAY’Z Edition 12. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       MODALE LIGHTBOX GALERIE
+       GALLERY LIGHTBOX MODAL
        ===================================================================== -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="relative max-w-4xl w-full bg-slateDark border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
         <span id="lbCounter" class="font-mono text-xs text-cyan-400">1 / 8</span>
-        <button type="button" id="lbCloseBtn" class="text-slate-400 hover:text-white font-mono text-sm px-2 py-1">✕ ÉCHAP</button>
+        <button type="button" id="lbCloseBtn" class="text-slate-400 hover:text-white font-mono text-sm px-2 py-1">✕ ESC</button>
       </div>
 
       <div id="lbMediaContainer" class="aspect-[16/10] w-full flex items-center justify-center bg-obsidian overflow-hidden"></div>
@@ -590,183 +555,205 @@
           <p id="lbCaption" class="text-white font-medium text-sm sm:text-base"></p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" id="lbPrevBtn" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs">← Préc.</button>
-          <button type="button" id="lbNextBtn" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs">Suiv. →</button>
+          <button type="button" id="lbPrevBtn" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs">← Prev</button>
+          <button type="button" id="lbNextBtn" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs">Next →</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       NOTIFICATION TOAST
+       TOAST NOTIFICATION
        ===================================================================== -->
   <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white border border-cyan-400/50 px-4 py-3 rounded-xl shadow-2xl font-mono text-xs">
     <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-    <span id="toastText">Copié !</span>
+    <span id="toastText">Copied!</span>
   </div>
 
   <!-- =====================================================================
-       CONFIGURATION CENTRALISÉE (SITE_CONFIG) & SCRIPTS INTERACTIFS
+       CENTRALIZED CONFIGURATION (SITE_CONFIG) & INTERACTIVE SCRIPTS
        ===================================================================== -->
   <script>
     /**
      * =========================================================================
-     * 1. SITE_CONFIG — MODIFIEZ VOS LIENS, PHOTOS ET CONTACTS ICI
+     * 1. SITE_CONFIG — EDIT YOUR LOGOS, LINKS, PHOTOS, AND CONTACTS HERE
      * =========================================================================
-     * - Collez le lien de votre formulaire d'inscription Hackathon dans `hackathonRegistrationUrl`.
-     * - Collez vos URLs d'images dans `photoUrl` (laissez `""` pour garder un cadre propre).
-     * - Mettez à jour les coordonnées du comité et des cellules.
      */
     const SITE_CONFIG = {
       organizerName: "Computer Science Club",
-      logoUrl: "\\PIC\\Logo.png", // Optionnel : URL du logo, sinon "" pour l'emblème IT 12
-      hackathonRegistrationUrl: "[LIEN_FORMULAIRE_INSCRIPTION_HACKATHON]",
+      logoUrl: "./PIC/Logo.png",
+      hackathonRegistrationUrl: "[HACKATHON_REGISTRATION_FORM_URL]",
+
+      // University + School + Organizing Club Logos
+      institutionalLogos: [
+        {
+          id: "university",
+          tag: "UNIVERSITY",
+          name: "Université Abdelmalek Essaâdi",
+          shortBadge: "UAE",
+          logoUrl: "./PIC/university-logo.png", // Put your University logo file in /PIC/university-logo.png
+        },
+        {
+          id: "school",
+          tag: "ENGINEERING SCHOOL",
+          name: "ENSA Tanger",
+          shortBadge: "ENSAT",
+          logoUrl: "./PIC/school-logo.png", // Put your School logo file in /PIC/school-logo.png
+        },
+        {
+          id: "club",
+          tag: "ORGANIZING CLUB",
+          name: "Computer Science Club",
+          shortBadge: "CSC",
+          logoUrl: "./PIC/club-logo.png", // Put your Club logo file in /PIC/club-logo.png
+        },
+      ],
 
       hackathonDetails: {
-        eligibility: "Étudiants et élèves-ingénieurs (équipes de 2 à 5 membres).",
-        teamInfo: "Inscription par équipe complète via le formulaire officiel ([DATE_LIMITE_OU_INFOS]).",
+        eligibility: "University & engineering students (teams of 2 to 5 members).",
+        teamInfo: "Full team registration via the official form ([DEADLINE_OR_INFO]).",
       },
 
       directContacts: {
-        generalEmail: "[EMAIL_GENERAL]",
-        generalPhone: "[TELEPHONE_GENERAL]",
-        sponsoringEmail: "[EMAIL_SPONSORING]",
-        sponsoringPhone: "[TELEPHONE_SPONSORING]",
+        generalEmail: "[GENERAL_EMAIL]",
+        generalPhone: "[GENERAL_PHONE]",
+        sponsoringEmail: "[SPONSORING_EMAIL]",
+        sponsoringPhone: "[SPONSORING_PHONE]",
       },
 
       socials: {
-        instagram: "[LIEN_INSTAGRAM]",
-        linkedin: "[LIEN_LINKEDIN]",
-        facebook: "[LIEN_FACEBOOK]",
-        tiktok: "[LIEN_TIKTOK]",
+        instagram: "[INSTAGRAM_URL]",
+        linkedin: "[LINKEDIN_URL]",
+        facebook: "[FACEBOOK_URL]",
+        tiktok: "[TIKTOK_URL]",
       },
 
-      // Contacts du Comité & des Cellules
+      // Organizing Committee & Leads
       committee: [
         {
           name: "Mohammed-Ali El Khaddar",
-          role: "Coordinateur Général",
+          role: "General Coordinator",
           email: "elkhaddar.mohammedali@etu.uae.ac.ma",
           phone: "+212 6 51 86 65 78",
           linkedin: "https://www.linkedin.com/in/mohammed-ali-el-khaddar-94ab4937b",
         },
         {
-          name: "[NOM_RESPONSABLE_SPONSORING]",
-          role: "Cellule Sponsoring & Partenariats",
-          email: "[EMAIL_SPONSORING_CELLULE]",
-          phone: "[TELEPHONE_SPONSORING_CELLULE]",
-          linkedin: "[LINKEDIN_SPONSORING]",
+          name: "[SPONSORING_LEAD_NAME]",
+          role: "Sponsoring & Partnerships Lead",
+          email: "[SPONSORING_LEAD_EMAIL]",
+          phone: "[SPONSORING_LEAD_PHONE]",
+          linkedin: "[SPONSORING_LEAD_LINKEDIN]",
         },
         {
-          name: "[NOM_RESPONSABLE_TECHNIQUE]",
-          role: "Cellule Technique & Ateliers",
-          email: "[EMAIL_TECHNIQUE]",
-          phone: "[TELEPHONE_TECHNIQUE]",
-          linkedin: "[LINKEDIN_TECHNIQUE]",
+          name: "[TECHNICAL_LEAD_NAME]",
+          role: "Technical & Workshops Lead",
+          email: "[TECHNICAL_LEAD_EMAIL]",
+          phone: "[TECHNICAL_LEAD_PHONE]",
+          linkedin: "[TECHNICAL_LEAD_LINKEDIN]",
         },
         {
-          name: "[NOM_RESPONSABLE_COM]",
-          role: "Cellule Communication & Médias",
-          email: "[EMAIL_COM]",
-          phone: "[TELEPHONE_COM]",
-          linkedin: "[LINKEDIN_COM]",
+          name: "[COMMS_LEAD_NAME]",
+          role: "Communications & Media Lead",
+          email: "[COMMS_LEAD_EMAIL]",
+          phone: "[COMMS_LEAD_PHONE]",
+          linkedin: "[COMMS_LEAD_LINKEDIN]",
         },
       ],
 
-      // Galerie Photos des Éditions Précédentes
+      // Past Editions Photo Gallery
       gallery: [
         {
           id: 1,
-          category: "conférences",
+          category: "keynotes",
           photoUrl: "",
-          caption: "Conférence — Édition précédente",
+          caption: "Keynote Conference — Previous Edition",
         },
         {
           id: 2,
-          category: "ateliers",
+          category: "workshops",
           photoUrl: "",
-          caption: "Atelier technique — Édition précédente",
+          caption: "Technical Workshop — Previous Edition",
         },
         {
           id: 3,
           category: "hackathon",
           photoUrl: "",
-          caption: "Équipes Hackathon — Édition précédente",
+          caption: "Hackathon Teams — Previous Edition",
         },
         {
           id: 4,
-          category: "équipe",
+          category: "team",
           photoUrl: "",
-          caption: "Comité d’organisation & invités — Édition précédente",
+          caption: "Organizing Committee & Guests — Previous Edition",
         },
         {
           id: 5,
-          category: "conférences",
+          category: "keynotes",
           photoUrl: "",
-          caption: "Table ronde & échanges — Édition précédente",
+          caption: "Roundtable & Panel — Previous Edition",
         },
         {
           id: 6,
           category: "hackathon",
           photoUrl: "",
-          caption: "Présentation des prototypes — Édition précédente",
+          caption: "Prototype Demos — Previous Edition",
         },
         {
           id: 7,
-          category: "ateliers",
+          category: "workshops",
           photoUrl: "",
-          caption: "Session pratique — Édition précédente",
+          caption: "Hands-on Lab Session — Previous Edition",
         },
         {
           id: 8,
-          category: "équipe",
+          category: "team",
           photoUrl: "",
-          caption: "Clôture & ambiance — Édition précédente",
+          caption: "Closing Ceremony — Previous Edition",
         },
       ],
 
-      // Intervenants & Invités des Éditions Précédentes (Non confirmés pour IT DAY'Z 12)
+      // Past Edition Speakers & Guests (Unconfirmed for IT DAY'Z 12)
       pastSpeakers: [
         {
           name: "Zakaria Fahim",
           role: "Tech Entrepreneur",
           organization: "Korair",
-          edition: "Édition 11",
+          edition: "Edition 11",
           photoUrl: "",
         },
         {
           name: "Mohammed Chairi Mahjour",
           role: "VP Engineering",
           organization: "Chari Super App and BaaS",
-          edition: "Édition 11",
+          edition: "Edition 11",
           photoUrl: "",
         },
         {
           name: "Reda Grain",
           role: "CEO & Founder",
           organization: "NETWEERK",
-          edition: "Édition 11",
+          edition: "Edition 11",
           photoUrl: "",
         },
         {
           name: "Amine Sennouni",
-          role: "Professeur Universitaire",
+          role: "University Professor",
           organization: "ESI",
-          edition: "Édition 11",
+          edition: "Edition 11",
           photoUrl: "",
         },
         {
           name: "Hamza Gomairi",
-          role: "[ROLE_INTERVENANT_5]",
-          organization: "[ORGANISATION_5]",
-          edition: "Édition 11",
+          role: "[SPEAKER_5_ROLE]",
+          organization: "[ORGANIZATION_5]",
+          edition: "Edition 11",
           photoUrl: "",
         },
         {
-          name: "DR.Oumaima El Kouari",
-          role: "Formatrice in Artificial Intelligence",
+          name: "DR. Oumaima El Kouari",
+          role: "Artificial Intelligence Trainer",
           organization: "CMC Tanger",
-          edition: "Édition 11",
+          edition: "Edition 11",
           photoUrl: "",
         },
       ],
@@ -774,101 +761,38 @@
 
     /**
      * =========================================================================
-     * 2. DONNÉES DU PROGRAMME, DE LA SIMULATION & DE LA FAQ
+     * 2. PROGRAM & FAQ DATA
      * =========================================================================
      */
-    const SIMULATOR_STAGES = [
-      {
-        time: "T + 00m",
-        label: "T+0m : Anomalie initiale",
-        headline: "Premières instabilités sur les réseaux et l’alimentation",
-        summary: "Un incident sur les réseaux, l’électricité, les paiements ou le cloud déclenche une réaction en chaîne à travers les infrastructures liées.",
-        affected: ["Réseaux", "Électricité", "Cloud"],
-        defense: "IA & Data (Atelier 1) : Détection prédictive d’anomalies pour repérer fuites, fraudes ou pannes imminentes avant la coupure.",
-        nodes: [
-          { name: "Électricité & Réseaux", status: "degraded", metric: "INSTABLE" },
-          { name: "IoT & Couche Physique", status: "degraded", metric: "PERTES" },
-          { name: "Services Cloud", status: "online", metric: "SOUS TENSION" },
-          { name: "Paiements", status: "online", metric: "SURVEILLÉ" },
-          { name: "Hôpitaux, Commerces, Transports", status: "online", metric: "ACTIF" },
-        ],
-      },
-      {
-        time: "T + 15m",
-        label: "T+15m : Paiements & Cloud",
-        headline: "Les services numériques et transactions subissent les premières coupures",
-        summary: "Les commerces et services dépendant des réseaux et du cloud rencontrent des ralentissements ou interruptions immédiates.",
-        affected: ["Commerces", "Paiements", "Services en ligne"],
-        defense: "Cybersécurité, Web & DevSecOps (Atelier 2) : Sécurisation des applications publiques, monitoring, contrôles CI et durcissement des conteneurs.",
-        nodes: [
-          { name: "Électricité & Réseaux", status: "offline", metric: "COUPURE" },
-          { name: "IoT & Couche Physique", status: "degraded", metric: "DÉGRADÉ" },
-          { name: "Services Cloud", status: "degraded", metric: "LATENCE" },
-          { name: "Paiements", status: "offline", metric: "INDISPONIBLE" },
-          { name: "Hôpitaux, Commerces, Transports", status: "degraded", metric: "IMPACTÉ" },
-        ],
-      },
-      {
-        time: "T + 04h",
-        label: "T+4h : Mobilité & Quotidien",
-        headline: "Transports, étudiants et services locaux font face à la perturbation",
-        summary: "La coordination des déplacements et l’accès aux services publics locaux deviennent plus difficiles lorsque les infrastructures habituelles sont ralenties.",
-        affected: ["Transports", "Étudiants", "Services locaux"],
-        defense: "Défi Hackathon : Prototypage rapide d’outils citoyens, d’alertes et de coordination des ressources en situation de perturbation.",
-        nodes: [
-          { name: "Électricité & Réseaux", status: "offline", metric: "ARRÊT" },
-          { name: "IoT & Couche Physique", status: "offline", metric: "HORS LIGNE" },
-          { name: "Services Cloud", status: "offline", metric: "INTERRUPTION" },
-          { name: "Paiements", status: "offline", metric: "HORS LIGNE" },
-          { name: "Hôpitaux, Commerces, Transports", status: "degraded", metric: "TENSION" },
-        ],
-      },
-      {
-        time: "T + 24h",
-        label: "T+24h : Continuité & Confiance",
-        headline: "Priorité aux hôpitaux, à la résilience et à la confiance publique",
-        summary: "Après 24 heures, la continuité des services essentiels repose sur la résilience technique, la disponibilité en crise et le bien-être du public.",
-        affected: ["Hôpitaux", "Services essentiels", "Confiance publique"],
-        defense: "Table Ronde : Croiser les regards d’ingénierie sur la défense des réseaux, la disponibilité cloud/DevOps et la dignité du public.",
-        nodes: [
-          { name: "Électricité & Réseaux", status: "recovering", metric: "REPRISE" },
-          { name: "IoT & Couche Physique", status: "recovering", metric: "REPRISE" },
-          { name: "Services Cloud", status: "recovering", metric: "REPRISE" },
-          { name: "Paiements", status: "degraded", metric: "SYNCHRO" },
-          { name: "Hôpitaux, Commerces, Transports", status: "recovering", metric: "PRIORITAIRE" },
-        ],
-      },
-    ];
-
     const PILLARS_DATA = [
       {
         num: "01",
-        title: "IA & Data",
-        desc: "Prédiction d’anomalies et maintenance prédictive sur les réseaux publics.",
+        title: "AI & Data",
+        desc: "Anomaly prediction and predictive maintenance across public utilities.",
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>`,
       },
       {
         num: "02",
-        title: "Cybersécurité",
-        desc: "Scénarios d’attaque, détection de failles et sécurisation des services.",
+        title: "Cybersecurity",
+        desc: "Attack scenarios, vulnerability detection, and critical service defense.",
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>`,
       },
       {
         num: "03",
-        title: "Cloud & DevOps",
-        desc: "Résilience, disponibilité en pic ou crise, contrôles CI et conteneurs.",
+        title: "Cloud & DevSecOps",
+        desc: "Resilience, peak/crisis availability, CI security gates, and containers.",
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/>`,
       },
       {
         num: "04",
-        title: "IoT & Réseaux",
-        desc: "La couche physique des réseaux, capteurs et infrastructures connectées.",
+        title: "IoT & Networks",
+        desc: "The physical layer of networks, sensors, and connected infrastructure.",
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/>`,
       },
       {
         num: "05",
-        title: "Logiciel",
-        desc: "Services numériques destinés aux citoyens et continuité d’usage.",
+        title: "Software",
+        desc: "Citizen-facing digital services and operational continuity.",
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>`,
       },
     ];
@@ -876,94 +800,93 @@
     const PROGRAM_ITEMS = [
       {
         id: "conference",
-        category: "conférence",
+        category: "conference",
         featured: true,
-        tag: "CONFÉRENCE",
-        title: "Le jour où tout s’arrête : qu’est-ce qui fait vraiment tourner un pays moderne ?",
-        desc: "Partir d’une coupure simulée de 24 heures des réseaux, de l’électricité, des paiements et des services cloud pour montrer la réaction en chaîne entre systèmes et qui est touché en premier (hôpitaux, commerces, étudiants, transports). Couvre l’IA/data (prédiction d’anomalies), la cybersécurité (scénarios d’attaque), le cloud/DevOps (résilience), l’IoT/réseaux (couche physique) et le logiciel (services citoyens), avec un visuel en direct des dépendances.",
-        skills: ["Réaction en chaîne", "IA & Data", "Cybersécurité", "Cloud/DevOps", "IoT/Réseaux", "Logiciel"],
+        tag: "KEYNOTE CONFERENCE",
+        title: "The Day Everything Stops: What Really Keeps a Modern Country Running?",
+        desc: "Starting from a simulated 24-hour outage across networks, power grids, payments, and cloud services, this session traces the chain reaction between systems and who gets hit first (hospitals, retail, students, transport). Covers AI/data (anomaly prediction), cybersecurity (attack scenarios), cloud/DevSecOps (resilience), IoT/networks (physical layer), and software (citizen services) with a live dependency map.",
+        skills: ["Chain Reaction", "AI & Data", "Cybersecurity", "Cloud/DevSecOps", "IoT/Networks", "Software"],
       },
       {
         id: "atelier1",
-        category: "ateliers",
+        category: "workshops",
         featured: false,
-        tag: "ATELIER 1 • IA & DATA (MAINTENANCE PRÉDICTIVE & DÉTECTION D’ANOMALIES)",
-        title: "Prédire la panne avant qu’elle n’arrive : Détecter les fuites et coupures sur les réseaux publics par Machine Learning",
-        desc: "À partir d’un jeu de données historiques sur la pression de l’eau ou la charge du réseau électrique, les participants entraînent un modèle léger de détection d’anomalies pour repérer les fuites silencieuses, les altérations illicites ou les défaillances imminentes de transformateurs avant qu’une coupure ne se produise.",
-        skills: ["Machine Learning", "Détection d’anomalies", "Réseaux publics"],
+        tag: "WORKSHOP 1 • AI & DATA (PREDICTIVE MAINTENANCE & ANOMALY DETECTION)",
+        title: "Predicting Failure Before It Happens: Detecting Utility Leaks and Outages with Machine Learning",
+        desc: "Using historical water pressure or power grid load datasets, participants train a lightweight anomaly detection model to spot silent leaks, tampering, or impending transformer failures before an outage occurs.",
+        skills: ["Machine Learning", "Anomaly Detection", "Public Utilities"],
       },
       {
         id: "atelier2",
-        category: "ateliers",
+        category: "workshops",
         featured: false,
-        tag: "ATELIER 2 • CYBERSÉCURITÉ, WEB/LOGICIEL & DEVSECOPS",
-        title: "Attaquer pour mieux défendre : sécuriser un petit service public numérique",
-        desc: "Les participants travaillent sur une application web de réservation ou de signalement volontairement vulnérable. Ils identifient des failles courantes (authentification faible, API exposée, serveur mal configuré), les corrigent, puis ajoutent journalisation et monitoring, un contrôle CI simple et le durcissement de conteneurs. Livrable : rapport de sécurité avant/après et application corrigée.",
-        skills: ["Cybersécurité", "Web & Logiciel", "DevSecOps", "CI & Conteneurs", "Rapport avant/après"],
+        tag: "WORKSHOP 2 • CYBERSECURITY, WEB/SOFTWARE & DEVSECOPS",
+        title: "Attack to Defend: Securing a Small Digital Public Service",
+        desc: "Participants work on an intentionally vulnerable public booking or reporting web app. They identify common flaws (weak authentication, exposed APIs, misconfigured servers), patch them, and add logging & monitoring, a lightweight CI security check, and container hardening. Deliverable: before/after security report and hardened application.",
+        skills: ["Cybersecurity", "Web & Software", "DevSecOps", "CI & Containers", "Before/After Report"],
       },
       {
         id: "hackathon",
         category: "hackathon",
         featured: false,
-        tag: "ATELIER / DÉFI HACKATHON",
-        title: "Résilience des services publics en cas de perturbation",
-        desc: "Concevoir un prototype de résilience pour un service public local face à une perturbation (par exemple, une plateforme d’alerte de quartier et de coordination des ressources lors de coupures d’eau, de retards de transport ou de forte chaleur). Prototypage rapide en équipe combinant outils citoyens, données/alertes et conception système résiliente.",
-        skills: ["Outils citoyens", "Alertes & Données", "Systèmes résilients"],
+        tag: "HACKATHON WORKSHOP / CHALLENGE",
+        title: "Public Service Resilience Under Disruption",
+        desc: "Build a resilience prototype for a local public service facing disruption (such as a neighborhood alert and resource-coordination platform during water cuts, transit delays, or extreme heat). Rapid team prototyping combining citizen tools, live data/alerts, and resilient architecture.",
+        skills: ["Citizen Tools", "Alerts & Data", "Resilient Systems"],
       },
       {
         id: "roundtable",
-        category: "conférence",
+        category: "conference",
         featured: false,
-        tag: "TABLE RONDE",
-        title: "Résilience, sécurité et confiance publique dans les systèmes invisibles",
-        desc: "Discussion modérée réunissant des perspectives issues de différentes branches de l’ingénierie : défense des services essentiels, réseaux de transport, hôpitaux et systèmes municipaux face aux perturbations, maintien de la disponibilité cloud/DevOps lors des pics ou crises, et alignement des arbitrages techniques avec le bien-être et la dignité du public.",
-        skills: ["Services essentiels", "Disponibilité Cloud/DevOps", "Confiance publique"],
+        tag: "ROUNDTABLE PANEL",
+        title: "Resilience, Security, and Public Trust in Invisible Systems",
+        desc: "A moderated discussion bringing together engineering leaders across disciplines: defending essential services, transit networks, hospitals, and municipal systems against disruptions, maintaining cloud/DevSecOps availability during traffic spikes or crises, and aligning technical trade-offs with public well-being and dignity.",
+        skills: ["Essential Services", "Cloud/DevSecOps Availability", "Public Trust"],
       },
     ];
 
     const HACKATHON_SCENARIOS = [
       {
-        id: "eau",
-        title: "Coupures d’eau",
-        detail: "Concevoir une plateforme locale d’alerte de quartier et de coordination des ressources pour informer et organiser l’aide lors de coupures d’eau.",
+        id: "water",
+        title: "Water Outages",
+        detail: "Design a local neighborhood alert and resource-coordination platform to inform residents and organize support during water supply cuts.",
       },
       {
         id: "transport",
-        title: "Retards de transport",
-        detail: "Imaginer un outil d’alerte et de coordination pour maintenir l’information et les alternatives de mobilité lors de perturbations des transports.",
+        title: "Transit Delays",
+        detail: "Build a real-time alert and coordination tool to keep commuters informed and provide mobility alternatives during transit disruptions.",
       },
       {
-        id: "chaleur",
-        title: "Forte chaleur",
-        detail: "Prototyper un dispositif d’alerte de quartier et de coordination des ressources locales face aux épisodes de forte chaleur.",
+        id: "heat",
+        title: "Extreme Heat",
+        detail: "Prototype a neighborhood warning and local resource-coordination system to protect vulnerable communities during heatwaves.",
       },
     ];
 
     const FAQ_ITEMS = [
       {
-        q: "L’accès à l’événement est-il gratuit pour les visiteurs ?",
-        a: "Oui, l’accès visiteur est gratuit. Les modalités pratiques pour les visiteurs seront précisées dès l’annonce de la date et du lieu exact à Tanger.",
+        q: "Is visitor admission free for IT DAY’Z 12?",
+        a: "Yes, visitor admission is 100% free. Practical check-in details for visitors will be shared once the exact date and venue in Tangier are announced.",
       },
       {
-        q: "Quand seront annoncés la date, le lieu exact et les intervenants d’IT DAY’Z 12 ?",
-        a: "L’événement se tiendra à Tanger, au Maroc. La date exacte, le lieu précis, l’horaire détaillé et la liste des intervenants de cette 12ᵉ édition sont en cours de finalisation et seront publiés prochainement.",
+        q: "When will the exact date, venue, and speakers for IT DAY’Z 12 be announced?",
+        a: "The event will take place in Tangier, Morocco. The exact date, venue, detailed timetable, and speaker lineup for the 12th edition are currently being finalized and will be published soon.",
       },
       {
-        q: "Comment inscrire une équipe au Défi Hackathon ?",
-        a: "Cliquez sur le bouton d’inscription au Hackathon pour accéder au formulaire dédié et renseigner les informations de votre équipe.",
+        q: "How do we register a team for the Hackathon Challenge?",
+        a: "Click the 'Register for Hackathon' button anywhere on the page to open the registration form and submit your team details.",
       },
       {
-        q: "Pourquoi la section des intervenants affiche-t-elle des personnes des éditions passées ?",
-        a: "Les intervenants de la 12ᵉ édition ne sont pas encore confirmés ; nous présentons donc les intervenants et invités des éditions précédentes pour illustrer l’historique de l’événement.",
+        q: "Why does the speakers section feature guests from previous editions?",
+        a: "The 12th edition speaker lineup has not been officially announced yet, so we highlight speakers and guests from previous editions to showcase the event's track record.",
       },
     ];
 
     /**
      * =========================================================================
-     * 3. RENDU & INTERACTIVITÉ
+     * 3. RENDERING & INTERACTIVITY
      * =========================================================================
      */
-    let activeSimStage = 0;
     let activeProgramFilter = "all";
     let activeHackScenario = 0;
     let activeGalleryFilter = "all";
@@ -982,7 +905,7 @@
 
       if (SITE_CONFIG.logoUrl) {
         document.getElementById("navLogoContainer").innerHTML =
-          `<img src="${SITE_CONFIG.logoUrl}" alt="Logo IT DAY'Z 12" class="w-full h-full object-cover" />`;
+          `<img src="${SITE_CONFIG.logoUrl}" alt="IT DAY'Z 12 Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'font-mono text-[10px] font-bold text-cyan-300 leading-tight text-center\\'>IT<br/>12</span>'" />`;
       }
 
       document.getElementById("footerOrgName").textContent = SITE_CONFIG.organizerName;
@@ -1004,55 +927,27 @@
         .join("");
     }
 
-    function renderSimulator() {
-      document.getElementById("simTimeButtons").innerHTML = SIMULATOR_STAGES.map((stage, idx) => {
-        const isActive = idx === activeSimStage;
-        return `
-          <button type="button" onclick="selectSimStage(${idx})"
-            class="px-3.5 py-2 rounded-xl font-mono text-xs font-semibold transition border ${
-              isActive
-                ? "bg-cyan-400 text-slate-950 border-cyan-400 shadow-lg shadow-cyan-500/20"
-                : "bg-white/5 text-slate-300 border-white/10 hover:border-cyan-400/50 hover:text-white"
-            }">
-            ${stage.label}
-          </button>`;
-      }).join("");
-
-      const stage = SIMULATOR_STAGES[activeSimStage];
-      document.getElementById("simClockBadge").textContent = stage.time;
-      document.getElementById("simStageHeadline").textContent = stage.headline;
-      document.getElementById("simStageSummary").textContent = stage.summary;
-      document.getElementById("simDefenseText").textContent = stage.defense;
-
-      document.getElementById("simAffectedTags").innerHTML = stage.affected
-        .map((item) => `<span class="font-mono text-xs px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">${item}</span>`)
-        .join("");
-
-      const statusConfig = {
-        online: { dot: "bg-emerald-400", badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" },
-        degraded: { dot: "bg-amber-400 animate-pulse", badge: "bg-amber-500/15 text-amber-300 border-amber-500/30" },
-        offline: { dot: "bg-red-500 animate-ping", badge: "bg-red-500/15 text-red-300 border-red-500/30" },
-        recovering: { dot: "bg-cyan-400 animate-pulse", badge: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30" },
-      };
-
-      document.getElementById("simNodesGrid").innerHTML = stage.nodes
-        .map((node) => {
-          const st = statusConfig[node.status];
+    function renderInstitutionalLogos() {
+      document.getElementById("institutionalLogosGrid").innerHTML = SITE_CONFIG.institutionalLogos
+        .map((inst) => {
+          const hasLogo = Boolean(inst.logoUrl && inst.logoUrl.trim());
           return `
-            <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
-              <div class="flex items-center gap-3">
-                <span class="w-2.5 h-2.5 rounded-full ${st.dot}"></span>
-                <span class="font-medium text-sm sm:text-base text-white">${node.name}</span>
+            <div class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-600/40 hover:bg-white hover:shadow-md transition">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-2 shrink-0 overflow-hidden">
+                ${
+                  hasLogo
+                    ? `<img src="${inst.logoUrl}" alt="${inst.name} Logo" class="max-w-full max-h-full object-contain"
+                        onerror="this.outerHTML='<span class=\\'font-mono text-xs font-bold text-slate-700 text-center\\'>${inst.shortBadge}</span>'" />`
+                    : `<span class="font-mono text-xs font-bold text-slate-700 text-center">${inst.shortBadge}</span>`
+                }
               </div>
-              <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded border ${st.badge}">${node.metric}</span>
+              <div class="min-w-0">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-700 block mb-0.5">${inst.tag}</span>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg leading-snug">${inst.name}</h3>
+              </div>
             </div>`;
         })
         .join("");
-    }
-
-    function selectSimStage(idx) {
-      activeSimStage = idx;
-      renderSimulator();
     }
 
     function renderPillars() {
@@ -1073,10 +968,10 @@
 
     function renderProgram() {
       const filters = [
-        { id: "all", label: "Tous les formats (5)" },
-        { id: "conférence", label: "Conférence & Table ronde" },
-        { id: "ateliers", label: "Ateliers (1 & 2)" },
-        { id: "hackathon", label: "Défi Hackathon" },
+        { id: "all", label: "All Formats (5)" },
+        { id: "conference", label: "Keynote & Roundtable" },
+        { id: "workshops", label: "Workshops (1 & 2)" },
+        { id: "hackathon", label: "Hackathon Challenge" },
       ];
 
       document.getElementById("programFilterTabs").innerHTML = filters
@@ -1115,7 +1010,7 @@
                     isDark
                       ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
                       : "bg-amber-100 text-amber-800"
-                  }">HORAIRE À VENIR</span>
+                  }">TIME TBA</span>
                 </div>
                 <h3 class="text-xl font-bold leading-snug mb-3 ${isDark ? "text-white" : "text-slate-900"}">${item.title}</h3>
                 <p class="text-sm leading-relaxed mb-6 ${isDark ? "text-slate-300" : "text-slate-600"}">${item.desc}</p>
@@ -1168,11 +1063,11 @@
 
     function renderGallery() {
       const categories = [
-        { id: "all", label: "Toutes" },
-        { id: "conférences", label: "Conférences" },
-        { id: "ateliers", label: "Ateliers" },
+        { id: "all", label: "All" },
+        { id: "keynotes", label: "Keynotes" },
+        { id: "workshops", label: "Workshops" },
         { id: "hackathon", label: "Hackathon" },
-        { id: "équipe", label: "Équipe" },
+        { id: "team", label: "Team" },
       ];
 
       document.getElementById("galleryFilterTabs").innerHTML = categories
@@ -1205,7 +1100,7 @@
                   hasPhoto
                     ? `<img src="${item.photoUrl}" alt="${item.caption}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
                     : `<div class="w-full h-full blueprint-placeholder flex flex-col items-center justify-center p-4 text-center">
-                        <span class="font-mono text-[11px] text-cyan-300 font-semibold">PHOTO ARCHIVE #0${item.id}</span>
+                        <span class="font-mono text-[11px] text-cyan-300 font-semibold">ARCHIVE PHOTO #0${item.id}</span>
                         <span class="font-mono text-[10px] text-slate-400 mt-1">SITE_CONFIG.gallery[${item.id - 1}].photoUrl</span>
                       </div>`
                 }
@@ -1249,8 +1144,8 @@
       } else {
         container.innerHTML = `
           <div class="w-full h-full blueprint-placeholder flex flex-col items-center justify-center p-8 text-center">
-            <span class="font-mono text-sm text-cyan-400 font-bold mb-2">EMPLACEMENT PHOTO ARCHIVE #0${item.id}</span>
-            <p class="font-mono text-xs text-slate-300 max-w-md">Ajoutez l’URL de votre photo dans <code class="text-cyan-300">SITE_CONFIG.gallery[${item.id - 1}].photoUrl</code>.</p>
+            <span class="font-mono text-sm text-cyan-400 font-bold mb-2">ARCHIVE PHOTO PLACEHOLDER #0${item.id}</span>
+            <p class="font-mono text-xs text-slate-300 max-w-md">Add your photo URL in <code class="text-cyan-300">SITE_CONFIG.gallery[${item.id - 1}].photoUrl</code>.</p>
           </div>`;
       }
     }
@@ -1269,7 +1164,7 @@
                 }
               </div>
               <div class="min-w-0 flex-1">
-                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 inline-block mb-1">${sp.edition} • ÉDITION PASSÉE</span>
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 inline-block mb-1">${sp.edition} • PAST EDITION</span>
                 <h3 class="font-bold text-slate-900 text-base truncate">${sp.name}</h3>
                 <p class="text-sm text-slate-700 font-medium">${sp.role}</p>
                 <p class="text-xs font-mono text-slate-500 mt-0.5">${sp.organization}</p>
@@ -1297,24 +1192,24 @@
     function renderContacts() {
       document.getElementById("directChannelsGrid").innerHTML = `
         <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 block mb-1">01 // CONTACT GÉNÉRAL</span>
-          <h3 class="text-xl font-bold text-slate-900 mb-3">Informations &amp; Participants</h3>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 block mb-1">01 // GENERAL INQUIRIES</span>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Information &amp; Attendees</h3>
           <div class="space-y-2 text-sm">
             <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200">
               <a href="mailto:${SITE_CONFIG.directContacts.generalEmail}" class="font-mono text-teal-800 font-semibold truncate">${SITE_CONFIG.directContacts.generalEmail}</a>
-              <button type="button" onclick="copyText('${SITE_CONFIG.directContacts.generalEmail}')" class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Copier</button>
+              <button type="button" onclick="copyText('${SITE_CONFIG.directContacts.generalEmail}')" class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Copy</button>
             </div>
             <p class="font-mono text-slate-600 px-1">${SITE_CONFIG.directContacts.generalPhone}</p>
           </div>
         </div>
 
         <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 block mb-1">02 // PARTENARIATS</span>
-          <h3 class="text-xl font-bold text-slate-900 mb-3">Sponsoring &amp; Partenariats</h3>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 block mb-1">02 // PARTNERSHIPS</span>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Sponsoring &amp; Partnerships</h3>
           <div class="space-y-2 text-sm">
             <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200">
               <a href="mailto:${SITE_CONFIG.directContacts.sponsoringEmail}" class="font-mono text-teal-800 font-semibold truncate">${SITE_CONFIG.directContacts.sponsoringEmail}</a>
-              <button type="button" onclick="copyText('${SITE_CONFIG.directContacts.sponsoringEmail}')" class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Copier</button>
+              <button type="button" onclick="copyText('${SITE_CONFIG.directContacts.sponsoringEmail}')" class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Copy</button>
             </div>
             <p class="font-mono text-slate-600 px-1">${SITE_CONFIG.directContacts.sponsoringPhone}</p>
           </div>
@@ -1357,7 +1252,7 @@
       document.body.removeChild(textarea);
 
       const toast = document.getElementById("toastBanner");
-      document.getElementById("toastText").textContent = `Copié : ${text}`;
+      document.getElementById("toastText").textContent = `Copied: ${text}`;
       toast.classList.remove("hidden");
       toast.classList.add("flex");
       clearTimeout(window._toastTimer);
@@ -1369,7 +1264,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       applyConfig();
-      renderSimulator();
+      renderInstitutionalLogos();
       renderPillars();
       renderProgram();
       renderHackathon();
@@ -1417,7 +1312,7 @@
           : SITE_CONFIG.directContacts.generalEmail;
 
         const subject = encodeURIComponent(`[IT DAY'Z 12] ${role} — ${name}`);
-        const body = encodeURIComponent(`${msg}\n\n---\nDe : ${name} (${email})\nProfil : ${role}`);
+        const body = encodeURIComponent(`${msg}\n\n---\nFrom: ${name} (${email})\nProfile: ${role}`);
         window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
       });
 
