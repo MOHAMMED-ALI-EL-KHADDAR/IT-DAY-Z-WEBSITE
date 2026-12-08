@@ -5,7 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IT DAY’Z Edition 12 — April 10–11, 2027 | The Invisible Infrastructure | Tangier, Morocco</title>
   <meta name="description" content="IT DAY’Z Edition 12 — April 10–11, 2027 in Tangier, Morocco. The Invisible Infrastructure: The Tech Behind Everyday Life. Organized by Computer Science Club at ENSA Tanger, Université Abdelmalek Essaâdi." />
+  <!-- Canonical URL & Robots -->
+  <link rel="canonical" href="https://itdayz.com/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="IT DAY'Z, IT DAYZ, IT DAY'Z 12, IT DAY'Z Edition 12, ENSA Tanger, ENSAT, Computer Science Club, Hackathon Tangier, Tech Conference Morocco" />
 
+  <!-- Open Graph (Social & Search Previews) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IT DAY’Z Edition 12" />
+  <meta property="og:title" content="IT DAY’Z Edition 12 — April 10–11, 2027 | Tangier, Morocco" />
+  <meta property="og:description" content="Official website of IT DAY’Z Edition 12 (April 10–11, 2027, Tangier). Theme: The Invisible Infrastructure. Organized by Computer Science Club at ENSA Tanger." />
+  <meta property="og:url" content="https://itdayz.com/" />
+  <meta property="og:image" content="https://itdayz.com/PIC/Logo.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IT DAY’Z Edition 12 — April 10–11, 2027 | Tangier" />
+  <meta name="twitter:description" content="Tech conference, workshops, and hackathon at ENSA Tanger. April 10–11, 2027." />
+  <meta name="twitter:image" content="https://itdayz.com/PIC/Logo.png" />
+
+  <!-- Structured Data (JSON-LD Event Schema for Google Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "IT DAY’Z Edition 12",
+    "alternateName": ["IT DAYZ", "IT DAY'Z 12", "IT DAYZ ENSA Tanger"],
+    "description": "IT DAY’Z Edition 12 — The Invisible Infrastructure: The Tech Behind Everyday Life. Tech conference, hands-on workshops, and hackathon challenge in Tangier, Morocco.",
+    "startDate": "2027-04-10T09:00:00+01:00",
+    "endDate": "2027-04-11T18:00:00+01:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+      "@type": "Place",
+      "name": "ENSA Tanger",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Tangier",
+        "addressCountry": "MA"
+      }
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "Computer Science Club - ENSA Tanger",
+      "url": "https://itdayz.com/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "MAD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://itdayz.com/"
+    }
+  }
+  </script>
   <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -471,7 +524,7 @@
 
       <!-- Committee Leads / Cells -->
       <h3 class="font-display font-bold text-xl text-slate-900 mb-5">Committee leads &amp; departments</h3>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14" id="committeeGrid"></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-14" id="committeeGrid"></div>
 
       <!-- Quick Contact Form & Venue Info -->
       <div class="grid lg:grid-cols-12 gap-8 items-start bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10">
@@ -676,25 +729,32 @@
           linkedin: "https://www.linkedin.com/in/mohammed-ali-el-khaddar-94ab4937b",
         },
         {
-          name: "[SPONSORING_LEAD_NAME]",
-          role: "Sponsoring & Partnerships Lead",
+          name: "Insaf Hamdane",
+          role: "Sponsoring Lead",
           email: "[SPONSORING_LEAD_EMAIL]",
           phone: "[SPONSORING_LEAD_PHONE]",
           linkedin: "[SPONSORING_LEAD_LINKEDIN]",
         },
         {
           name: "[TECHNICAL_LEAD_NAME]",
-          role: "Technical & Workshops Lead",
+          role: "Logistics Lead",
           email: "[TECHNICAL_LEAD_EMAIL]",
           phone: "[TECHNICAL_LEAD_PHONE]",
           linkedin: "[TECHNICAL_LEAD_LINKEDIN]",
         },
         {
           name: "[COMMS_LEAD_NAME]",
-          role: "Communications & Media Lead",
+          role: "External relations Lead",
           email: "[COMMS_LEAD_EMAIL]",
           phone: "[COMMS_LEAD_PHONE]",
           linkedin: "[COMMS_LEAD_LINKEDIN]",
+        },
+        {
+          name: "[MEDIA_LEAD_NAME]",
+          role: "Media Lead",
+          email: "[MEDIA_LEAD_EMAIL]",
+          phone: "[MEDIA_LEAD_PHONE]",
+          linkedin: "[MEDIA_LEAD_LINKEDIN]",
         },
       ],
 
@@ -757,42 +817,42 @@
           role: "Tech Entrepreneur",
           organization: "Korair",
           edition: "Edition 11",
-          photoUrl: "",
+          photoUrl: "/PIC/Zakaria-Fahim.jpg",
         },
         {
           name: "Mohammed Chairi Mahjour",
           role: "VP Engineering",
           organization: "Chari Super App and BaaS",
           edition: "Edition 11",
-          photoUrl: "",
+          photoUrl: "/PIC/Mohammed-Chairi-Mahjour.png",
         },
         {
           name: "Reda Grain",
           role: "CEO & Founder",
           organization: "NETWEERK",
           edition: "Edition 11",
-          photoUrl: "",
+          photoUrl: "/PIC/Reda-Grain.png",
         },
         {
           name: "Amine Sennouni",
           role: "University Professor",
           organization: "ESI",
           edition: "Edition 11",
-          photoUrl: "",
+          photoUrl: "/PIC/Amine-Sennouni.jpg",
         },
         {
           name: "Hamza Gomairi",
           role: "[SPEAKER_5_ROLE]",
           organization: "[ORGANIZATION_5]",
           edition: "Edition 11",
-          photoUrl: "",
+          photoUrl: "/PIC/Hamza-Gomairi.jpg",
         },
         {
           name: "DR. Oumaima El Kouari",
           role: "Artificial Intelligence Trainer",
           organization: "CMC Tanger",
           edition: "Edition 11",
-          photoUrl: "",
+          photoUrl: "/PIC/DR-Oumaima-El-Kouari.jpg",
         },
       ],
     };
