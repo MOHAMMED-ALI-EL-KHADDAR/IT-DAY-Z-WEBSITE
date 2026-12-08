@@ -689,7 +689,7 @@
             Abdelmalek Essaâdi • April 10–11, 2027
           </p>
           <p class="text-xs text-slate-500 mt-1">
-            IT DAY'Z / IT DAYZ — Annual Engineering &amp; Technology Event in Tangier, Morocco.
+            IT DAY'Z — Annual Engineering &amp; Technology Event in Tangier, Morocco.
           </p>
         </div>
 
@@ -877,7 +877,7 @@
         {
           id: "university",
           tag: "UNIVERSITY",
-          name: "Université Abdelmalek Essaâdi",
+          name: "University Abdelmalek Essaâdi",
           shortBadge: "UAE",
           logoUrl: "./PIC/university-logo.png",
         },
@@ -1730,7 +1730,7 @@
         }
       });
 
-      // Contact Form -> Email
+      // Contact Form -> Open Gmail Compose
       document.getElementById("contactForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("formName").value.trim();
@@ -1744,7 +1744,9 @@
 
         const subject = encodeURIComponent(`[IT DAY'Z 12] ${role} — ${name}`);
         const body = encodeURIComponent(`${msg}\n\n---\nFrom: ${name} (${email})\nProfile: ${role}`);
-        window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${subject}&body=${body}`;
+
+        window.open(gmailUrl, "_blank", "noopener,noreferrer");
       });
 
       // Scroll Reveal Observer
