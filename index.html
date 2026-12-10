@@ -6,33 +6,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IT DAY’Z Edition 12 — April 10–11, 2027 | The Invisible Infrastructure | Tangier, Morocco</title>
   <meta name="description"
-    content="IT DAY’Z Edition 12 — April 10–11, 2027 in Tangier, Morocco. The Invisible Infrastructure: The Tech Behind Everyday Life. Organized by Computer Science Club at ENSA Tanger, Université Abdelmalek Essaâdi." />
+    content="IT DAY’Z Edition 12 — April 10–11, 2027 in Tangier, Morocco. The Invisible Infrastructure: The Tech Behind Everyday Life. Organized by Computer Science Club at ENSA Tanger, University Abdelmalek Essaâdi." />
 
   <!-- Browser Tab Icon (Favicon) -->
   <link rel="icon" type="image/png" href="./PIC/Logo.png" />
   <link rel="apple-touch-icon" href="./PIC/Logo.png" />
 
-  <!-- Canonical URL & Robots -->
+  <!-- Canonical URL & Robots (Update domain URL once deployed) -->
   <link rel="canonical" href="https://itdayz.com/" />
   <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#06090f" />
   <meta name="keywords"
     content="IT DAY'Z, IT DAYZ, IT DAY'Z 12, IT DAY'Z Edition 12, ENSA Tanger, ENSAT, Computer Science Club, Hackathon Tangier, Tech Conference Morocco" />
 
-  <!-- Open Graph (Social & Search Previews) -->
+  <!-- Open Graph (Social & Search Previews — Place a 1200x630px banner at ./PIC/og-banner.png) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="IT DAY’Z Edition 12" />
   <meta property="og:title" content="IT DAY’Z Edition 12 — April 10–11, 2027 | Tangier, Morocco" />
   <meta property="og:description"
     content="Official website of IT DAY’Z Edition 12 (April 10–11, 2027, Tangier). Theme: The Invisible Infrastructure. Organized by Computer Science Club at ENSA Tanger." />
   <meta property="og:url" content="https://itdayz.com/" />
-  <meta property="og:image" content="https://itdayz.com/PIC/Logo.png" />
+  <meta property="og:image" content="https://itdayz.com/PIC/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="IT DAY’Z Edition 12 — April 10–11, 2027 | Tangier" />
   <meta name="twitter:description"
     content="Tech conference, workshops, and hackathon at ENSA Tanger. April 10–11, 2027." />
-  <meta name="twitter:image" content="https://itdayz.com/PIC/Logo.png" />
+  <meta name="twitter:image" content="https://itdayz.com/PIC/og-banner.png" />
 
   <!-- Structured Data (JSON-LD Event Schema for Google Rich Results) -->
   <script type="application/ld+json">
@@ -46,6 +49,7 @@
     "endDate": "2027-04-11T18:00:00+01:00",
     "eventStatus": "https://schema.org/EventScheduled",
     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "image": ["https://itdayz.com/PIC/og-banner.png"],
     "location": {
       "@type": "Place",
       "name": "ENSA Tanger",
@@ -140,7 +144,6 @@
     }
 
     @keyframes pulseGlow {
-
       0%,
       100% {
         box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.35);
@@ -202,14 +205,15 @@
       </a>
 
       <!-- Navigation Links -->
-      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+      <div class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
         <a href="#pillars" class="hover:text-cyan-400 transition">Tracks</a>
         <a href="#program" class="hover:text-cyan-400 transition">Program</a>
         <a href="#planning" class="hover:text-cyan-400 transition">Planning</a>
         <a href="#hackathon" class="hover:text-cyan-400 transition">Hackathon</a>
         <a href="#legacy" class="hover:text-cyan-400 transition">Past Editions</a>
-        <a href="#faq" class="hover:text-cyan-400 transition">FAQ</a>
         <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+        <a href="#faq" class="hover:text-cyan-400 transition">FAQ</a>
+        <a href="#partners" class="hover:text-cyan-400 transition">Partners</a>
       </div>
 
       <!-- CTA Button + Mobile Menu -->
@@ -238,6 +242,7 @@
       <a href="#program" class="block py-1.5 hover:text-cyan-400">Program</a>
       <a href="#planning" class="block py-1.5 hover:text-cyan-400">Planning</a>
       <a href="#hackathon" class="block py-1.5 hover:text-cyan-400">Hackathon</a>
+      <a href="#partners" class="block py-1.5 hover:text-cyan-400">Partners</a>
       <a href="#legacy" class="block py-1.5 hover:text-cyan-400">Past Editions</a>
       <a href="#faq" class="block py-1.5 hover:text-cyan-400">FAQ</a>
       <a href="#contact" class="block py-1.5 hover:text-cyan-400">Contact</a>
@@ -248,14 +253,14 @@
   </nav>
 
   <!-- =====================================================================
-       INSTITUTIONAL LOGOS BAR (UNIVERSITY + SCHOOL + ORGANIZING CLUB)
+       INSTITUTIONAL LOGOS BAR (COMPACT HEIGHT)
        ===================================================================== -->
-  <section id="institutions" class="bg-white border-b border-slate-200 py-3 sm:py-4">
+  <section id="institutions" class="bg-white border-b border-slate-200 py-4 sm:py-5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div id="institutionalLogosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch"></div>
+      <div id="institutionalLogosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch"></div>
     </div>
   </section>
+
   <!-- =====================================================================
        HERO SECTION
        ===================================================================== -->
@@ -311,10 +316,10 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
-            <a href="#contact"
+            <button type="button" onclick="openSponsorDeckModal('Official Sponsor')"
               class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/20 hover:border-cyan-400/60 font-semibold px-6 py-3.5 rounded-xl transition">
-              <span>Become a Partner / Contact Us</span>
-            </a>
+              <span>Become a Partner / Request Deck</span>
+            </button>
             <a href="#planning"
               class="inline-flex items-center gap-2 text-sm font-mono text-cyan-300 hover:text-cyan-200 px-2 py-2 transition">
               <span>View Event Planning</span>
@@ -340,8 +345,8 @@
                   April 10–11, 2027 (Sat–Sun)</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
-                <dt class="font-mono text-xs text-slate-400">CITY </dt>
-                <dd class="font-semibold text-white text-right">Tangier, Morocco </dd>
+                <dt class="font-mono text-xs text-slate-400">CITY</dt>
+                <dd class="font-semibold text-white text-right">Tangier, Morocco</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
                 <dt class="font-mono text-xs text-slate-400">FORMATS</dt>
@@ -362,10 +367,93 @@
       </div>
     </div>
   </header>
+
+  <!-- =====================================================================
+       OVERLAPPING T-MINUS COUNTDOWN BRIDGE (HERO -> TRACKS)
+       ===================================================================== -->
+  <section aria-label="Event Countdown" class="relative z-20 -mt-12 sm:-mt-14 mb-0 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div
+        class="relative rounded-3xl bg-slateDark/95 backdrop-blur-xl border border-cyan-400/35 shadow-[0_24px_60px_-15px_rgba(6,9,15,0.65)] p-5 sm:p-7 overflow-hidden">
+        <!-- Subtle top cyan accent line -->
+        <div
+          class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent">
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <!-- Left Status & Telemetry Info -->
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+              <span id="countdownStatusLabel">COUNTDOWN</span>
+            </div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">
+              Doors Open: April 10, 2027
+            </h2>
+            <p class="font-mono text-xs text-slate-400">
+              Tangier, Morocco • UTC+1 (Morocco Time)
+            </p>
+          </div>
+
+          <!-- Right Digital Readout Boxes -->
+          <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4 shrink-0">
+            <!-- DAYS -->
+            <div
+              class="rounded-2xl bg-obsidian/90 border border-white/10 px-3 py-3 sm:px-6 sm:py-4 text-center min-w-[72px] sm:min-w-[104px] shadow-inner">
+              <div id="cdDays"
+                class="font-mono font-bold text-2xl sm:text-4xl text-white tabular-nums tracking-tight">
+                000
+              </div>
+              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-cyan-400 mt-1">
+                Days
+              </div>
+            </div>
+
+            <!-- HOURS -->
+            <div
+              class="rounded-2xl bg-obsidian/90 border border-white/10 px-3 py-3 sm:px-6 sm:py-4 text-center min-w-[72px] sm:min-w-[104px] shadow-inner">
+              <div id="cdHours"
+                class="font-mono font-bold text-2xl sm:text-4xl text-white tabular-nums tracking-tight">
+                00
+              </div>
+              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-cyan-400 mt-1">
+                Hours
+              </div>
+            </div>
+
+            <!-- MINUTES -->
+            <div
+              class="rounded-2xl bg-obsidian/90 border border-white/10 px-3 py-3 sm:px-6 sm:py-4 text-center min-w-[72px] sm:min-w-[104px] shadow-inner">
+              <div id="cdMinutes"
+                class="font-mono font-bold text-2xl sm:text-4xl text-white tabular-nums tracking-tight">
+                00
+              </div>
+              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-cyan-400 mt-1">
+                Minutes
+              </div>
+            </div>
+
+            <!-- SECONDS -->
+            <div
+              class="rounded-2xl bg-obsidian/90 border border-cyan-400/40 px-3 py-3 sm:px-6 sm:py-4 text-center min-w-[72px] sm:min-w-[104px] shadow-lg shadow-cyan-500/10">
+              <div id="cdSeconds"
+                class="font-mono font-bold text-2xl sm:text-4xl text-cyan-300 tabular-nums tracking-tight">
+                00
+              </div>
+              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-cyan-400 mt-1">
+                Seconds
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- =====================================================================
        SECTION 1: FIVE ENGINEERING DISCIPLINES COVERED
        ===================================================================== -->
-  <section id="pillars" class="py-20 sm:py-24 bg-grid-light border-b border-slate-200">
+  <section id="pillars" class="pt-10 pb-20 sm:pt-12 sm:pb-24 bg-grid-light border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div class="max-w-3xl">
@@ -425,7 +513,7 @@
         <div id="planningActionSlot" class="shrink-0"></div>
       </div>
 
-      <!-- Planning Display Container (Auto-switches between COMING SOON and uploaded image) -->
+      <!-- Planning Display Container -->
       <div id="planningContainer"></div>
     </div>
   </section>
@@ -563,35 +651,19 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 6: FAQ
-       ===================================================================== -->
-  <section id="faq" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-200">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="text-center mb-12">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 06 — FAQ</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-          Frequently asked questions
-        </h2>
-      </div>
-
-      <div class="space-y-3.5" id="faqContainer"></div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTION 7: ORGANIZING COMMITTEE & CONTACT
+       SECTION 6: ORGANIZING COMMITTEE & CONTACT
        ===================================================================== -->
   <section id="contact" class="py-20 sm:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="max-w-3xl mb-12">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 07 — COMMITTEE
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 06 — COMMITTEE
           &amp; CONTACT</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
           Organizing committee &amp; contact
         </h2>
         <p class="text-slate-600 text-base sm:text-lg">
           Need information, want to discuss a sponsorship package, or connect with our team? Reach out directly to our
-          committees.
+          committees or send a message below.
         </p>
       </div>
 
@@ -629,13 +701,13 @@
           <form id="contactForm" class="space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Full Name</label>
+                <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Full Name *</label>
                 <input type="text" id="formName" required
                   class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
                   placeholder="Your name" />
               </div>
               <div>
-                <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Email Address</label>
+                <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Email Address *</label>
                 <input type="email" id="formEmail" required
                   class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
                   placeholder="name@example.com" />
@@ -643,7 +715,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Profile</label>
+              <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Profile *</label>
               <select id="formRole"
                 class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
                 <option value="Visitor / Student">Visitor / Student</option>
@@ -654,15 +726,17 @@
             </div>
 
             <div>
-              <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Message</label>
+              <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Message *</label>
               <textarea id="formMessage" rows="4" required
                 class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
                 placeholder="Write your message here..."></textarea>
             </div>
 
-            <button type="submit"
+            <div id="contactFormFeedback" class="hidden rounded-xl p-3.5 text-xs font-mono"></div>
+
+            <button type="submit" id="contactSubmitBtn"
               class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-lg">
-              <span>Send via Email</span>
+              <span>Send Message</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -670,6 +744,91 @@
           </form>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 7: FAQ
+       ===================================================================== -->
+  <section id="faq" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-12">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 07 — FAQ</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+          Frequently asked questions
+        </h2>
+      </div>
+
+      <div class="space-y-3.5" id="faqContainer"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 8: PARTNERS & SPONSORS (SPONSORSHIP DECK BANNER ONLY)
+       ===================================================================== -->
+  <section id="partners" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 08 — PARTNERS
+            &amp; SPONSORS</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
+            Sponsors &amp; Ecosystem Partners
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Organizations, technology leaders, and ecosystem partners supporting engineering talent at IT DAY’Z Edition
+            12.
+          </p>
+        </div>
+
+        <button type="button" onclick="openSponsorDeckModal('Official Sponsor')"
+          class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-md shrink-0">
+          <span>Become a Sponsor</span>
+          <span>↗</span>
+        </button>
+      </div>
+
+      <!-- Sponsorship Deck Request Banner -->
+      <div
+        class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 block mb-1">EDITION 12
+            SPONSORSHIP PACKAGES</span>
+          <h3 class="font-bold text-slate-900 text-lg sm:text-xl mb-1">
+            Showcase your engineering team at IT DAY’Z 12
+          </h3>
+          <p class="text-sm text-slate-600 max-w-2xl">
+            Host a technical workshop, sponsor a hackathon track, or join our keynote roundtable in front of hundreds of
+            engineering students and faculty in Tangier.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <button type="button" onclick="openSponsorDeckModal('Official Sponsor')"
+            class="inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-600 text-white font-semibold text-sm px-5 py-3 rounded-xl transition shadow-md">
+            <span>Request Sponsor Deck</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TOP PAST SPONSORS & PARTNERS BAR
+       ===================================================================== -->
+  <section id="past-sponsors" class="bg-slate-50 border-b border-slate-200 py-5 sm:py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-teal-700">
+            // PAST SPONSORS &amp; PARTNERS
+          </span>
+          <span class="hidden sm:inline-block font-mono text-[11px] text-slate-400">
+            PREVIOUS IT DAY’Z EDITIONS
+          </span>
+        </div>
+      </div>
+
+      <div id="pastSponsorsTopGrid" class="flex flex-wrap justify-center gap-3.5"></div>
     </div>
   </section>
 
@@ -685,7 +844,7 @@
             <span>IT DAY’Z <span class="text-cyan-400">Edition 12</span></span>
           </div>
           <p class="text-sm text-slate-400">
-            Organized by <span id="footerOrgName" class="text-slate-200 font-medium"></span> — ENSA Tanger, Université
+            Organized by <span id="footerOrgName" class="text-slate-200 font-medium"></span> — ENSA Tanger, University
             Abdelmalek Essaâdi • April 10–11, 2027
           </p>
           <p class="text-xs text-slate-500 mt-1">
@@ -702,6 +861,86 @@
       </div>
     </div>
   </footer>
+
+  <!-- =====================================================================
+       SPONSOR DECK REQUEST MODAL (GOOGLE SHEETS APPS SCRIPT)
+       ===================================================================== -->
+  <div id="sponsorDeckModal"
+    class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+    role="dialog" aria-modal="true">
+    <div
+      class="relative max-w-xl w-full bg-slateDark border border-teal-400/35 rounded-3xl overflow-hidden shadow-2xl text-white my-8">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-obsidian">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-teal-400 block">IT DAY’Z 12 • SPONSORSHIP
+            DECK</span>
+          <h3 class="font-display font-bold text-xl text-white">Request Sponsorship Deck</h3>
+        </div>
+        <button type="button" id="closeDeckModalBtn"
+          class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white font-mono text-sm flex items-center justify-center transition">✕</button>
+      </div>
+
+      <form id="sponsorDeckForm" class="p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Company / Organization *</label>
+            <input type="text" id="deckCompany" required placeholder="e.g. Acme Tech"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Your Name *</label>
+            <input type="text" id="deckContactName" required placeholder="Full name"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Work Email *</label>
+            <input type="email" id="deckEmail" required placeholder="partnerships@company.com"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Phone / WhatsApp *</label>
+            <input type="tel" id="deckPhone" required placeholder="+212 6 XX XX XX XX"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Preferred Sponsorship Tier *</label>
+          <select id="deckTier" required
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400">
+            <option value="Official Sponsor">Official Sponsor</option>
+            <option value="Diamond Sponsor">Diamond Sponsor</option>
+            <option value="Platinum Sponsor">Platinum Sponsor</option>
+            <option value="Gold Sponsor">Gold Sponsor</option>
+            <option value="Silver Sponsor">Silver Sponsor</option>
+            <option value="Media & Community Partner">Media &amp; Community Partner</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Notes / Questions (Optional)</label>
+          <textarea id="deckNotes" rows="3" placeholder="Any specific goals, workshop ideas, or questions..."
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400"></textarea>
+        </div>
+
+        <div id="deckFormFeedback" class="hidden rounded-xl p-3.5 text-xs font-mono"></div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" id="cancelDeckModalBtn"
+            class="px-5 py-3 rounded-xl border border-white/15 text-slate-300 hover:text-white text-sm font-semibold transition">
+            Cancel
+          </button>
+          <button type="submit" id="deckSubmitBtn"
+            class="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition shadow-lg">
+            <span>Request Deck</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- =====================================================================
        HACKATHON REGISTRATION MODAL (GOOGLE SHEETS APPS SCRIPT)
@@ -856,19 +1095,19 @@
   <script>
     /**
      * =========================================================================
-     * 1. SITE_CONFIG — EDIT YOUR LOGOS, PLANNING IMAGE, LINKS & CONTACTS HERE
+     * 1. SITE_CONFIG — EDIT YOUR LOGOS, PARTNERS, PLANNING, LINKS & CONTACTS
      * =========================================================================
      */
     const SITE_CONFIG = {
       organizerName: "Computer Science Club",
       logoUrl: "./PIC/Logo.png",
 
-      // Paste your deployed Google Apps Script Web App URL here:
-      hackathonAppsScriptUrl: "https://script.google.com/macros/s/AKfycbzIPPOfhuwTtPnByjPcwMTix3SI-ve14X47OjGsyxZSs0d9AXFBQe9S7T0N_Ub7F9ZsUQ/exec",
+      // Google Apps Script Web App URL (Handles Hackathon, Contact & Sponsor Deck forms):
+      appsScriptUrl: "https://script.google.com/macros/s/AKfycbzIPPOfhuwTtPnByjPcwMTix3SI-ve14X47OjGsyxZSs0d9AXFBQe9S7T0N_Ub7F9ZsUQ/exec",
 
       // Event Planning Image:
-      // Leave "" to display the big COMING SOON banner.
-      // When ready, set to "./PIC/planning.png" (or any image URL) — COMING SOON automatically hides!
+      // Leave "" to display the COMING SOON banner.
+      // When ready, set to "./PIC/planning.png" — COMING SOON automatically hides!
       planningImageUrl: "",
       planningImageAlt: "IT DAY'Z Edition 12 Official Planning — April 10–11, 2027",
 
@@ -897,6 +1136,100 @@
         },
       ],
 
+      // Past Sponsors & Partners from previous IT DAY'Z editions
+      pastSponsors: [
+        {
+          name: "ISIC",
+          edition: "",
+          logoUrl: "./PIC/isic.png",
+          website: "",
+        },
+        {
+          name: "Chambre de Commerce d'Industrie et de Services",
+          edition: "",
+          logoUrl: "./PIC/ccis.jpg",
+          website: "",
+        },
+        {
+          name: "SNRT",
+          edition: "",
+          logoUrl: "./PIC/snrt.jpg",
+          website: "",
+        },
+        {
+          name: "CIH BANK",
+          edition: "",
+          logoUrl: "./PIC/cih.png",
+          website: "",
+        },
+        {
+          name: "AMerican Language Center",
+          edition: "",
+          logoUrl: "./PIC/alc.png",
+          website: "",
+        },
+        {
+          name: "BANK OF AFRICA",
+          edition: "",
+          logoUrl: "./PIC/BMCE.png",
+          website: "",
+        },
+        {
+          name: "AMAN GROUP",
+          edition: "",
+          logoUrl: "./PIC/amangrp.jpg",
+          website: "",
+        },
+        {
+          name: "BANK POPULAIRE",
+          edition: "",
+          logoUrl: "./PIC/bp.jpg",
+          website: "",
+        },
+        {
+          name: "CBI",
+          edition: "",
+          logoUrl: "./PIC/CBI.png",
+          website: "",
+        },
+        {
+          name: "DATA PROTECT",
+          edition: "",
+          logoUrl: "./PIC/DP.png",
+          website: "",
+        },
+        {
+          name: "HEM University",
+          edition: "",
+          logoUrl: "./PIC/HEM.png",
+          website: "",
+        },
+        {
+          name: "IKLYLE CULTURAL CENTER",
+          edition: "",
+          logoUrl: "./PIC/iklyle.jpg",
+          website: "",
+        },
+        {
+          name: "Medi1radio",
+          edition: "",
+          logoUrl: "./PIC/M1R.png",
+          website: "",
+        },
+        {
+          name: "MOROCCAN OLYMPIADS IN INFORMATICS",
+          edition: "",
+          logoUrl: "./PIC/MOIF.png",
+          website: "",
+        },
+        {
+          name: "TECHNOPARK",
+          edition: "",
+          logoUrl: "./PIC/Technopark.png",
+          website: "",
+        },
+      ],
+
       hackathonDetails: {
         eligibility: "University & engineering students (teams of 2 to 5 members).",
         teamInfo: "Register your team directly via the online registration form.",
@@ -912,7 +1245,6 @@
       socials: {
         instagram: "https://www.instagram.com/itdayzensat?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==",
         linkedin: "https://www.linkedin.com/company/it-day/",
-        facebook: "https://www.facebook.com/itday.ensat",
       },
 
       // Organizing Committee & Leads
@@ -948,7 +1280,7 @@
         {
           name: "Souhail AGOURI",
           role: "Media Lead",
-          email: "agourisouhail.education@gmail.com",
+          email: "agouri.souhail@etu.uae.ac.ma",
           phone: "+212 6 23 70 47 24",
           linkedin: "https://www.linkedin.com/in/souhail-agouri-76ab50389/",
         },
@@ -1196,6 +1528,19 @@
       document.getElementById("hackathonModal").classList.add("hidden");
     }
 
+    function openSponsorDeckModal(selectedTier = "Official Sponsor") {
+      const tierSelect = document.getElementById("deckTier");
+      if (tierSelect && selectedTier) {
+        tierSelect.value = selectedTier;
+      }
+      document.getElementById("sponsorDeckModal").classList.remove("hidden");
+      document.getElementById("mobileMenu").classList.add("hidden");
+    }
+
+    function closeSponsorDeckModal() {
+      document.getElementById("sponsorDeckModal").classList.add("hidden");
+    }
+
     function applyConfig() {
       ["navHackathonBtn", "mobileHackathonBtn", "heroHackathonBtn", "mainHackathonCta"].forEach((id) => {
         const el = document.getElementById(id);
@@ -1219,7 +1564,6 @@
       const socialIcons = {
         instagram: `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM17.2 6a1 1 0 110 2 1 1 0 010-2z"/></svg>`,
         linkedin: `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4.5 3a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3V9zm6 0h3v1.7C12.6 9.6 13.9 9 15.3 9 18 9 21 10.4 21 14.5V21h-3v-5.8c0-1.6-.6-2.7-2.1-2.7-1.6 0-2.9 1.1-2.9 3V21H9V9z"/></svg>`,
-        facebook: `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M14 8V6.5c0-.7.2-1 1.2-1H17V2h-2.7C11.4 2 10 3.7 10 6v2H7.5v3.5H10V22h4V11.5h2.8L17.3 8H14z"/></svg>`,
       };
 
       document.getElementById("footerSocials").innerHTML = Object.entries(SITE_CONFIG.socials)
@@ -1237,8 +1581,8 @@
         .map((inst) => {
           const hasLogo = Boolean(inst.logoUrl && inst.logoUrl.trim());
           return `
-            <div class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-600/40 hover:bg-white hover:shadow-md transition">
-              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-2 shrink-0 overflow-hidden">
+            <div class="flex items-center gap-3.5 p-3 sm:p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-600/40 hover:bg-white hover:shadow-md transition">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
                 ${hasLogo
               ? `<img src="${inst.logoUrl}" alt="${inst.name} Logo" class="max-w-full max-h-full object-contain"
                         onerror="this.outerHTML='<span class=\\'font-mono text-xs font-bold text-slate-700 text-center\\'>${inst.shortBadge}</span>'" />`
@@ -1247,9 +1591,58 @@
               </div>
               <div class="min-w-0">
                 <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-700 block mb-0.5">${inst.tag}</span>
-                <h3 class="font-bold text-slate-900 text-base sm:text-lg leading-snug">${inst.name}</h3>
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${inst.name}</h3>
               </div>
             </div>`;
+        })
+        .join("");
+    }
+
+    function renderPastSponsors() {
+      const grid = document.getElementById("pastSponsorsTopGrid");
+      const section = document.getElementById("past-sponsors");
+      const list = Array.isArray(SITE_CONFIG.pastSponsors) ? SITE_CONFIG.pastSponsors : [];
+
+      if (!grid || !section) return;
+
+      if (list.length === 0) {
+        section.classList.add("hidden");
+        return;
+      }
+
+      section.classList.remove("hidden");
+      grid.innerHTML = list
+        .map((sp) => {
+          const hasLogo = Boolean(sp.logoUrl && sp.logoUrl.trim());
+          const inner = `
+           <div class="h-14 sm:h-16 w-full flex items-center justify-center mb-2.5 px-1">
+              ${
+                hasLogo
+                  ? `<img src="${sp.logoUrl}" alt="${sp.name}" loading="lazy"
+                      class="max-h-full max-w-[180px] w-auto object-contain grayscale group-hover:grayscale-0 transition"
+                      onerror="this.outerHTML='<span class=\\'font-mono text-xs font-bold text-slate-700 text-center\\'>${sp.name}</span>'" />`
+                  : `<span class="font-mono text-xs font-bold text-slate-700 text-center">${sp.name}</span>`
+              }
+            </div>
+            <div class="font-bold text-slate-800 text-xs truncate w-full">${sp.name}</div>
+            ${sp.edition ? `<span class="font-mono text-[10px] text-slate-500 mt-0.5">${sp.edition}</span>` : ""}
+          `;
+
+          const cardClasses =
+              "group rounded-2xl bg-white border border-slate-200 p-3.5 flex flex-col items-center justify-center text-center transition w-[calc(50%-0.45rem)] sm:w-[calc(33.333%-0.6rem)] md:w-[calc(25%-0.675rem)] lg:w-[calc(16.666%-0.73rem)]";
+
+          if (sp.website && sp.website.trim()) {
+            return `
+                <a href="${sp.website}" target="_blank" rel="noopener noreferrer"
+                  class="${cardClasses} hover:border-teal-600/50 hover:shadow-md">
+                  ${inner}
+                </a>`;
+            }
+
+            return `
+              <div class="${cardClasses}">
+                ${inner}
+              </div>`;
         })
         .join("");
     }
@@ -1556,7 +1949,7 @@
               <a href="mailto:${SITE_CONFIG.directContacts.generalEmail}" class="font-mono text-teal-800 font-semibold truncate">${SITE_CONFIG.directContacts.generalEmail}</a>
               <button type="button" onclick="copyText('${SITE_CONFIG.directContacts.generalEmail}')" class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Copy</button>
             </div>
-            <p class="font-mono text-slate-600 px-1">${SITE_CONFIG.directContacts.generalPhone}</p>
+            ${SITE_CONFIG.directContacts.generalPhone ? `<p class="font-mono text-slate-600 px-1">${SITE_CONFIG.directContacts.generalPhone}</p>` : ""}
           </div>
         </div>
 
@@ -1568,7 +1961,7 @@
               <a href="mailto:${SITE_CONFIG.directContacts.sponsoringEmail}" class="font-mono text-teal-800 font-semibold truncate">${SITE_CONFIG.directContacts.sponsoringEmail}</a>
               <button type="button" onclick="copyText('${SITE_CONFIG.directContacts.sponsoringEmail}')" class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Copy</button>
             </div>
-            <p class="font-mono text-slate-600 px-1">${SITE_CONFIG.directContacts.sponsoringPhone}</p>
+            ${SITE_CONFIG.directContacts.sponsoringPhone ? `<p class="font-mono text-slate-600 px-1">${SITE_CONFIG.directContacts.sponsoringPhone}</p>` : ""}
           </div>
         </div>
       `;
@@ -1619,9 +2012,55 @@
       }, 2800);
     }
 
+    function initCountdown() {
+      const targetDate = new Date("2027-04-10T09:00:00+01:00").getTime();
+      const endDate = new Date("2027-04-11T18:00:00+01:00").getTime();
+
+      const daysEl = document.getElementById("cdDays");
+      const hoursEl = document.getElementById("cdHours");
+      const minutesEl = document.getElementById("cdMinutes");
+      const secondsEl = document.getElementById("cdSeconds");
+      const statusEl = document.getElementById("countdownStatusLabel");
+
+      if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          daysEl.textContent = "00";
+          hoursEl.textContent = "00";
+          minutesEl.textContent = "00";
+          secondsEl.textContent = "00";
+          if (statusEl) {
+            statusEl.textContent =
+              now <= endDate
+                ? "SYSTEM ONLINE // IT DAY’Z 12 IS LIVE NOW"
+                : "EDITION 12 COMPLETED // THANK YOU FOR JOINING";
+          }
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, "0");
+        hoursEl.textContent = String(hours).padStart(2, "0");
+        minutesEl.textContent = String(minutes).padStart(2, "0");
+        secondsEl.textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       applyConfig();
       renderInstitutionalLogos();
+      renderPastSponsors();
       renderPillars();
       renderProgram();
       renderPlanning();
@@ -1630,12 +2069,67 @@
       renderSpeakers();
       renderFAQ();
       renderContacts();
+      initCountdown();
 
       const mobileBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
       mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
       mobileMenu.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // Sponsor Deck Modal Listeners
+      document.getElementById("closeDeckModalBtn").addEventListener("click", closeSponsorDeckModal);
+      document.getElementById("cancelDeckModalBtn").addEventListener("click", closeSponsorDeckModal);
+      document.getElementById("sponsorDeckModal").addEventListener("click", (e) => {
+        if (e.target.id === "sponsorDeckModal") closeSponsorDeckModal();
+      });
+
+      // Sponsor Deck Form Submit -> Google Sheets Apps Script ("Sponsor_Deck_Requests")
+      document.getElementById("sponsorDeckForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById("deckSubmitBtn");
+        const feedback = document.getElementById("deckFormFeedback");
+
+        const payload = {
+          formType: "sponsor_deck",
+          company: document.getElementById("deckCompany").value.trim(),
+          contactName: document.getElementById("deckContactName").value.trim(),
+          email: document.getElementById("deckEmail").value.trim(),
+          phone: document.getElementById("deckPhone").value.trim(),
+          tier: document.getElementById("deckTier").value,
+          notes: document.getElementById("deckNotes").value.trim(),
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span>Sending...</span>`;
+        feedback.classList.add("hidden");
+
+        try {
+          await fetch(SITE_CONFIG.appsScriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+
+          feedback.className = "rounded-xl p-3.5 text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+          feedback.textContent = "✓ Request recorded! Our sponsoring team will send the deck shortly.";
+          feedback.classList.remove("hidden");
+          e.target.reset();
+
+          setTimeout(() => {
+            closeSponsorDeckModal();
+            feedback.classList.add("hidden");
+          }, 2200);
+        } catch (err) {
+          feedback.className = "rounded-xl p-3.5 text-xs font-mono bg-red-500/15 text-red-300 border border-red-500/30";
+          feedback.textContent = "✕ Network error while sending request. Please try again.";
+          feedback.classList.remove("hidden");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>Request Deck</span>`;
+        }
       });
 
       // Hackathon Modal Listeners
@@ -1652,6 +2146,7 @@
         const feedback = document.getElementById("hackFormFeedback");
 
         const payload = {
+          formType: "hackathon",
           teamName: document.getElementById("hackTeamName").value.trim(),
           teamSize: document.getElementById("hackTeamSize").value,
           leaderName: document.getElementById("hackLeaderName").value.trim(),
@@ -1666,7 +2161,7 @@
         feedback.classList.add("hidden");
 
         try {
-          await fetch(SITE_CONFIG.hackathonAppsScriptUrl, {
+          await fetch(SITE_CONFIG.appsScriptUrl, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1692,6 +2187,46 @@
         }
       });
 
+      // Contact Form Submit -> Google Sheets Apps Script
+      document.getElementById("contactForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById("contactSubmitBtn");
+        const feedback = document.getElementById("contactFormFeedback");
+
+        const payload = {
+          formType: "contact",
+          name: document.getElementById("formName").value.trim(),
+          email: document.getElementById("formEmail").value.trim(),
+          role: document.getElementById("formRole").value,
+          message: document.getElementById("formMessage").value.trim(),
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span>Sending...</span>`;
+        feedback.classList.add("hidden");
+
+        try {
+          await fetch(SITE_CONFIG.appsScriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+
+          feedback.className = "rounded-xl p-3.5 text-xs font-mono bg-emerald-50 text-emerald-800 border border-emerald-300";
+          feedback.textContent = "✓ Message sent! Our committee will get back to you shortly.";
+          feedback.classList.remove("hidden");
+          e.target.reset();
+        } catch (err) {
+          feedback.className = "rounded-xl p-3.5 text-xs font-mono bg-red-50 text-red-800 border border-red-300";
+          feedback.textContent = "✕ Network error while sending your message. Please try again.";
+          feedback.classList.remove("hidden");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>Send Message</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>`;
+        }
+      });
+
       // Lightbox Listeners
       document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
       document.getElementById("lbPrevBtn").addEventListener("click", () => {
@@ -1714,6 +2249,10 @@
 
       // Global Escape / Arrow Key Listeners
       document.addEventListener("keydown", (e) => {
+        const deckModal = document.getElementById("sponsorDeckModal");
+        if (!deckModal.classList.contains("hidden") && e.key === "Escape") {
+          closeSponsorDeckModal();
+        }
         const hackModal = document.getElementById("hackathonModal");
         if (!hackModal.classList.contains("hidden") && e.key === "Escape") {
           closeHackathonModal();
@@ -1728,25 +2267,6 @@
         if (!planModal.classList.contains("hidden") && e.key === "Escape") {
           closePlanningModal();
         }
-      });
-
-      // Contact Form -> Open Gmail Compose
-      document.getElementById("contactForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("formName").value.trim();
-        const email = document.getElementById("formEmail").value.trim();
-        const role = document.getElementById("formRole").value;
-        const msg = document.getElementById("formMessage").value.trim();
-
-        const targetEmail = role.toLowerCase().includes("sponsor")
-          ? SITE_CONFIG.directContacts.sponsoringEmail
-          : SITE_CONFIG.directContacts.generalEmail;
-
-        const subject = encodeURIComponent(`[IT DAY'Z 12] ${role} — ${name}`);
-        const body = encodeURIComponent(`${msg}\n\n---\nFrom: ${name} (${email})\nProfile: ${role}`);
-        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${subject}&body=${body}`;
-
-        window.open(gmailUrl, "_blank", "noopener,noreferrer");
       });
 
       // Scroll Reveal Observer
