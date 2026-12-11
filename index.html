@@ -9,8 +9,8 @@
     content="IT DAY’Z Edition 12 — April 10–11, 2027 in Tangier, Morocco. The Invisible Infrastructure: The Tech Behind Everyday Life. Organized by Computer Science Club at ENSA Tanger, University Abdelmalek Essaâdi." />
 
   <!-- Browser Tab Icon (Favicon) -->
-  <link rel="icon" type="image/png" href="./PIC/Logo.png" />
-  <link rel="apple-touch-icon" href="./PIC/Logo.png" />
+  <link rel="icon" type="image/png" href="./PIC/Logoofficitdayz.webp" />
+  <link rel="apple-touch-icon" href="./PIC/Logoofficitdayz.webp" />
 
   <!-- Canonical URL & Robots (Update domain URL once deployed) -->
   <link rel="canonical" href="https://itdayz.com/" />
@@ -95,8 +95,18 @@
           colors: {
             obsidian: '#06090f',
             slateDark: '#0d131f',
-            cyberCyan: '#22d3ee',
-            cyberTeal: '#0d9488',
+            brandBlue: {
+              DEFAULT: '#059bd4',
+              light: '#38bdf8',
+              dark: '#047aa8',
+              soft: '#e6f6fc',
+            },
+            brandPurple: {
+              DEFAULT: '#7761aa',
+              light: '#9883c7',
+              dark: '#5d4a8a',
+              soft: '#f2eff8',
+            },
             alertAmber: '#f59e0b',
             alertRed: '#ef4444',
           },
@@ -137,20 +147,20 @@
     .blueprint-placeholder {
       background-color: #0f172a;
       background-image:
-        radial-gradient(rgba(34, 211, 238, 0.16) 1px, transparent 1px),
-        linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+        radial-gradient(rgba(5, 155, 212, 0.2) 1px, transparent 1px),
+        linear-gradient(to right, rgba(119, 97, 170, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(5, 155, 212, 0.07) 1px, transparent 1px);
       background-size: 20px 20px, 40px 40px, 40px 40px;
     }
 
     @keyframes pulseGlow {
       0%,
       100% {
-        box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.35);
+        box-shadow: 0 0 0 0 rgba(5, 155, 212, 0.4);
       }
 
       50% {
-        box-shadow: 0 0 0 8px rgba(34, 211, 238, 0);
+        box-shadow: 0 0 0 8px rgba(119, 97, 170, 0);
       }
     }
 
@@ -182,7 +192,7 @@
   </style>
 </head>
 
-<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+<body class="antialiased selection:bg-brandBlue selection:text-white">
 
   <!-- =====================================================================
        STICKY NAVIGATION BAR
@@ -191,35 +201,35 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <!-- Logo / Brand -->
       <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <div id="navLogoContainer"
-          class="w-9 h-9 rounded-lg border border-cyan-400/50 bg-cyan-950/40 flex items-center justify-center overflow-hidden group-hover:border-cyan-400 transition">
-          <span class="font-mono text-[10px] font-bold text-cyan-300 leading-tight text-center">IT<br />12</span>
-        </div>
-        <div>
-          <span class="font-display font-bold text-lg tracking-tight text-white">IT DAY’Z <span
-              class="text-cyan-400">Edition 12</span></span>
-          <span
-            class="hidden sm:inline-block ml-2 font-mono text-[10px] uppercase tracking-widest text-slate-400 border border-white/10 px-2 py-0.5 rounded">Apr
-            10–11, 2027</span>
-        </div>
-      </a>
+  <div id="navLogoContainer"
+    class="h-10 min-w-[2.5rem] px-1.5 rounded-xl border border-brandBlue/40 bg-slateDark flex items-center justify-center overflow-hidden group-hover:border-brandBlue transition">
+    <span class="font-mono text-[10px] font-bold text-brandBlue-light leading-tight text-center">IT<br />12</span>
+  </div>
+  <div class="leading-none">
+    <span class="font-display font-bold text-lg tracking-tight text-white">IT DAY’Z <span
+        class="text-brandBlue">Edition 12</span></span>
+    <span
+      class="hidden sm:inline-block ml-2 font-mono text-[10px] uppercase tracking-widest text-slate-300 border border-brandPurple/40 bg-brandPurple/15 px-2 py-0.5 rounded align-middle">Apr
+      10–11, 2027</span>
+  </div>
+</a>
 
       <!-- Navigation Links -->
       <div class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
-        <a href="#pillars" class="hover:text-cyan-400 transition">Tracks</a>
-        <a href="#program" class="hover:text-cyan-400 transition">Program</a>
-        <a href="#planning" class="hover:text-cyan-400 transition">Planning</a>
-        <a href="#hackathon" class="hover:text-cyan-400 transition">Hackathon</a>
-        <a href="#legacy" class="hover:text-cyan-400 transition">Past Editions</a>
-        <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
-        <a href="#faq" class="hover:text-cyan-400 transition">FAQ</a>
-        <a href="#partners" class="hover:text-cyan-400 transition">Partners</a>
+        <a href="#pillars" class="hover:text-brandBlue transition">Tracks</a>
+        <a href="#program" class="hover:text-brandBlue transition">Program</a>
+        <a href="#planning" class="hover:text-brandBlue transition">Planning</a>
+        <a href="#hackathon" class="hover:text-brandBlue transition">Hackathon</a>
+        <a href="#legacy" class="hover:text-brandBlue transition">Past Editions</a>
+        <a href="#contact" class="hover:text-brandBlue transition">Contact</a>
+        <a href="#faq" class="hover:text-brandBlue transition">FAQ</a>
+        <a href="#partners" class="hover:text-brandBlue transition">Partners</a>
       </div>
 
       <!-- CTA Button + Mobile Menu -->
       <div class="flex items-center gap-3">
         <a id="navHackathonBtn" href="#hackathon"
-          class="hidden sm:inline-flex items-center gap-2 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition shadow-lg shadow-cyan-500/20">
+          class="hidden sm:inline-flex items-center gap-2 bg-brandBlue hover:bg-brandBlue-light text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition shadow-lg shadow-brandBlue/25">
           <span>Register for Hackathon</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -227,7 +237,7 @@
         </a>
 
         <button type="button" id="mobileMenuBtn" aria-label="Open menu"
-          class="md:hidden p-2 rounded-lg border border-white/15 text-slate-200 hover:text-cyan-400 hover:border-cyan-400/50 transition">
+          class="md:hidden p-2 rounded-lg border border-white/15 text-slate-200 hover:text-brandBlue hover:border-brandBlue/50 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -238,16 +248,16 @@
     <!-- Mobile Dropdown Menu -->
     <div id="mobileMenu"
       class="hidden md:hidden bg-slateDark border-b border-white/10 px-4 pt-3 pb-5 space-y-3 text-sm text-slate-200">
-      <a href="#pillars" class="block py-1.5 hover:text-cyan-400">Tracks</a>
-      <a href="#program" class="block py-1.5 hover:text-cyan-400">Program</a>
-      <a href="#planning" class="block py-1.5 hover:text-cyan-400">Planning</a>
-      <a href="#hackathon" class="block py-1.5 hover:text-cyan-400">Hackathon</a>
-      <a href="#partners" class="block py-1.5 hover:text-cyan-400">Partners</a>
-      <a href="#legacy" class="block py-1.5 hover:text-cyan-400">Past Editions</a>
-      <a href="#faq" class="block py-1.5 hover:text-cyan-400">FAQ</a>
-      <a href="#contact" class="block py-1.5 hover:text-cyan-400">Contact</a>
+      <a href="#pillars" class="block py-1.5 hover:text-brandBlue">Tracks</a>
+      <a href="#program" class="block py-1.5 hover:text-brandBlue">Program</a>
+      <a href="#planning" class="block py-1.5 hover:text-brandBlue">Planning</a>
+      <a href="#hackathon" class="block py-1.5 hover:text-brandBlue">Hackathon</a>
+      <a href="#partners" class="block py-1.5 hover:text-brandBlue">Partners</a>
+      <a href="#legacy" class="block py-1.5 hover:text-brandBlue">Past Editions</a>
+      <a href="#faq" class="block py-1.5 hover:text-brandBlue">FAQ</a>
+      <a href="#contact" class="block py-1.5 hover:text-brandBlue">Contact</a>
       <a id="mobileHackathonBtn" href="#hackathon"
-        class="block w-full text-center bg-cyan-400 text-slate-950 font-semibold py-2.5 rounded-lg mt-2">Register for
+        class="block w-full text-center bg-brandBlue text-white font-semibold py-2.5 rounded-lg mt-2">Register for
         Hackathon</a>
     </div>
   </nav>
@@ -265,41 +275,41 @@
        HERO SECTION
        ===================================================================== -->
   <header id="top" class="relative bg-obsidian text-white bg-grid-dark overflow-hidden border-b border-white/10">
-    <!-- Ambient Glows -->
+    <!-- Ambient Glows (#059bd4 + #7761aa) -->
     <div
-      class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[460px] bg-cyan-500/15 blur-[130px] rounded-full">
+      class="pointer-events-none absolute -top-32 left-1/3 -translate-x-1/2 w-[780px] h-[440px] bg-brandBlue/20 blur-[130px] rounded-full">
     </div>
     <div
-      class="pointer-events-none absolute bottom-0 right-0 w-[420px] h-[420px] bg-teal-500/10 blur-[110px] rounded-full">
+      class="pointer-events-none absolute -bottom-16 right-0 w-[560px] h-[440px] bg-brandPurple/25 blur-[125px] rounded-full">
     </div>
 
     <!-- Infrastructure SVG Diagram -->
-    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25" xmlns="http://www.w3.org/2000/svg">
-      <line x1="8%" y1="18%" x2="32%" y2="42%" stroke="#22d3ee" stroke-width="1" class="svg-flow-line" />
-      <line x1="32%" y1="42%" x2="72%" y2="28%" stroke="#22d3ee" stroke-width="1" class="svg-flow-line" />
-      <line x1="72%" y1="28%" x2="90%" y2="62%" stroke="#0d9488" stroke-width="1" class="svg-flow-line" />
-      <circle cx="8%" cy="18%" r="3" fill="#22d3ee" />
-      <circle cx="32%" cy="42%" r="4" fill="#22d3ee" />
-      <circle cx="72%" cy="28%" r="3.5" fill="#0d9488" />
-      <circle cx="90%" cy="62%" r="3" fill="#22d3ee" />
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-35" xmlns="http://www.w3.org/2000/svg">
+      <line x1="8%" y1="18%" x2="32%" y2="42%" stroke="#059bd4" stroke-width="1.2" class="svg-flow-line" />
+      <line x1="32%" y1="42%" x2="72%" y2="28%" stroke="#7761aa" stroke-width="1.2" class="svg-flow-line" />
+      <line x1="72%" y1="28%" x2="90%" y2="62%" stroke="#059bd4" stroke-width="1.2" class="svg-flow-line" />
+      <circle cx="8%" cy="18%" r="3" fill="#059bd4" />
+      <circle cx="32%" cy="42%" r="4" fill="#7761aa" />
+      <circle cx="72%" cy="28%" r="3.5" fill="#7761aa" />
+      <circle cx="90%" cy="62%" r="3" fill="#059bd4" />
     </svg>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-24">
       <!-- Status Badge -->
       <div
-        class="inline-flex flex-wrap items-center gap-2 sm:gap-3 px-3.5 py-2 rounded-full bg-white/[0.04] border border-cyan-400/35 text-xs font-mono text-cyan-300 mb-8 pulse-badge">
-        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+        class="inline-flex flex-wrap items-center gap-2 sm:gap-3 px-3.5 py-2 rounded-full bg-brandPurple/15 border border-brandBlue/40 text-xs font-mono text-brandBlue-light mb-8 pulse-badge">
+        <span class="w-2 h-2 rounded-full bg-brandBlue animate-ping"></span>
         <span>EDITION 12 // APRIL 10–11, 2027 // TANGIER, MOROCCO // FREE VISITOR ACCESS</span>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <!-- Main Copy -->
         <div class="lg:col-span-8">
-          <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-cyan-400 mb-3">
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-brandBlue mb-3">
             IT DAY’Z 12 • TECH CONFERENCE, HANDS-ON WORKSHOPS &amp; HACKATHON CHALLENGE
           </p>
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] mb-5">
-            IT DAY’Z Edition 12 — The Invisible Infrastructure: The Tech Behind Everyday Life
+            IT DAY’Z Edition 12 — <span class="bg-gradient-to-r from-brandBlue-light via-white to-brandPurple-light bg-clip-text text-transparent">The Invisible Infrastructure</span>: The Tech Behind Everyday Life
           </h1>
           <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed mb-9">
             From power grids and fiber backbones to cloud servers, payment rails, and hospital networks — discover how
@@ -310,18 +320,18 @@
           <!-- Action Buttons -->
           <div class="flex flex-wrap items-center gap-4">
             <a id="heroHackathonBtn" href="#hackathon"
-              class="inline-flex items-center justify-center gap-2.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold px-6 py-3.5 rounded-xl transition transform hover:-translate-y-0.5 shadow-xl shadow-cyan-500/25">
+              class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-brandBlue to-brandPurple hover:opacity-95 text-white font-bold px-6 py-3.5 rounded-xl transition transform hover:-translate-y-0.5 shadow-xl shadow-brandBlue/25">
               <span>Register for Hackathon</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
             <button type="button" onclick="openSponsorDeckModal('Official Sponsor')"
-              class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/20 hover:border-cyan-400/60 font-semibold px-6 py-3.5 rounded-xl transition">
+              class="inline-flex items-center justify-center gap-2 bg-brandPurple/15 hover:bg-brandPurple/25 text-white border border-brandPurple/45 hover:border-brandBlue font-semibold px-6 py-3.5 rounded-xl transition">
               <span>Become a Partner / Request Deck</span>
             </button>
             <a href="#planning"
-              class="inline-flex items-center gap-2 text-sm font-mono text-cyan-300 hover:text-cyan-200 px-2 py-2 transition">
+              class="inline-flex items-center gap-2 text-sm font-mono text-brandBlue-light hover:text-white px-2 py-2 transition">
               <span>View Event Planning</span>
               <span>↓</span>
             </a>
@@ -330,18 +340,18 @@
 
         <!-- Edition Overview Panel -->
         <div class="lg:col-span-4">
-          <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-6 backdrop-blur-md shadow-2xl">
+          <div class="rounded-2xl bg-slateDark/90 border border-brandPurple/35 p-6 backdrop-blur-md shadow-2xl">
             <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
               <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">EDITION OVERVIEW</span>
               <span
-                class="font-mono text-xs px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">FREE
+                class="font-mono text-xs px-2.5 py-0.5 rounded bg-brandBlue/15 text-brandBlue-light border border-brandBlue/35">FREE
                 ENTRY</span>
             </div>
             <dl class="space-y-4 text-sm">
               <div class="flex justify-between items-start gap-4">
                 <dt class="font-mono text-xs text-slate-400">DATES</dt>
                 <dd
-                  class="font-mono text-xs font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-1 rounded text-right">
+                  class="font-mono text-xs font-bold text-brandBlue-light bg-brandBlue/10 border border-brandBlue/30 px-2.5 py-1 rounded text-right">
                   April 10–11, 2027 (Sat–Sun)</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
@@ -354,7 +364,7 @@
               </div>
               <div class="flex justify-between items-start gap-4">
                 <dt class="font-mono text-xs text-slate-400">VISITORS</dt>
-                <dd class="font-mono text-xs text-emerald-300 text-right">100% Free Admission</dd>
+                <dd class="font-mono text-xs text-brandPurple-light text-right">100% Free Admission</dd>
               </div>
             </dl>
             <div class="mt-6 pt-4 border-t border-white/10">
@@ -374,17 +384,17 @@
   <section aria-label="Event Countdown" class="relative z-20 -mt-12 sm:-mt-14 mb-0 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
       <div
-        class="relative rounded-3xl bg-slateDark/95 backdrop-blur-xl border border-cyan-400/35 shadow-[0_24px_60px_-15px_rgba(6,9,15,0.65)] p-5 sm:p-7 overflow-hidden">
-        <!-- Subtle top cyan accent line -->
+        class="relative rounded-3xl bg-slateDark/95 backdrop-blur-xl border border-brandPurple/45 shadow-[0_24px_60px_-15px_rgba(6,9,15,0.65)] p-5 sm:p-7 overflow-hidden">
+        <!-- Brand gradient top accent line -->
         <div
-          class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent">
+          class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brandPurple via-brandBlue to-brandPurple">
         </div>
 
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <!-- Left Status & Telemetry Info -->
           <div class="space-y-1.5">
-            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-cyan-400">
-              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-brandBlue">
+              <span class="w-2 h-2 rounded-full bg-brandBlue animate-ping"></span>
               <span id="countdownStatusLabel">COUNTDOWN</span>
             </div>
             <h2 class="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">
@@ -404,7 +414,7 @@
                 class="font-mono font-bold text-2xl sm:text-4xl text-white tabular-nums tracking-tight">
                 000
               </div>
-              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-cyan-400 mt-1">
+              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-brandPurple-light mt-1">
                 Days
               </div>
             </div>
@@ -416,7 +426,7 @@
                 class="font-mono font-bold text-2xl sm:text-4xl text-white tabular-nums tracking-tight">
                 00
               </div>
-              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-cyan-400 mt-1">
+              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-brandPurple-light mt-1">
                 Hours
               </div>
             </div>
@@ -428,19 +438,19 @@
                 class="font-mono font-bold text-2xl sm:text-4xl text-white tabular-nums tracking-tight">
                 00
               </div>
-              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-cyan-400 mt-1">
+              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-brandPurple-light mt-1">
                 Minutes
               </div>
             </div>
 
             <!-- SECONDS -->
             <div
-              class="rounded-2xl bg-obsidian/90 border border-cyan-400/40 px-3 py-3 sm:px-6 sm:py-4 text-center min-w-[72px] sm:min-w-[104px] shadow-lg shadow-cyan-500/10">
+              class="rounded-2xl bg-obsidian/90 border border-brandBlue/50 px-3 py-3 sm:px-6 sm:py-4 text-center min-w-[72px] sm:min-w-[104px] shadow-lg shadow-brandBlue/15">
               <div id="cdSeconds"
-                class="font-mono font-bold text-2xl sm:text-4xl text-cyan-300 tabular-nums tracking-tight">
+                class="font-mono font-bold text-2xl sm:text-4xl text-brandBlue-light tabular-nums tracking-tight">
                 00
               </div>
-              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-cyan-400 mt-1">
+              <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-brandBlue mt-1">
                 Seconds
               </div>
             </div>
@@ -457,7 +467,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div class="max-w-3xl">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 01 —
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandPurple block mb-2">// 01 —
             ENGINEERING TRACKS</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
             Five engineering disciplines covered
@@ -480,7 +490,7 @@
   <section id="program" class="py-20 sm:py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="mb-10">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 02 —
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandPurple block mb-2">// 02 —
           PROGRAM</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
           Five formats. One unifying thread.
@@ -499,7 +509,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 03 — EVENT
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandPurple block mb-2">// 03 — EVENT
             PLANNING</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-2">
             Official 2-Day Schedule
@@ -524,18 +534,20 @@
   <section id="hackathon" class="py-20 sm:py-24 bg-slate-100 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div
-        class="rounded-3xl bg-obsidian text-white p-7 sm:p-12 lg:p-14 relative overflow-hidden shadow-2xl border border-slate-800">
-        <div class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full border border-cyan-400/20">
+        class="rounded-3xl bg-obsidian text-white p-7 sm:p-12 lg:p-14 relative overflow-hidden shadow-2xl border border-brandPurple/40">
+        <div class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full border border-brandBlue/25">
         </div>
-        <div class="pointer-events-none absolute -right-12 -top-12 w-72 h-72 rounded-full border border-teal-400/20">
+        <div class="pointer-events-none absolute -right-12 -top-12 w-72 h-72 rounded-full border border-brandPurple/30">
+        </div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 bg-brandPurple/15 blur-[100px] rounded-full">
         </div>
 
         <div class="relative z-10">
           <div class="flex flex-wrap items-center gap-3 mb-4">
-            <span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">// 04 — HACKATHON
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">// 04 — HACKATHON
               CHALLENGE</span>
             <span
-              class="font-mono text-xs px-3 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">APRIL
+              class="font-mono text-xs px-3 py-0.5 rounded-full bg-brandPurple/20 text-brandPurple-light border border-brandPurple/40">APRIL
               10–11, 2027 • REGISTRATION OPEN</span>
           </div>
 
@@ -552,29 +564,29 @@
             <span class="font-mono text-xs uppercase tracking-wider text-slate-400 block mb-3">EXAMPLE DISRUPTION
               SCENARIOS:</span>
             <div class="flex flex-wrap gap-2.5 mb-4" id="hackScenarioTabs"></div>
-            <p id="hackScenarioDetail" class="text-sm sm:text-base text-cyan-100 leading-relaxed"></p>
+            <p id="hackScenarioDetail" class="text-sm sm:text-base text-brandBlue-soft leading-relaxed"></p>
           </div>
 
           <!-- 4 Key Cards -->
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
             <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">WHO CAN
+              <span class="font-mono text-[11px] uppercase tracking-wider text-brandBlue block mb-2">WHO CAN
                 PARTICIPATE</span>
               <p id="hackEligibilityText" class="text-sm text-slate-200 leading-relaxed"></p>
             </div>
             <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">PROTOTYPE
+              <span class="font-mono text-[11px] uppercase tracking-wider text-brandPurple-light block mb-2">PROTOTYPE
                 PILLARS</span>
               <p class="text-sm text-slate-200 leading-relaxed">Citizen interface, alerts &amp; coordination, resilient
                 system architecture.</p>
             </div>
             <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">DELIVERABLE</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-brandBlue block mb-2">DELIVERABLE</span>
               <p class="text-sm text-slate-200 leading-relaxed">Working resilience prototype and live pitch in front of
                 the jury.</p>
             </div>
             <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-2">TEAM
+              <span class="font-mono text-[11px] uppercase tracking-wider text-brandPurple-light block mb-2">TEAM
                 REGISTRATION</span>
               <p id="hackTeamInfoText" class="text-sm text-slate-200 leading-relaxed"></p>
             </div>
@@ -583,7 +595,7 @@
           <!-- Hackathon CTA & Free Visitor Notice -->
           <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
             <a id="mainHackathonCta" href="#hackathon"
-              class="inline-flex items-center gap-2.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold px-7 py-4 rounded-xl transition transform hover:-translate-y-0.5 shadow-xl shadow-cyan-500/25">
+              class="inline-flex items-center gap-2.5 bg-gradient-to-r from-brandBlue to-brandPurple hover:opacity-95 text-white font-bold px-7 py-4 rounded-xl transition transform hover:-translate-y-0.5 shadow-xl shadow-brandBlue/25">
               <span>Register Your Team for the Hackathon</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -591,7 +603,7 @@
             </a>
 
             <span
-              class="inline-flex items-center gap-2 font-mono text-xs px-3.5 py-2 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+              class="inline-flex items-center gap-2 font-mono text-xs px-3.5 py-2 rounded-xl bg-brandBlue/10 text-brandBlue-light border border-brandBlue/30">
               <span>✓</span>
               <span>Visitor access: free (check-in details announced soon)</span>
             </span>
@@ -609,7 +621,7 @@
       <!-- Photo Gallery -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 05 — PAST
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandPurple block mb-2">// 05 — PAST
             EDITIONS</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-2">
             Highlights from previous editions
@@ -628,7 +640,7 @@
       <div class="pt-16 border-t border-slate-200">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// PREVIOUS
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandPurple block mb-2">// PREVIOUS
               SPEAKERS &amp; GUESTS</span>
             <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-2">
               Speakers and guests from our past editions
@@ -639,8 +651,8 @@
           </div>
 
           <div
-            class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-900 font-mono text-xs shrink-0">
-            <span class="w-2 h-2 rounded-full bg-cyan-600 animate-ping"></span>
+            class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-brandBlue-soft border border-brandBlue/30 text-brandBlue-dark font-mono text-xs shrink-0">
+            <span class="w-2 h-2 rounded-full bg-brandBlue animate-ping"></span>
             <span>IT DAY’Z 12 Lineup — Announced Soon</span>
           </div>
         </div>
@@ -656,7 +668,7 @@
   <section id="contact" class="py-20 sm:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="max-w-3xl mb-12">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 06 — COMMITTEE
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandPurple block mb-2">// 06 — COMMITTEE
           &amp; CONTACT</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
           Organizing committee &amp; contact
@@ -678,7 +690,7 @@
       <div class="grid lg:grid-cols-12 gap-8 items-start bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10">
         <div class="lg:col-span-5 space-y-6">
           <div>
-            <span class="font-mono text-xs uppercase tracking-wider text-teal-700 font-bold block mb-1">DATES &amp;
+            <span class="font-mono text-xs uppercase tracking-wider text-brandPurple font-bold block mb-1">DATES &amp;
               LOCATION</span>
             <h4 class="text-2xl font-bold text-slate-900 mb-2">April 10–11, 2027 • Tangier</h4>
             <p class="text-sm text-slate-600 leading-relaxed">
@@ -703,13 +715,13 @@
               <div>
                 <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Full Name *</label>
                 <input type="text" id="formName" required
-                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue"
                   placeholder="Your name" />
               </div>
               <div>
                 <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Email Address *</label>
                 <input type="email" id="formEmail" required
-                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue"
                   placeholder="name@example.com" />
               </div>
             </div>
@@ -717,7 +729,7 @@
             <div>
               <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Profile *</label>
               <select id="formRole"
-                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue">
                 <option value="Visitor / Student">Visitor / Student</option>
                 <option value="Hackathon Team">Hackathon Team</option>
                 <option value="Sponsor / Partner">Sponsor / Partner</option>
@@ -728,14 +740,14 @@
             <div>
               <label class="block text-xs font-mono uppercase text-slate-600 mb-1.5">Message *</label>
               <textarea id="formMessage" rows="4" required
-                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue"
                 placeholder="Write your message here..."></textarea>
             </div>
 
             <div id="contactFormFeedback" class="hidden rounded-xl p-3.5 text-xs font-mono"></div>
 
             <button type="submit" id="contactSubmitBtn"
-              class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-lg">
+              class="inline-flex items-center gap-2 bg-brandPurple hover:bg-brandPurple-dark text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-lg">
               <span>Send Message</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -753,7 +765,7 @@
   <section id="faq" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="text-center mb-12">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 07 — FAQ</span>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandPurple block mb-2">// 07 — FAQ</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
           Frequently asked questions
         </h2>
@@ -770,7 +782,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div class="max-w-3xl">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 block mb-2">// 08 — PARTNERS
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandPurple block mb-2">// 08 — PARTNERS
             &amp; SPONSORS</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
             Sponsors &amp; Ecosystem Partners
@@ -782,7 +794,7 @@
         </div>
 
         <button type="button" onclick="openSponsorDeckModal('Official Sponsor')"
-          class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-md shrink-0">
+          class="inline-flex items-center gap-2 bg-slate-900 hover:bg-brandPurple text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-md shrink-0">
           <span>Become a Sponsor</span>
           <span>↗</span>
         </button>
@@ -792,7 +804,7 @@
       <div
         class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
         <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 block mb-1">EDITION 12
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-brandBlue block mb-1">EDITION 12
             SPONSORSHIP PACKAGES</span>
           <h3 class="font-bold text-slate-900 text-lg sm:text-xl mb-1">
             Showcase your engineering team at IT DAY’Z 12
@@ -804,7 +816,7 @@
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
           <button type="button" onclick="openSponsorDeckModal('Official Sponsor')"
-            class="inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-600 text-white font-semibold text-sm px-5 py-3 rounded-xl transition shadow-md">
+            class="inline-flex items-center gap-2 bg-gradient-to-r from-brandPurple to-brandBlue hover:opacity-95 text-white font-semibold text-sm px-5 py-3 rounded-xl transition shadow-md">
             <span>Request Sponsor Deck</span>
           </button>
         </div>
@@ -819,7 +831,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2.5">
-          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-teal-700">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-brandPurple">
             // PAST SPONSORS &amp; PARTNERS
           </span>
           <span class="hidden sm:inline-block font-mono text-[11px] text-slate-400">
@@ -841,7 +853,7 @@
         class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-white/10">
         <div>
           <div class="flex items-center gap-2.5 text-white font-display font-bold text-xl mb-2">
-            <span>IT DAY’Z <span class="text-cyan-400">Edition 12</span></span>
+            <span>IT DAY’Z <span class="text-brandBlue">Edition 12</span></span>
           </div>
           <p class="text-sm text-slate-400">
             Organized by <span id="footerOrgName" class="text-slate-200 font-medium"></span> — ENSA Tanger, University
@@ -856,7 +868,7 @@
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono">
-        <a href="#top" class="text-cyan-400 hover:text-cyan-300 transition">↑ BACK TO TOP</a>
+        <a href="#top" class="text-brandBlue hover:text-brandBlue-light transition">↑ BACK TO TOP</a>
         <p>© 2027 IT DAY’Z Edition 12. All rights reserved.</p>
       </div>
     </div>
@@ -869,10 +881,10 @@
     class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
     role="dialog" aria-modal="true">
     <div
-      class="relative max-w-xl w-full bg-slateDark border border-teal-400/35 rounded-3xl overflow-hidden shadow-2xl text-white my-8">
+      class="relative max-w-xl w-full bg-slateDark border border-brandPurple/45 rounded-3xl overflow-hidden shadow-2xl text-white my-8">
       <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-obsidian">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest text-teal-400 block">IT DAY’Z 12 • SPONSORSHIP
+          <span class="font-mono text-[11px] uppercase tracking-widest text-brandPurple-light block">IT DAY’Z 12 • SPONSORSHIP
             DECK</span>
           <h3 class="font-display font-bold text-xl text-white">Request Sponsorship Deck</h3>
         </div>
@@ -885,12 +897,12 @@
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Company / Organization *</label>
             <input type="text" id="deckCompany" required placeholder="e.g. Acme Tech"
-              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400" />
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
           </div>
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Your Name *</label>
             <input type="text" id="deckContactName" required placeholder="Full name"
-              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400" />
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
           </div>
         </div>
 
@@ -898,19 +910,19 @@
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Work Email *</label>
             <input type="email" id="deckEmail" required placeholder="partnerships@company.com"
-              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400" />
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
           </div>
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Phone / WhatsApp *</label>
             <input type="tel" id="deckPhone" required placeholder="+212 6 XX XX XX XX"
-              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400" />
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Preferred Sponsorship Tier *</label>
           <select id="deckTier" required
-            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400">
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue">
             <option value="Official Sponsor">Official Sponsor</option>
             <option value="Diamond Sponsor">Diamond Sponsor</option>
             <option value="Platinum Sponsor">Platinum Sponsor</option>
@@ -923,7 +935,7 @@
         <div>
           <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Notes / Questions (Optional)</label>
           <textarea id="deckNotes" rows="3" placeholder="Any specific goals, workshop ideas, or questions..."
-            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-teal-400"></textarea>
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue"></textarea>
         </div>
 
         <div id="deckFormFeedback" class="hidden rounded-xl p-3.5 text-xs font-mono"></div>
@@ -934,7 +946,7 @@
             Cancel
           </button>
           <button type="submit" id="deckSubmitBtn"
-            class="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition shadow-lg">
+            class="inline-flex items-center gap-2 bg-gradient-to-r from-brandPurple to-brandBlue hover:opacity-95 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg">
             <span>Request Deck</span>
           </button>
         </div>
@@ -949,11 +961,11 @@
     class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
     role="dialog" aria-modal="true">
     <div
-      class="relative max-w-2xl w-full bg-slateDark border border-cyan-400/30 rounded-3xl overflow-hidden shadow-2xl text-white my-8">
+      class="relative max-w-2xl w-full bg-slateDark border border-brandBlue/40 rounded-3xl overflow-hidden shadow-2xl text-white my-8">
       <!-- Header -->
       <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-obsidian">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest text-cyan-400 block">APRIL 10–11, 2027 • TEAMS OF
+          <span class="font-mono text-[11px] uppercase tracking-widest text-brandBlue block">APRIL 10–11, 2027 • TEAMS OF
             2–5</span>
           <h3 class="font-display font-bold text-xl text-white">Hackathon Team Registration</h3>
         </div>
@@ -967,12 +979,12 @@
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Team Name *</label>
             <input type="text" id="hackTeamName" required placeholder="e.g. CyberGrid"
-              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400" />
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
           </div>
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Team Size *</label>
             <select id="hackTeamSize" required
-              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400">
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue">
               <option value="2 Members">2 Members</option>
               <option value="3 Members" selected>3 Members</option>
               <option value="4 Members">4 Members</option>
@@ -985,12 +997,12 @@
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Team Leader Full Name *</label>
             <input type="text" id="hackLeaderName" required placeholder="Full name"
-              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400" />
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
           </div>
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Leader Email *</label>
             <input type="email" id="hackLeaderEmail" required placeholder="leader@example.com"
-              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400" />
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
           </div>
         </div>
 
@@ -998,12 +1010,12 @@
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Leader Phone (WhatsApp) *</label>
             <input type="tel" id="hackLeaderPhone" required placeholder="+212 6 XX XX XX XX"
-              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400" />
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
           </div>
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">School / University *</label>
             <input type="text" id="hackInstitution" required placeholder="e.g. ENSA Tanger"
-              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400" />
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
           </div>
         </div>
 
@@ -1012,7 +1024,7 @@
             &amp; Phone Numbers) *</label>
           <textarea id="hackMembers" rows="4" required
             placeholder="Member 2: Name - email@domain.com - +212 6 XX XX XX XX&#10;Member 3: Name - email@domain.com - +212 6 XX XX XX XX"
-            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400"></textarea>
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue"></textarea>
         </div>
 
         <div id="hackFormFeedback" class="hidden rounded-xl p-3.5 text-xs font-mono"></div>
@@ -1023,7 +1035,7 @@
             Cancel
           </button>
           <button type="submit" id="hackSubmitBtn"
-            class="inline-flex items-center gap-2 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold px-6 py-3 rounded-xl transition shadow-lg shadow-cyan-500/20">
+            class="inline-flex items-center gap-2 bg-gradient-to-r from-brandBlue to-brandPurple hover:opacity-95 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg shadow-brandBlue/25">
             <span>Submit Team Registration</span>
           </button>
         </div>
@@ -1039,7 +1051,7 @@
     aria-modal="true">
     <div class="relative max-w-4xl w-full bg-slateDark border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-        <span id="lbCounter" class="font-mono text-xs text-cyan-400">1 / 8</span>
+        <span id="lbCounter" class="font-mono text-xs text-brandBlue">1 / 8</span>
         <button type="button" id="lbCloseBtn" class="text-slate-400 hover:text-white font-mono text-sm px-2 py-1">✕
           ESC</button>
       </div>
@@ -1050,7 +1062,7 @@
       <div class="p-5 flex items-center justify-between gap-4 bg-slateDark">
         <div>
           <span id="lbCategory"
-            class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-0.5"></span>
+            class="font-mono text-[11px] uppercase tracking-wider text-brandBlue block mb-0.5"></span>
           <p id="lbCaption" class="text-white font-medium text-sm sm:text-base"></p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -1071,7 +1083,7 @@
     aria-modal="true">
     <div class="relative max-w-6xl w-full bg-slateDark border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-        <span class="font-mono text-xs text-cyan-400">IT DAY’Z 12 — OFFICIAL PLANNING (APRIL 10–11, 2027)</span>
+        <span class="font-mono text-xs text-brandBlue">IT DAY’Z 12 — OFFICIAL PLANNING (APRIL 10–11, 2027)</span>
         <button type="button" id="closePlanningModalBtn"
           class="text-slate-400 hover:text-white font-mono text-sm px-2 py-1">✕ ESC</button>
       </div>
@@ -1084,8 +1096,8 @@
        TOAST NOTIFICATION
        ===================================================================== -->
   <div id="toastBanner"
-    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white border border-cyan-400/50 px-4 py-3 rounded-xl shadow-2xl font-mono text-xs">
-    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white border border-brandBlue/50 px-4 py-3 rounded-xl shadow-2xl font-mono text-xs">
+    <span class="w-2 h-2 rounded-full bg-brandBlue"></span>
     <span id="toastText">Copied!</span>
   </div>
 
@@ -1100,14 +1112,12 @@
      */
     const SITE_CONFIG = {
       organizerName: "Computer Science Club",
-      logoUrl: "./PIC/Logo.png",
+      logoUrl: "./PIC/Logoofficitdayz.webp",
 
       // Google Apps Script Web App URL (Handles Hackathon, Contact & Sponsor Deck forms):
       appsScriptUrl: "https://script.google.com/macros/s/AKfycbzIPPOfhuwTtPnByjPcwMTix3SI-ve14X47OjGsyxZSs0d9AXFBQe9S7T0N_Ub7F9ZsUQ/exec",
 
       // Event Planning Image:
-      // Leave "" to display the COMING SOON banner.
-      // When ready, set to "./PIC/planning.png" — COMING SOON automatically hides!
       planningImageUrl: "",
       planningImageAlt: "IT DAY'Z Edition 12 Official Planning — April 10–11, 2027",
 
@@ -1138,96 +1148,21 @@
 
       // Past Sponsors & Partners from previous IT DAY'Z editions
       pastSponsors: [
-        {
-          name: "ISIC",
-          edition: "",
-          logoUrl: "./PIC/isic.png",
-          website: "",
-        },
-        {
-          name: "Chambre de Commerce d'Industrie et de Services",
-          edition: "",
-          logoUrl: "./PIC/ccis.jpg",
-          website: "",
-        },
-        {
-          name: "SNRT",
-          edition: "",
-          logoUrl: "./PIC/snrt.jpg",
-          website: "",
-        },
-        {
-          name: "CIH BANK",
-          edition: "",
-          logoUrl: "./PIC/cih.png",
-          website: "",
-        },
-        {
-          name: "AMerican Language Center",
-          edition: "",
-          logoUrl: "./PIC/alc.png",
-          website: "",
-        },
-        {
-          name: "BANK OF AFRICA",
-          edition: "",
-          logoUrl: "./PIC/BMCE.png",
-          website: "",
-        },
-        {
-          name: "AMAN GROUP",
-          edition: "",
-          logoUrl: "./PIC/amangrp.jpg",
-          website: "",
-        },
-        {
-          name: "BANK POPULAIRE",
-          edition: "",
-          logoUrl: "./PIC/bp.jpg",
-          website: "",
-        },
-        {
-          name: "CBI",
-          edition: "",
-          logoUrl: "./PIC/CBI.png",
-          website: "",
-        },
-        {
-          name: "DATA PROTECT",
-          edition: "",
-          logoUrl: "./PIC/DP.png",
-          website: "",
-        },
-        {
-          name: "HEM University",
-          edition: "",
-          logoUrl: "./PIC/HEM.png",
-          website: "",
-        },
-        {
-          name: "IKLYLE CULTURAL CENTER",
-          edition: "",
-          logoUrl: "./PIC/iklyle.jpg",
-          website: "",
-        },
-        {
-          name: "Medi1radio",
-          edition: "",
-          logoUrl: "./PIC/M1R.png",
-          website: "",
-        },
-        {
-          name: "MOROCCAN OLYMPIADS IN INFORMATICS",
-          edition: "",
-          logoUrl: "./PIC/MOIF.png",
-          website: "",
-        },
-        {
-          name: "TECHNOPARK",
-          edition: "",
-          logoUrl: "./PIC/Technopark.png",
-          website: "",
-        },
+        { name: "ISIC", edition: "", logoUrl: "./PIC/isic.png", website: "" },
+        { name: "Chambre de Commerce d'Industrie et de Services", edition: "", logoUrl: "./PIC/ccis.jpg", website: "" },
+        { name: "SNRT", edition: "", logoUrl: "./PIC/snrt.jpg", website: "" },
+        { name: "CIH BANK", edition: "", logoUrl: "./PIC/cih.png", website: "" },
+        { name: "AMerican Language Center", edition: "", logoUrl: "./PIC/alc.png", website: "" },
+        { name: "BANK OF AFRICA", edition: "", logoUrl: "./PIC/BMCE.png", website: "" },
+        { name: "AMAN GROUP", edition: "", logoUrl: "./PIC/amangrp.jpg", website: "" },
+        { name: "BANK POPULAIRE", edition: "", logoUrl: "./PIC/bp.jpg", website: "" },
+        { name: "CBI", edition: "", logoUrl: "./PIC/CBI.png", website: "" },
+        { name: "DATA PROTECT", edition: "", logoUrl: "./PIC/DP.png", website: "" },
+        { name: "HEM University", edition: "", logoUrl: "./PIC/HEM.png", website: "" },
+        { name: "IKLYLE CULTURAL CENTER", edition: "", logoUrl: "./PIC/iklyle.jpg", website: "" },
+        { name: "Medi1radio", edition: "", logoUrl: "./PIC/M1R.png", website: "" },
+        { name: "MOROCCAN OLYMPIADS IN INFORMATICS", edition: "", logoUrl: "./PIC/MOIF.png", website: "" },
+        { name: "TECHNOPARK", edition: "", logoUrl: "./PIC/Technopark.png", website: "" },
       ],
 
       hackathonDetails: {
@@ -1247,7 +1182,6 @@
         linkedin: "https://www.linkedin.com/company/it-day/",
       },
 
-      // Organizing Committee & Leads
       committee: [
         {
           name: "Mohammed-Ali El KHADDAR",
@@ -1286,110 +1220,27 @@
         },
       ],
 
-      // Past Editions Photo Gallery
       gallery: [
-        {
-          id: 1,
-          category: "keynotes",
-          photoUrl: "",
-          caption: "Keynote Conference — Previous Edition",
-        },
-        {
-          id: 2,
-          category: "workshops",
-          photoUrl: "",
-          caption: "Technical Workshop — Previous Edition",
-        },
-        {
-          id: 3,
-          category: "hackathon",
-          photoUrl: "",
-          caption: "Hackathon Teams — Previous Edition",
-        },
-        {
-          id: 4,
-          category: "team",
-          photoUrl: "",
-          caption: "Organizing Committee & Guests — Previous Edition",
-        },
-        {
-          id: 5,
-          category: "keynotes",
-          photoUrl: "",
-          caption: "Roundtable & Panel — Previous Edition",
-        },
-        {
-          id: 6,
-          category: "hackathon",
-          photoUrl: "",
-          caption: "Prototype Demos — Previous Edition",
-        },
-        {
-          id: 7,
-          category: "workshops",
-          photoUrl: "",
-          caption: "Hands-on Lab Session — Previous Edition",
-        },
-        {
-          id: 8,
-          category: "team",
-          photoUrl: "",
-          caption: "Closing Ceremony — Previous Edition",
-        },
+        { id: 1, category: "keynotes", photoUrl: "", caption: "Keynote Conference — Previous Edition" },
+        { id: 2, category: "workshops", photoUrl: "", caption: "Technical Workshop — Previous Edition" },
+        { id: 3, category: "hackathon", photoUrl: "", caption: "Hackathon Teams — Previous Edition" },
+        { id: 4, category: "team", photoUrl: "", caption: "Organizing Committee & Guests — Previous Edition" },
+        { id: 5, category: "keynotes", photoUrl: "", caption: "Roundtable & Panel — Previous Edition" },
+        { id: 6, category: "hackathon", photoUrl: "", caption: "Prototype Demos — Previous Edition" },
+        { id: 7, category: "workshops", photoUrl: "", caption: "Hands-on Lab Session — Previous Edition" },
+        { id: 8, category: "team", photoUrl: "", caption: "Closing Ceremony — Previous Edition" },
       ],
 
-      // Past Edition Speakers & Guests (Unconfirmed for IT DAY'Z 12)
       pastSpeakers: [
-        {
-          name: "Zakaria Fahim",
-          role: "Tech Entrepreneur",
-          organization: "Korair",
-          edition: "Edition 11",
-          photoUrl: "./PIC/Zakaria-Fahim.jpg",
-        },
-        {
-          name: "Mohammed Chairi Mahjour",
-          role: "VP Engineering",
-          organization: "Chari Super App and BaaS",
-          edition: "Edition 11",
-          photoUrl: "./PIC/Mohammed-Chairi-Mahjour.png",
-        },
-        {
-          name: "Reda Grain",
-          role: "CEO & Founder",
-          organization: "NETWEERK",
-          edition: "Edition 11",
-          photoUrl: "./PIC/Reda-Grain.png",
-        },
-        {
-          name: "Amine Sennouni",
-          role: "University Professor",
-          organization: "ESI",
-          edition: "Edition 11",
-          photoUrl: "./PIC/Amine-Sennouni.jpg",
-        },
-        {
-          name: "Hamza Gomairi",
-          role: "Computer Engineer & IT Manager",
-          organization: "FSJEST Tanger",
-          edition: "Edition 11",
-          photoUrl: "./PIC/Hamza-Gomairi.png",
-        },
-        {
-          name: "DR. Oumaima El Kouari",
-          role: "Artificial Intelligence Trainer",
-          organization: "CMC Tanger",
-          edition: "Edition 11",
-          photoUrl: "./PIC/DR-Oumaima-El-Kouari.jpg",
-        },
+        { name: "Zakaria Fahim", role: "Tech Entrepreneur", organization: "Korair", edition: "Edition 11", photoUrl: "./PIC/Zakaria-Fahim.jpg" },
+        { name: "Mohammed Chairi Mahjour", role: "VP Engineering", organization: "Chari Super App and BaaS", edition: "Edition 11", photoUrl: "./PIC/Mohammed-Chairi-Mahjour.png" },
+        { name: "Reda Grain", role: "CEO & Founder", organization: "NETWEERK", edition: "Edition 11", photoUrl: "./PIC/Reda-Grain.png" },
+        { name: "Amine Sennouni", role: "University Professor", organization: "ESI", edition: "Edition 11", photoUrl: "./PIC/Amine-Sennouni.jpg" },
+        { name: "Hamza Gomairi", role: "Computer Engineer & IT Manager", organization: "FSJEST Tanger", edition: "Edition 11", photoUrl: "./PIC/Hamza-Gomairi.png" },
+        { name: "DR. Oumaima El Kouari", role: "Artificial Intelligence Trainer", organization: "CMC Tanger", edition: "Edition 11", photoUrl: "./PIC/DR-Oumaima-El-Kouari.jpg" },
       ],
     };
 
-    /**
-     * =========================================================================
-     * 2. PROGRAM & FAQ DATA
-     * =========================================================================
-     */
     const PILLARS_DATA = [
       {
         num: "01",
@@ -1508,11 +1359,6 @@
       },
     ];
 
-    /**
-     * =========================================================================
-     * 3. RENDERING & INTERACTIVITY
-     * =========================================================================
-     */
     let activeProgramFilter = "all";
     let activeHackScenario = 0;
     let activeGalleryFilter = "all";
@@ -1554,10 +1400,10 @@
         }
       });
 
-      if (SITE_CONFIG.logoUrl) {
-        document.getElementById("navLogoContainer").innerHTML =
-          `<img src="${SITE_CONFIG.logoUrl}" alt="IT DAY'Z 12 Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'font-mono text-[10px] font-bold text-cyan-300 leading-tight text-center\\'>IT<br/>12</span>'" />`;
-      }
+     if (SITE_CONFIG.logoUrl) {
+  document.getElementById("navLogoContainer").innerHTML =
+    `<img src="${SITE_CONFIG.logoUrl}" alt="IT DAY'Z 12 Logo" class="max-h-8 w-auto object-contain" onerror="this.parentElement.innerHTML='<span class=\\'font-mono text-[10px] font-bold text-brandBlue-light leading-tight text-center\\'>IT<br/>12</span>'" />`;
+}
 
       document.getElementById("footerOrgName").textContent = SITE_CONFIG.organizerName;
 
@@ -1569,7 +1415,7 @@
       document.getElementById("footerSocials").innerHTML = Object.entries(SITE_CONFIG.socials)
         .map(
           ([key, url]) => `
-          <a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${key}" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 flex items-center justify-center transition">
+          <a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${key}" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 hover:border-brandBlue hover:text-brandBlue flex items-center justify-center transition">
             ${socialIcons[key]}
           </a>`
         )
@@ -1581,7 +1427,7 @@
         .map((inst) => {
           const hasLogo = Boolean(inst.logoUrl && inst.logoUrl.trim());
           return `
-            <div class="flex items-center gap-3.5 p-3 sm:p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-600/40 hover:bg-white hover:shadow-md transition">
+            <div class="flex items-center gap-3.5 p-3 sm:p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brandPurple/50 hover:bg-white hover:shadow-md transition">
               <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
                 ${hasLogo
               ? `<img src="${inst.logoUrl}" alt="${inst.name} Logo" class="max-w-full max-h-full object-contain"
@@ -1590,7 +1436,7 @@
             }
               </div>
               <div class="min-w-0">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-700 block mb-0.5">${inst.tag}</span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-brandPurple block mb-0.5">${inst.tag}</span>
                 <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${inst.name}</h3>
               </div>
             </div>`;
@@ -1634,7 +1480,7 @@
           if (sp.website && sp.website.trim()) {
             return `
                 <a href="${sp.website}" target="_blank" rel="noopener noreferrer"
-                  class="${cardClasses} hover:border-teal-600/50 hover:shadow-md">
+                  class="${cardClasses} hover:border-brandPurple/60 hover:shadow-md">
                   ${inner}
                 </a>`;
             }
@@ -1650,12 +1496,12 @@
     function renderPillars() {
       document.getElementById("pillarsGrid").innerHTML = PILLARS_DATA.map(
         (p) => `
-          <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-teal-600/50 hover:shadow-lg transition group">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-brandPurple/60 hover:shadow-lg transition group">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition">
+              <div class="w-10 h-10 rounded-xl bg-brandPurple-soft text-brandPurple flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-brandPurple group-hover:to-brandBlue group-hover:text-white transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${p.icon}</svg>
               </div>
-              <span class="font-mono text-xs font-bold text-slate-400">${p.num}</span>
+              <span class="font-mono text-xs font-bold text-slate-400 group-hover:text-brandBlue transition">${p.num}</span>
             </div>
             <h4 class="font-bold text-slate-900 text-base mb-1.5">${p.title}</h4>
             <p class="text-sm text-slate-600 leading-relaxed">${p.desc}</p>
@@ -1677,8 +1523,8 @@
           return `
             <button type="button" onclick="setProgramFilter('${f.id}')"
               class="px-4 py-2 rounded-xl font-mono text-xs font-semibold transition border ${active
-              ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-              : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-400"
+              ? "bg-brandPurple text-white border-brandPurple shadow-sm"
+              : "bg-slate-50 text-slate-600 border-slate-200 hover:border-brandPurple/50"
             }">
               ${f.label}
             </button>`;
@@ -1695,12 +1541,12 @@
           const isDark = item.featured;
           return `
             <article class="rounded-2xl p-6 sm:p-7 border flex flex-col justify-between transition hover:-translate-y-1 ${isDark
-              ? "bg-obsidian text-white border-slate-800 shadow-xl lg:col-span-2"
-              : "bg-slate-50/70 text-slate-900 border-slate-200 hover:border-teal-600/50 hover:bg-white hover:shadow-lg"
+              ? "bg-obsidian text-white border-brandPurple/45 shadow-xl lg:col-span-2"
+              : "bg-slate-50/70 text-slate-900 border-slate-200 hover:border-brandBlue/60 hover:bg-white hover:shadow-lg"
             }">
               <div>
                 <div class="mb-4">
-                  <span class="font-mono text-xs font-bold tracking-wider ${isDark ? "text-cyan-400" : "text-teal-700"}">${item.tag}</span>
+                  <span class="font-mono text-xs font-bold tracking-wider ${isDark ? "text-brandBlue" : "text-brandPurple"}">${item.tag}</span>
                 </div>
                 <h3 class="text-xl font-bold leading-snug mb-3 ${isDark ? "text-white" : "text-slate-900"}">${item.title}</h3>
                 <p class="text-sm leading-relaxed mb-6 ${isDark ? "text-slate-300" : "text-slate-600"}">${item.desc}</p>
@@ -1710,7 +1556,7 @@
                 ${item.skills
               .map(
                 (sk) =>
-                  `<span class="font-mono text-[11px] px-2.5 py-1 rounded-md ${isDark ? "bg-white/10 text-cyan-200" : "bg-white text-slate-700 border border-slate-200"
+                  `<span class="font-mono text-[11px] px-2.5 py-1 rounded-md ${isDark ? "bg-brandPurple/20 text-brandBlue-light border border-brandPurple/35" : "bg-white text-slate-700 border border-slate-200"
                   }">${sk}</span>`
               )
               .join("")}
@@ -1732,20 +1578,20 @@
 
       if (!imgUrl) {
         actionSlot.innerHTML = `
-          <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-mono text-xs">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+          <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brandPurple-soft border border-brandPurple/30 text-brandPurple-dark font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-brandPurple animate-ping"></span>
             <span>SCHEDULE IN PREPARATION</span>
           </span>`;
 
         container.innerHTML = `
-          <div class="relative rounded-3xl blueprint-placeholder border-2 border-dashed border-cyan-400/40 px-6 py-20 sm:py-28 text-center overflow-hidden shadow-xl">
-            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[260px] bg-cyan-500/15 blur-[100px] rounded-full"></div>
+          <div class="relative rounded-3xl blueprint-placeholder border-2 border-dashed border-brandBlue/45 px-6 py-20 sm:py-28 text-center overflow-hidden shadow-xl">
+            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[260px] bg-brandPurple/20 blur-[100px] rounded-full"></div>
             <div class="relative z-10 max-w-2xl mx-auto">
-              <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-cyan-300 bg-cyan-950/60 border border-cyan-400/30 px-3.5 py-1.5 rounded-full mb-5">
+              <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-brandBlue-light bg-brandBlue/15 border border-brandBlue/35 px-3.5 py-1.5 rounded-full mb-5">
                 APRIL 10–11, 2027 • TANGIER
               </span>
               <div class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white uppercase mb-4">
-                COMING <span class="text-cyan-400">SOON</span>
+                COMING <span class="text-brandBlue">SOON</span>
               </div>
               <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
                 The full hour-by-hour planning for April 10 and 11, 2027 is being finalized and will be published right here shortly.
@@ -1756,23 +1602,23 @@
         actionSlot.innerHTML = `
           <div class="flex flex-wrap items-center gap-2.5">
             <button type="button" onclick="openPlanningModal()"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-semibold transition">
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-brandPurple text-white font-mono text-xs font-semibold transition">
               <span>🔍 Enlarge Schedule</span>
             </button>
             <a href="${imgUrl}" download target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-mono text-xs font-semibold transition">
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlue-dark text-white font-mono text-xs font-semibold transition">
               <span>↓ Download Planning</span>
             </a>
           </div>`;
 
         container.innerHTML = `
-          <div onclick="openPlanningModal()" class="group cursor-zoom-in rounded-3xl bg-white border border-slate-200 p-3 sm:p-5 shadow-xl hover:border-teal-600/50 transition">
+          <div onclick="openPlanningModal()" class="group cursor-zoom-in rounded-3xl bg-white border border-slate-200 p-3 sm:p-5 shadow-xl hover:border-brandPurple/50 transition">
             <div class="rounded-2xl overflow-hidden bg-slate-950 flex items-center justify-center">
               <img src="${imgUrl}" alt="${SITE_CONFIG.planningImageAlt}" class="w-full h-auto max-h-[820px] object-contain group-hover:scale-[1.01] transition duration-300" />
             </div>
             <div class="pt-3 px-1 flex items-center justify-between text-xs font-mono text-slate-500">
               <span>${SITE_CONFIG.planningImageAlt}</span>
-              <span class="text-teal-700 font-semibold">Click image to zoom ↗</span>
+              <span class="text-brandPurple font-semibold">Click image to zoom ↗</span>
             </div>
           </div>`;
       }
@@ -1799,8 +1645,8 @@
         return `
           <button type="button" onclick="setHackScenario(${idx})"
             class="px-4 py-2 rounded-xl font-mono text-xs font-semibold transition border ${active
-            ? "bg-cyan-400 text-slate-950 border-cyan-400"
-            : "bg-white/5 text-slate-300 border-white/15 hover:border-cyan-400/50"
+            ? "bg-brandBlue text-white border-brandBlue shadow-md shadow-brandBlue/25"
+            : "bg-white/5 text-slate-300 border-white/15 hover:border-brandPurple/60"
           }">
             ${sc.title}
           </button>`;
@@ -1829,8 +1675,8 @@
           return `
             <button type="button" onclick="setGalleryFilter('${c.id}')"
               class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-semibold transition border ${active
-              ? "bg-teal-700 text-white border-teal-700"
-              : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-400"
+              ? "bg-brandPurple text-white border-brandPurple"
+              : "bg-slate-50 text-slate-600 border-slate-200 hover:border-brandPurple/50"
             }">
               ${c.label}
             </button>`;
@@ -1846,18 +1692,18 @@
         .map((item, idx) => {
           const hasPhoto = Boolean(item.photoUrl && item.photoUrl.trim());
           return `
-            <figure onclick="openLightbox(${idx})" class="group cursor-pointer rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-teal-600/60 hover:shadow-xl transition">
+            <figure onclick="openLightbox(${idx})" class="group cursor-pointer rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-brandBlue/60 hover:shadow-xl transition">
               <div class="aspect-[4/3] w-full overflow-hidden relative">
                 ${hasPhoto
               ? `<img src="${item.photoUrl}" alt="${item.caption}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />`
               : `<div class="w-full h-full blueprint-placeholder flex flex-col items-center justify-center p-4 text-center">
-                        <span class="font-mono text-[11px] text-cyan-300 font-semibold">ARCHIVE PHOTO #0${item.id}</span>
+                        <span class="font-mono text-[11px] text-brandBlue-light font-semibold">ARCHIVE PHOTO #0${item.id}</span>
                         <span class="font-mono text-[10px] text-slate-400 mt-1">SITE_CONFIG.gallery[${item.id - 1}].photoUrl</span>
                       </div>`
             }
               </div>
               <figcaption class="p-3.5 bg-white">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-teal-700 block mb-0.5">${item.category}</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-brandPurple block mb-0.5">${item.category}</span>
                 <p class="text-xs sm:text-sm font-medium text-slate-800">${item.caption}</p>
               </figcaption>
             </figure>`;
@@ -1895,8 +1741,8 @@
       } else {
         container.innerHTML = `
           <div class="w-full h-full blueprint-placeholder flex flex-col items-center justify-center p-8 text-center">
-            <span class="font-mono text-sm text-cyan-400 font-bold mb-2">ARCHIVE PHOTO PLACEHOLDER #0${item.id}</span>
-            <p class="font-mono text-xs text-slate-300 max-w-md">Add your photo URL in <code class="text-cyan-300">SITE_CONFIG.gallery[${item.id - 1}].photoUrl</code>.</p>
+            <span class="font-mono text-sm text-brandBlue font-bold mb-2">ARCHIVE PHOTO PLACEHOLDER #0${item.id}</span>
+            <p class="font-mono text-xs text-slate-300 max-w-md">Add your photo URL in <code class="text-brandBlue-light">SITE_CONFIG.gallery[${item.id - 1}].photoUrl</code>.</p>
           </div>`;
       }
     }
@@ -1906,15 +1752,15 @@
         .map((sp, idx) => {
           const hasPhoto = Boolean(sp.photoUrl && sp.photoUrl.trim());
           return `
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-600/50 hover:bg-white hover:shadow-lg transition flex items-start gap-4">
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brandPurple/60 hover:bg-white hover:shadow-lg transition flex items-start gap-4">
               <div class="w-16 h-16 rounded-2xl shrink-0 overflow-hidden border border-slate-300 bg-obsidian flex items-center justify-center">
                 ${hasPhoto
               ? `<img src="${sp.photoUrl}" alt="${sp.name}" class="w-full h-full object-cover" />`
-              : `<span class="font-mono font-bold text-xs text-cyan-400">#${idx + 1}</span>`
+              : `<span class="font-mono font-bold text-xs text-brandBlue">#${idx + 1}</span>`
             }
               </div>
               <div class="min-w-0 flex-1">
-                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 inline-block mb-1">${sp.edition} • PAST EDITION</span>
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-brandPurple-soft text-brandPurple-dark border border-brandPurple/25 inline-block mb-1">${sp.edition} • PAST EDITION</span>
                 <h3 class="font-bold text-slate-900 text-base truncate">${sp.name}</h3>
                 <p class="text-sm text-slate-700 font-medium">${sp.role}</p>
                 <p class="text-xs font-mono text-slate-500 mt-0.5">${sp.organization}</p>
@@ -1927,10 +1773,10 @@
     function renderFAQ() {
       document.getElementById("faqContainer").innerHTML = FAQ_ITEMS.map(
         (item, idx) => `
-          <details class="group rounded-2xl bg-white border border-slate-200 open:border-teal-600/50 open:shadow-md transition" ${idx === 0 ? "open" : ""}>
+          <details class="group rounded-2xl bg-white border border-slate-200 open:border-brandPurple/60 open:shadow-md transition" ${idx === 0 ? "open" : ""}>
             <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none font-bold text-slate-900 text-base sm:text-lg">
               <span>${item.q}</span>
-              <span class="w-7 h-7 rounded-lg bg-slate-100 group-open:bg-teal-700 group-open:text-white flex items-center justify-center font-mono text-sm shrink-0 transition">+</span>
+              <span class="w-7 h-7 rounded-lg bg-slate-100 group-open:bg-brandPurple group-open:text-white flex items-center justify-center font-mono text-sm shrink-0 transition">+</span>
             </summary>
             <div class="px-5 sm:px-6 pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
               ${item.a}
@@ -1942,11 +1788,11 @@
     function renderContacts() {
       document.getElementById("directChannelsGrid").innerHTML = `
         <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 block mb-1">01 // GENERAL INQUIRIES</span>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-brandPurple block mb-1">01 // GENERAL INQUIRIES</span>
           <h3 class="text-xl font-bold text-slate-900 mb-3">Information &amp; Attendees</h3>
           <div class="space-y-2 text-sm">
             <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200">
-              <a href="mailto:${SITE_CONFIG.directContacts.generalEmail}" class="font-mono text-teal-800 font-semibold truncate">${SITE_CONFIG.directContacts.generalEmail}</a>
+              <a href="mailto:${SITE_CONFIG.directContacts.generalEmail}" class="font-mono text-brandBlue-dark font-semibold truncate">${SITE_CONFIG.directContacts.generalEmail}</a>
               <button type="button" onclick="copyText('${SITE_CONFIG.directContacts.generalEmail}')" class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Copy</button>
             </div>
             ${SITE_CONFIG.directContacts.generalPhone ? `<p class="font-mono text-slate-600 px-1">${SITE_CONFIG.directContacts.generalPhone}</p>` : ""}
@@ -1954,11 +1800,11 @@
         </div>
 
         <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 block mb-1">02 // PARTNERSHIPS</span>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-brandBlue block mb-1">02 // PARTNERSHIPS</span>
           <h3 class="text-xl font-bold text-slate-900 mb-3">Sponsoring &amp; Partnerships</h3>
           <div class="space-y-2 text-sm">
             <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200">
-              <a href="mailto:${SITE_CONFIG.directContacts.sponsoringEmail}" class="font-mono text-teal-800 font-semibold truncate">${SITE_CONFIG.directContacts.sponsoringEmail}</a>
+              <a href="mailto:${SITE_CONFIG.directContacts.sponsoringEmail}" class="font-mono text-brandBlue-dark font-semibold truncate">${SITE_CONFIG.directContacts.sponsoringEmail}</a>
               <button type="button" onclick="copyText('${SITE_CONFIG.directContacts.sponsoringEmail}')" class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Copy</button>
             </div>
             ${SITE_CONFIG.directContacts.sponsoringPhone ? `<p class="font-mono text-slate-600 px-1">${SITE_CONFIG.directContacts.sponsoringPhone}</p>` : ""}
@@ -1969,17 +1815,17 @@
       document.getElementById("committeeGrid").innerHTML = SITE_CONFIG.committee
         .map(
           (member) => `
-            <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-teal-600/50 hover:shadow-lg transition flex flex-col justify-between">
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-brandPurple/60 hover:shadow-lg transition flex flex-col justify-between">
               <div>
                 <h4 class="font-bold text-slate-900 text-base">${member.name}</h4>
-                <p class="text-xs font-mono text-teal-700 mt-0.5 mb-3">${member.role}</p>
+                <p class="text-xs font-mono text-brandPurple mt-0.5 mb-3">${member.role}</p>
                 <div class="space-y-1.5 text-xs font-mono text-slate-600 border-t border-slate-100 pt-3">
-                  <div class="truncate"><a href="mailto:${member.email}" class="hover:text-teal-700 underline">${member.email}</a></div>
+                  <div class="truncate"><a href="mailto:${member.email}" class="hover:text-brandBlue underline">${member.email}</a></div>
                   <div>${member.phone}</div>
                 </div>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-100">
-                <a href="${member.linkedin}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-700 hover:text-teal-700">
+                <a href="${member.linkedin}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-700 hover:text-brandBlue">
                   <span>LinkedIn</span>
                   <span>↗</span>
                 </a>
@@ -2078,14 +1924,12 @@
         link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
       });
 
-      // Sponsor Deck Modal Listeners
       document.getElementById("closeDeckModalBtn").addEventListener("click", closeSponsorDeckModal);
       document.getElementById("cancelDeckModalBtn").addEventListener("click", closeSponsorDeckModal);
       document.getElementById("sponsorDeckModal").addEventListener("click", (e) => {
         if (e.target.id === "sponsorDeckModal") closeSponsorDeckModal();
       });
 
-      // Sponsor Deck Form Submit -> Google Sheets Apps Script ("Sponsor_Deck_Requests")
       document.getElementById("sponsorDeckForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById("deckSubmitBtn");
@@ -2132,14 +1976,12 @@
         }
       });
 
-      // Hackathon Modal Listeners
       document.getElementById("closeHackModalBtn").addEventListener("click", closeHackathonModal);
       document.getElementById("cancelHackModalBtn").addEventListener("click", closeHackathonModal);
       document.getElementById("hackathonModal").addEventListener("click", (e) => {
         if (e.target.id === "hackathonModal") closeHackathonModal();
       });
 
-      // Hackathon Registration Submit -> Google Sheets Apps Script
       document.getElementById("hackathonRegForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById("hackSubmitBtn");
@@ -2187,7 +2029,6 @@
         }
       });
 
-      // Contact Form Submit -> Google Sheets Apps Script
       document.getElementById("contactForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById("contactSubmitBtn");
@@ -2227,7 +2068,6 @@
         }
       });
 
-      // Lightbox Listeners
       document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
       document.getElementById("lbPrevBtn").addEventListener("click", () => {
         currentLightboxIndex = (currentLightboxIndex - 1 + filteredGalleryList.length) % filteredGalleryList.length;
@@ -2241,13 +2081,11 @@
         if (e.target.id === "lightboxModal") closeLightbox();
       });
 
-      // Planning Modal Listeners
       document.getElementById("closePlanningModalBtn").addEventListener("click", closePlanningModal);
       document.getElementById("planningModal").addEventListener("click", (e) => {
         if (e.target.id === "planningModal") closePlanningModal();
       });
 
-      // Global Escape / Arrow Key Listeners
       document.addEventListener("keydown", (e) => {
         const deckModal = document.getElementById("sponsorDeckModal");
         if (!deckModal.classList.contains("hidden") && e.key === "Escape") {
@@ -2269,7 +2107,6 @@
         }
       });
 
-      // Scroll Reveal Observer
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
