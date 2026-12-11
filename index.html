@@ -202,9 +202,9 @@
       <!-- Logo / Brand -->
       <a href="#top" class="flex items-center gap-3 group shrink-0">
   <div id="navLogoContainer"
-    class="h-10 min-w-[2.5rem] px-1.5 rounded-xl border border-brandBlue/40 bg-slateDark flex items-center justify-center overflow-hidden group-hover:border-brandBlue transition">
-    <span class="font-mono text-[10px] font-bold text-brandBlue-light leading-tight text-center">IT<br />12</span>
-  </div>
+  class="w-10 h-10 p-0.5 rounded-lg border border-white/80 bg-white flex items-center justify-center overflow-hidden group-hover:border-brandBlue transition">
+  <span class="font-mono text-[10px] font-bold text-brandPurple leading-tight text-center">IT<br />12</span>
+</div>
   <div class="leading-none">
     <span class="font-display font-bold text-lg tracking-tight text-white">IT DAY’Z <span
         class="text-brandBlue">Edition 12</span></span>
@@ -1402,9 +1402,8 @@
 
      if (SITE_CONFIG.logoUrl) {
   document.getElementById("navLogoContainer").innerHTML =
-    `<img src="${SITE_CONFIG.logoUrl}" alt="IT DAY'Z 12 Logo" class="max-h-8 w-auto object-contain" onerror="this.parentElement.innerHTML='<span class=\\'font-mono text-[10px] font-bold text-brandBlue-light leading-tight text-center\\'>IT<br/>12</span>'" />`;
+    `<img src="${SITE_CONFIG.logoUrl}" alt="IT DAY'Z 12 Logo" class="w-full h-full object-contain scale-125" onerror="this.parentElement.innerHTML='<span class=\\'font-mono text-[10px] font-bold text-brandPurple leading-tight text-center\\'>IT<br/>12</span>'" />`;
 }
-
       document.getElementById("footerOrgName").textContent = SITE_CONFIG.organizerName;
 
       const socialIcons = {
