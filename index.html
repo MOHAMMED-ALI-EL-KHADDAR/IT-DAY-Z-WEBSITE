@@ -1125,6 +1125,29 @@
       // Event Planning Image:
       planningImageUrl: "",
       planningImageAlt: "IT DAY'Z Edition 12 Official Planning — April 10–11, 2027",
+      planningSchedule: [
+        {
+          day: "day1",
+          label: "1st Day – April 10, 2027",
+          slots: [
+            { time: "09:30 – 10:00", titles: ["Opening Ceremony"] },
+            { time: "10:00 – 14:00", titles: ["Conference"] },
+            { time: "14:00 – 15:00", titles: ["Lunch Break"] },
+            { time: "15:00 – 17:30", titles: ["Workshop 1", "Hackathon Workshop"] },
+          ],
+        },
+        {
+          day: "day2",
+          label: "2nd Day – April 11, 2027",
+          slots: [
+            { time: "09:30 – 10:00", titles: ["Welcoming Guests"] },
+            { time: "10:00 – 12:30", titles: ["Roundtable Discussion"] },
+            { time: "12:30 – 13:00", titles: ["Lunch Break"] },
+            { time: "13:00 – 15:00", titles: ["Workshop 2"] },
+            { time: "15:00", titles: ["Hackathon Pitch"] },
+          ],
+        },
+      ],
 
       // University + School + Organizing Club Logos
       institutionalLogos: [
@@ -1575,34 +1598,20 @@
       renderProgram();
     }
 
+    let activePlanningDay = "all";
+
+    function setPlanningDayFilter(dayId) {
+      activePlanningDay = dayId;
+      renderPlanning();
+    }
+
     function renderPlanning() {
       const container = document.getElementById("planningContainer");
       const actionSlot = document.getElementById("planningActionSlot");
       const imgUrl = (SITE_CONFIG.planningImageUrl || "").trim();
+      const days = Array.isArray(SITE_CONFIG.planningSchedule) ? SITE_CONFIG.planningSchedule : [];
 
-      if (!imgUrl) {
-        actionSlot.innerHTML = `
-          <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brandPurple-soft border border-brandPurple/30 text-brandPurple-dark font-mono text-xs">
-            <span class="w-2 h-2 rounded-full bg-brandPurple animate-ping"></span>
-            <span>SCHEDULE IN PREPARATION</span>
-          </span>`;
-
-        container.innerHTML = `
-          <div class="relative rounded-3xl blueprint-placeholder border-2 border-dashed border-brandBlue/45 px-6 py-20 sm:py-28 text-center overflow-hidden shadow-xl">
-            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[260px] bg-brandPurple/20 blur-[100px] rounded-full"></div>
-            <div class="relative z-10 max-w-2xl mx-auto">
-              <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-brandBlue-light bg-brandBlue/15 border border-brandBlue/35 px-3.5 py-1.5 rounded-full mb-5">
-                APRIL 10–11, 2027 • TANGIER
-              </span>
-              <div class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white uppercase mb-4">
-                COMING <span class="text-brandBlue">SOON</span>
-              </div>
-              <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
-                The full hour-by-hour planning for April 10 and 11, 2027 is being finalized and will be published right here shortly.
-              </p>
-            </div>
-          </div>`;
-      } else {
+      if (imgUrl) {
         actionSlot.innerHTML = `
           <div class="flex flex-wrap items-center gap-2.5">
             <button type="button" onclick="openPlanningModal()"
@@ -1625,7 +1634,84 @@
               <span class="text-brandPurple font-semibold">Click image to zoom ↗</span>
             </div>
           </div>`;
+        return;
       }
+
+      if (!days.length) {
+        actionSlot.innerHTML = `
+          <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brandPurple-soft border border-brandPurple/30 text-brandPurple-dark font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-brandPurple animate-ping"></span>
+            <span>SCHEDULE IN PREPARATION</span>
+          </span>`;
+        container.innerHTML = "";
+        return;
+      }
+
+      const tabs = [
+        { id: "all", label: "Both Days" },
+        ...days.map((d) => ({ id: d.day, label: d.label })),
+      ];
+
+      actionSlot.innerHTML = `
+        <div class="flex flex-wrap gap-2">
+          ${tabs
+            .map((t) => {
+              const active = t.id === activePlanningDay;
+              return `<button type="button" onclick="setPlanningDayFilter('${t.id}')"
+                class="px-3.5 py-2 rounded-xl font-mono text-xs font-semibold transition border ${
+                  active
+                    ? "bg-brandPurple text-white border-brandPurple shadow-sm"
+                    : "bg-white text-slate-600 border-slate-200 hover:border-brandPurple/50"
+                }">${t.label}</button>`;
+            })
+            .join("")}
+        </div>`;
+
+      const visibleDays =
+        activePlanningDay === "all" ? days : days.filter((d) => d.day === activePlanningDay);
+
+      container.innerHTML = `
+        <div class="grid ${visibleDays.length > 1 ? "lg:grid-cols-2" : "grid-cols-1 max-w-3xl mx-auto"} gap-6">
+          ${visibleDays
+            .map(
+              (d) => `
+              <div class="rounded-3xl bg-obsidian text-white border border-brandPurple/40 p-6 sm:p-7 shadow-xl">
+                <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+                  <h3 class="font-display font-bold text-xl text-white">${d.label}</h3>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-brandBlue-light bg-brandBlue/15 border border-brandBlue/35 px-2.5 py-1 rounded-full">UTC+1</span>
+                </div>
+                <div class="divide-y divide-white/10">
+                  ${d.slots
+                    .map((slot) => {
+                      const isBreak = slot.titles.some((t) => t.toLowerCase().includes("break"));
+                      const isParallel = slot.titles.length > 1;
+                      return `
+                        <div class="py-4 flex flex-col sm:flex-row sm:items-start gap-2.5 sm:gap-5">
+                          <div class="font-mono text-xs sm:text-sm font-semibold text-brandBlue-light shrink-0 sm:w-32">
+                            ${slot.time}
+                          </div>
+                          <div class="flex-1 flex flex-wrap items-center gap-2">
+                            ${slot.titles
+                              .map(
+                                (title) => `
+                                <span class="inline-flex items-center px-3 py-1.5 rounded-xl text-sm font-medium border ${
+                                  isBreak
+                                    ? "bg-white/[0.03] text-slate-300 border-white/10"
+                                    : isParallel
+                                      ? "bg-brandPurple/20 text-white border-brandPurple/45"
+                                      : "bg-brandBlue/10 text-white border-brandBlue/30"
+                                }">${title}</span>`
+                              )
+                              .join("")}
+                          </div>
+                        </div>`;
+                    })
+                    .join("")}
+                </div>
+              </div>`
+            )
+            .join("")}
+        </div>`;
     }
 
     function openPlanningModal() {
