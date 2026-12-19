@@ -1,0 +1,23 @@
+# IT DAY'Z Edition 12
+
+> Annual technology conference, hands-on workshops, roundtable, and hackathon challenge organized by the Computer Science Club (CSC) at ENSA Tanger, University Abdelmalek Essaâdi.
+
+## Key Details
+- **Theme:** The Invisible Infrastructure: The Tech Behind Everyday Life
+- **Dates:** April 10–11, 2027 (Saturday–Sunday)
+- **City:** Tangier, Morocco (exact venue to be confirmed)
+- **Admission:** Free for visitors
+- **Website & Registration:** https://itdayz.com/
+
+## Program Formats
+- **Conference:** The Day Everything Stops — What Really Keeps a Modern Country Running?
+- **Workshop 1 (AI & Data):** Predicting Failure Before It Happens (utility leaks & outages with ML)
+- **Workshop 2 (Cybersecurity & DevSecOps):** Attack to Defend — Securing a Small Digital Public Service
+- **Roundtable Panel:** Resilience, Security, and Public Trust in Invisible Systems
+- **Hackathon Challenge:** Public Service Resilience Under Disruption (teams of 2–5 students)
+
+## Contact & Socials
+- **General Inquiries:** contact@itdayz.com
+- **Sponsoring & Partnerships:** sponsoring@itdayz.com
+- **Instagram:** https://www.instagram.com/itdayzensat
+- **LinkedIn:** https://www.linkedin.com/company/it-day/
