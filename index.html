@@ -2153,7 +2153,7 @@
       initCountdown();
 
       async function initPdfFlipbook(pdfSource) {
-        let unlockedPdfBuffer = null;
+       let unlockedPdfBuffer = null;
 
       async function initPdfFlipbook(pdfSource) {
         const loader = document.getElementById("flipbookLoader");
@@ -2326,6 +2326,16 @@
         }
       }
 
+      const deckForm = document.getElementById("deckUnlockForm");
+      if (deckForm) {
+        deckForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const input = document.getElementById("deckAccessInput");
+          tryUnlockDeck(input ? input.value : "", true);
+        });
+      }
+
       const deckParams = new URLSearchParams(window.location.search);
       const urlDeckKey = deckParams.get("deck");
       const savedDeckKey = sessionStorage.getItem(SITE_CONFIG.deckStorageKey);
@@ -2339,11 +2349,6 @@
       } else if (savedDeckKey) {
         tryUnlockDeck(savedDeckKey, false);
       }
-
-      document.getElementById("deckUnlockForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        tryUnlockDeck(document.getElementById("deckAccessInput").value, true);
-      });
 }
 
       const mobileBtn = document.getElementById("mobileMenuBtn");
