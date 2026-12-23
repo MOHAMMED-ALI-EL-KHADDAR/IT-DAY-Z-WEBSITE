@@ -2295,7 +2295,10 @@
             `${SITE_CONFIG.deckApiEndpoint}?key=${encodeURIComponent(cleanKey)}`,
             { cache: "no-store" }
           );
-          if (!res.ok) throw new Error("Unauthorized");
+          const contentType = (res.headers.get("content-type") || "").toLowerCase();
+          if (!res.ok || !contentType.includes("application/pdf")) {
+            throw new Error("Invalid or unauthorized deck response");
+          }
 
           const buffer = await res.arrayBuffer();
           unlockedPdfBuffer = buffer;
