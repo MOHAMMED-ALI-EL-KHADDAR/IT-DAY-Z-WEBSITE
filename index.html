@@ -2197,37 +2197,29 @@
             fullCanvas.height = viewport.height;
             await page.render({ canvasContext: fullCanvas.getContext("2d"), viewport }).promise;
 
-            if (isSpread) {
-              const halfW = Math.floor(fullCanvas.width / 2);
-              const fullH = fullCanvas.height;
+            const halfW = Math.floor(fullCanvas.width / 2);
+            const fullH = fullCanvas.height;
 
-              for (const side of ["left", "right"]) {
-                const pageWrapper = document.createElement("div");
-                pageWrapper.className = "bg-obsidian flex items-center justify-center overflow-hidden";
-
-                const halfCanvas = document.createElement("canvas");
-                halfCanvas.width = halfW;
-                halfCanvas.height = fullH;
-                halfCanvas.getContext("2d").drawImage(
-                  fullCanvas,
-                  side === "left" ? 0 : halfW,
-                  0,
-                  halfW,
-                  fullH,
-                  0,
-                  0,
-                  halfW,
-                  fullH
-                );
-
-                pageWrapper.appendChild(halfCanvas);
-                bookEl.appendChild(pageWrapper);
-                totalBookPages++;
-              }
-            } else {
+            for (const side of ["left", "right"]) {
               const pageWrapper = document.createElement("div");
               pageWrapper.className = "bg-obsidian flex items-center justify-center overflow-hidden";
-              pageWrapper.appendChild(fullCanvas);
+
+              const halfCanvas = document.createElement("canvas");
+              halfCanvas.width = halfW;
+              halfCanvas.height = fullH;
+              halfCanvas.getContext("2d").drawImage(
+                fullCanvas,
+                side === "left" ? 0 : halfW,
+                0,
+                halfW,
+                fullH,
+                0,
+                0,
+                halfW,
+                fullH
+              );
+
+              pageWrapper.appendChild(halfCanvas);
               bookEl.appendChild(pageWrapper);
               totalBookPages++;
             }
@@ -2237,7 +2229,7 @@
             ? (baseViewport.width / 2) / baseViewport.height
             : baseViewport.width / baseViewport.height;
 
-          const ratio = baseViewport.width / baseViewport.height;
+          const ratio = (baseViewport.width / 2) / baseViewport.height;
           const maxBookW = Math.min((stage.clientWidth || 1100) - 24, 1200);
           const pageWidth = Math.floor(maxBookW / 2);
           const pageHeight = Math.round(pageWidth / ratio);
