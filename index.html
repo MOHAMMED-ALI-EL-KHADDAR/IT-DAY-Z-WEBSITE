@@ -402,7 +402,6 @@
       </div>
     </div>
   </header>
-
   <!-- =====================================================================
        OVERLAPPING T-MINUS COUNTDOWN BRIDGE (HERO -> TRACKS)
        ===================================================================== -->
@@ -865,35 +864,66 @@
           </p>
         </div>
 
-        <a id="flipbookDownloadBtn" href="#" download target="_blank" rel="noopener noreferrer"
+        <button type="button" id="flipbookDownloadBtn"
           class="hidden inline-flex items-center gap-2 bg-brandBlue hover:bg-brandBlue-light text-white font-mono text-xs font-semibold px-4 py-2.5 rounded-xl transition shrink-0">
           <span>↓ Download PDF</span>
-        </a>
+        </button>
       </div>
 
-      <!-- Loading State -->
-      <div id="flipbookLoader" class="flex flex-col items-center justify-center py-20 rounded-3xl bg-slateDark/60 border border-white/10">
-        <span class="w-8 h-8 border-2 border-brandBlue border-t-transparent rounded-full animate-spin mb-4"></span>
-        <p class="font-mono text-xs text-slate-300">Loading pages for cinematic preview...</p>
-      </div>
+      <!-- Locked State (hidden once unlocked) -->
+      <div id="deckLockedContainer">
+        <!-- Partner Key Lock Gate -->
+        <div id="deckLockGate" class="rounded-3xl bg-slateDark/80 border border-brandPurple/40 p-8 sm:p-12 text-center max-w-2xl mx-auto">
+          <span class="font-mono text-xs uppercase tracking-widest text-brandBlue-light block mb-2">
+            RESTRICTED PARTNER ACCESS
+          </span>
+          <h3 class="font-display font-bold text-2xl text-white mb-2">
+            Enter Your Sponsor Access Key
+          </h3>
+          <p class="text-sm text-slate-400 mb-6">
+            Scan your invitation QR code, open your magic link, or enter the key provided by the IT DAY’Z 12 committee.
+          </p>
 
-      <!-- Flipbook Stage -->
-      <div id="flipbookStage" class="hidden flex-col items-center w-full">
-        <div class="w-full flex justify-center overflow-hidden p-2 sm:p-3 rounded-3xl bg-slateDark/50 border border-brandPurple/30 shadow-2xl">
-          <div id="pdfFlipbook" class="shadow-[0_25px_60px_rgba(0,0,0,0.85)]"></div>
+          <form id="deckUnlockForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <input type="text" id="deckAccessInput" required autocomplete="off"
+              placeholder="your Access Key"
+              class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white font-mono text-sm uppercase focus:outline-none focus:border-brandBlue" />
+            <button type="submit"
+              class="px-6 py-3 rounded-xl bg-gradient-to-r from-brandPurple to-brandBlue text-white font-bold text-sm hover:opacity-95 transition">
+              Unlock Deck
+            </button>
+          </form>
+
+          <p id="deckUnlockError" class="hidden mt-3 font-mono text-xs text-red-400">
+            Invalid access key. Check your link or request access below.
+          </p>
+
+          <button type="button" onclick="openSponsorDeckModal('Official Sponsor')"
+            class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs text-brandBlue-light hover:underline">
+            <span>Don’t have a key? Submit a sponsorship inquiry ↗</span>
+          </button>
         </div>
 
-        <!-- Controls -->
-        <div class="flex items-center gap-4 mt-6">
+        <!-- Loading State (hidden until unlocked) -->
+        <div id="flipbookLoader" class="hidden flex-col items-center justify-center py-20 rounded-3xl bg-slateDark/60 border border-white/10">
+          <span class="w-8 h-8 border-2 border-brandBlue border-t-transparent rounded-full animate-spin mb-4"></span>
+          <p class="font-mono text-xs text-slate-300">Loading pages for cinematic preview...</p>
+        </div>
+      </div>
+
+      <!-- Flipbook Stage (hidden until unlocked) -->
+      <div id="flipbookStage" class="hidden flex-col items-center gap-6">
+        <div class="w-full flex items-center justify-center overflow-x-auto py-2">
+          <div id="pdfFlipbook"></div>
+        </div>
+        <div class="flex items-center gap-4">
           <button type="button" id="flipPrevBtn"
-            class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-brandPurple text-white font-mono text-xs font-semibold transition border border-white/10">
+            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs transition">
             ← Previous Page
           </button>
-          <span id="flipPageIndicator" class="font-mono text-xs text-brandBlue-light min-w-[90px] text-center">
-            Page 1
-          </span>
+          <span id="flipPageIndicator" class="font-mono text-xs text-slate-300">Page 1 / 1</span>
           <button type="button" id="flipNextBtn"
-            class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-brandBlue text-white font-mono text-xs font-semibold transition border border-white/10">
+            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs transition">
             Next Page →
           </button>
         </div>
@@ -1251,8 +1281,9 @@
         },
       ],
 
-      // PDF Flipbook Preview (put your PDF inside ./PIC/ or ./DOCS/)
-      flipbookPdfUrl: "./DOCS/sponsoring-deck.pdf",
+      // Protected via Cloudflare Pages Function (/api/deck) + R2 binding
+        deckApiEndpoint: "/api/deck",
+        deckStorageKey: "itdayz12_deck_key",
 
       // Past Sponsors & Partners from previous IT DAY'Z editions
       pastSponsors: [
@@ -1260,7 +1291,7 @@
         { name: "Chambre de Commerce d'Industrie et de Services", edition: "", logoUrl: "./PIC/ccis.jpg", website: "" },
         { name: "SNRT", edition: "", logoUrl: "./PIC/snrt.jpg", website: "" },
         { name: "CIH BANK", edition: "", logoUrl: "./PIC/cih.png", website: "" },
-        { name: "AMerican Language Center", edition: "", logoUrl: "./PIC/alc.png", website: "" },
+        { name: "American Language Center", edition: "", logoUrl: "./PIC/alc.png", website: "" },
         { name: "BANK OF AFRICA", edition: "", logoUrl: "./PIC/BMCE.png", website: "" },
         { name: "AMAN GROUP", edition: "", logoUrl: "./PIC/amangrp.jpg", website: "" },
         { name: "BANK POPULAIRE", edition: "", logoUrl: "./PIC/bp.jpg", website: "" },
@@ -2120,125 +2151,199 @@
       renderFAQ();
       renderContacts();
       initCountdown();
-      initPdfFlipbook();
 
-      async function initPdfFlipbook() {
-  const pdfUrl = (SITE_CONFIG.flipbookPdfUrl || "").trim();
-  const loader = document.getElementById("flipbookLoader");
-  const stage = document.getElementById("flipbookStage");
-  const bookEl = document.getElementById("pdfFlipbook");
-  const downloadBtn = document.getElementById("flipbookDownloadBtn");
-  const indicator = document.getElementById("flipPageIndicator");
+      async function initPdfFlipbook(pdfSource) {
+        let unlockedPdfBuffer = null;
 
-  if (!pdfUrl || !window.pdfjsLib || !window.St) {
-    if (loader) {
-      loader.innerHTML = `<p class="font-mono text-xs text-slate-400">Add a PDF path in <code class="text-brandBlue-light">SITE_CONFIG.flipbookPdfUrl</code> to activate the book preview.</p>`;
-    }
-    return;
-  }
+      async function initPdfFlipbook(pdfSource) {
+        const loader = document.getElementById("flipbookLoader");
+        const stage = document.getElementById("flipbookStage");
+        const bookEl = document.getElementById("pdfFlipbook");
+        const indicator = document.getElementById("flipPageIndicator");
 
-  if (downloadBtn) {
-    downloadBtn.href = pdfUrl;
-    downloadBtn.classList.remove("hidden");
-  }
-
-  try {
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-    const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
-    const totalPdfPages = pdf.numPages;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const firstPage = await pdf.getPage(1);
-    const baseViewport = firstPage.getViewport({ scale: 1 });
-    const isSpread = baseViewport.width > baseViewport.height * 1.35;
-
-    bookEl.innerHTML = "";
-    let totalBookPages = 0;
-
-    for (let i = 1; i <= totalPdfPages; i++) {
-      const page = await pdf.getPage(i);
-      const viewport = page.getViewport({ scale: 1.5 * dpr });
-
-      const fullCanvas = document.createElement("canvas");
-      fullCanvas.width = viewport.width;
-      fullCanvas.height = viewport.height;
-      await page.render({ canvasContext: fullCanvas.getContext("2d"), viewport }).promise;
-
-      if (isSpread) {
-        const halfW = Math.floor(fullCanvas.width / 2);
-        const fullH = fullCanvas.height;
-
-        for (const side of ["left", "right"]) {
-          const pageWrapper = document.createElement("div");
-          pageWrapper.className = "bg-obsidian flex items-center justify-center overflow-hidden";
-
-          const halfCanvas = document.createElement("canvas");
-          halfCanvas.width = halfW;
-          halfCanvas.height = fullH;
-          halfCanvas.getContext("2d").drawImage(
-            fullCanvas,
-            side === "left" ? 0 : halfW,
-            0,
-            halfW,
-            fullH,
-            0,
-            0,
-            halfW,
-            fullH
-          );
-
-          pageWrapper.appendChild(halfCanvas);
-          bookEl.appendChild(pageWrapper);
-          totalBookPages++;
+        if (!pdfSource || !window.pdfjsLib || !window.St) {
+          if (loader) {
+            loader.classList.remove("hidden");
+            loader.classList.add("flex");
+            loader.innerHTML = `<p class="font-mono text-xs text-slate-400">Deck viewer unavailable.</p>`;
+          }
+          return;
         }
-      } else {
-        const pageWrapper = document.createElement("div");
-        pageWrapper.className = "bg-obsidian flex items-center justify-center overflow-hidden";
-        pageWrapper.appendChild(fullCanvas);
-        bookEl.appendChild(pageWrapper);
-        totalBookPages++;
+
+        try {
+          pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+          const docInput =
+            pdfSource instanceof ArrayBuffer || pdfSource instanceof Uint8Array
+              ? { data: pdfSource }
+              : pdfSource;
+
+          const pdf = await pdfjsLib.getDocument(docInput).promise;
+          const totalPdfPages = pdf.numPages;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const firstPage = await pdf.getPage(1);
+          const baseViewport = firstPage.getViewport({ scale: 1 });
+          const isSpread = baseViewport.width > baseViewport.height * 1.35;
+
+          bookEl.innerHTML = "";
+          let totalBookPages = 0;
+
+          for (let i = 1; i <= totalPdfPages; i++) {
+            const page = await pdf.getPage(i);
+            const viewport = page.getViewport({ scale: 1.5 * dpr });
+
+            const fullCanvas = document.createElement("canvas");
+            fullCanvas.width = viewport.width;
+            fullCanvas.height = viewport.height;
+            await page.render({ canvasContext: fullCanvas.getContext("2d"), viewport }).promise;
+
+            if (isSpread) {
+              const halfW = Math.floor(fullCanvas.width / 2);
+              const fullH = fullCanvas.height;
+
+              for (const side of ["left", "right"]) {
+                const pageWrapper = document.createElement("div");
+                pageWrapper.className = "bg-obsidian flex items-center justify-center overflow-hidden";
+
+                const halfCanvas = document.createElement("canvas");
+                halfCanvas.width = halfW;
+                halfCanvas.height = fullH;
+                halfCanvas.getContext("2d").drawImage(
+                  fullCanvas,
+                  side === "left" ? 0 : halfW,
+                  0,
+                  halfW,
+                  fullH,
+                  0,
+                  0,
+                  halfW,
+                  fullH
+                );
+
+                pageWrapper.appendChild(halfCanvas);
+                bookEl.appendChild(pageWrapper);
+                totalBookPages++;
+              }
+            } else {
+              const pageWrapper = document.createElement("div");
+              pageWrapper.className = "bg-obsidian flex items-center justify-center overflow-hidden";
+              pageWrapper.appendChild(fullCanvas);
+              bookEl.appendChild(pageWrapper);
+              totalBookPages++;
+            }
+          }
+
+          const singlePageRatio = isSpread
+            ? (baseViewport.width / 2) / baseViewport.height
+            : baseViewport.width / baseViewport.height;
+
+          const maxBookWidth = Math.min(bookEl.parentElement.clientWidth || 1200, 1320);
+          const pageWidth = Math.floor(maxBookWidth / 2);
+          const pageHeight = Math.round(pageWidth / singlePageRatio);
+
+          loader.classList.add("hidden");
+          loader.classList.remove("flex");
+          stage.classList.remove("hidden");
+          stage.classList.add("flex");
+
+          const pageFlip = new St.PageFlip(bookEl, {
+            width: pageWidth,
+            height: pageHeight,
+            size: "fixed",
+            usePortrait: false,
+            showCover: false,
+            drawShadow: true,
+            maxShadowOpacity: 0.45,
+            mobileScrollSupport: false,
+          });
+
+          pageFlip.loadFromHTML(bookEl.querySelectorAll("div"));
+
+          const updateIndicator = () => {
+            indicator.textContent = `Page ${pageFlip.getCurrentPageIndex() + 1} / ${totalBookPages}`;
+          };
+          updateIndicator();
+
+          pageFlip.on("flip", updateIndicator);
+          document.getElementById("flipPrevBtn").onclick = () => pageFlip.flipPrev();
+          document.getElementById("flipNextBtn").onclick = () => pageFlip.flipNext();
+        } catch (err) {
+          loader.innerHTML = `<p class="font-mono text-xs text-red-400">Could not load PDF. Please reload the page.</p>`;
+          console.error("Flipbook error:", err);
+        }
       }
-    }
 
-    const singlePageRatio = isSpread
-      ? (baseViewport.width / 2) / baseViewport.height
-      : baseViewport.width / baseViewport.height;
+      async function tryUnlockDeck(key, saveKey = false) {
+        const cleanKey = (key || "").trim().toUpperCase();
+        if (!cleanKey) return false;
 
-    const maxBookWidth = Math.min(bookEl.parentElement.clientWidth || 1200, 1320);
-    const pageWidth = Math.floor(maxBookWidth / 2);
-    const pageHeight = Math.round(pageWidth / singlePageRatio);
+        const lockedContainer = document.getElementById("deckLockedContainer");
+        const lockGate = document.getElementById("deckLockGate");
+        const loaderEl = document.getElementById("flipbookLoader");
+        const errorEl = document.getElementById("deckUnlockError");
+        const downloadBtn = document.getElementById("flipbookDownloadBtn");
 
-    loader.classList.add("hidden");
-    stage.classList.remove("hidden");
-    stage.classList.add("flex");
+        errorEl.classList.add("hidden");
+        if (lockedContainer) lockedContainer.classList.remove("hidden");
+        lockGate.classList.add("hidden");
+        loaderEl.classList.remove("hidden");
+        loaderEl.classList.add("flex");
 
-    const pageFlip = new St.PageFlip(bookEl, {
-      width: pageWidth,
-      height: pageHeight,
-      size: "fixed",
-      usePortrait: false,
-      showCover: false,
-      drawShadow: true,
-      maxShadowOpacity: 0.45,
-      mobileScrollSupport: false,
-    });
+        try {
+          const res = await fetch(
+            `${SITE_CONFIG.deckApiEndpoint}?key=${encodeURIComponent(cleanKey)}`,
+            { cache: "no-store" }
+          );
+          if (!res.ok) throw new Error("Unauthorized");
 
-    pageFlip.loadFromHTML(bookEl.querySelectorAll("div"));
+          const buffer = await res.arrayBuffer();
+          unlockedPdfBuffer = buffer;
+          if (lockedContainer) lockedContainer.classList.add("hidden");
+          if (saveKey) sessionStorage.setItem(SITE_CONFIG.deckStorageKey, cleanKey);
 
-    const updateIndicator = () => {
-      indicator.textContent = `Page ${pageFlip.getCurrentPageIndex() + 1} / ${totalBookPages}`;
-    };
-    updateIndicator();
+          if (downloadBtn) {
+            downloadBtn.classList.remove("hidden");
+            downloadBtn.onclick = () => {
+              const blob = new Blob([unlockedPdfBuffer], { type: "application/pdf" });
+              const blobUrl = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = blobUrl;
+              a.download = "IT-DAYZ-12-Sponsorship-Deck.pdf";
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+            };
+          }
 
-    pageFlip.on("flip", updateIndicator);
-    document.getElementById("flipPrevBtn").onclick = () => pageFlip.flipPrev();
-    document.getElementById("flipNextBtn").onclick = () => pageFlip.flipNext();
-  } catch (err) {
-    loader.innerHTML = `<p class="font-mono text-xs text-red-400">Could not load PDF. Please reload the page.</p>`;
-    console.error("Flipbook error:", err);
-  }
+          await initPdfFlipbook(new Uint8Array(buffer.slice(0)));
+          return true;
+        } catch (err) {
+          loaderEl.classList.add("hidden");
+          loaderEl.classList.remove("flex");
+          lockGate.classList.remove("hidden");
+          errorEl.classList.remove("hidden");
+          return false;
+        }
+      }
+
+      const deckParams = new URLSearchParams(window.location.search);
+      const urlDeckKey = deckParams.get("deck");
+      const savedDeckKey = sessionStorage.getItem(SITE_CONFIG.deckStorageKey);
+
+      if (urlDeckKey) {
+        tryUnlockDeck(urlDeckKey, true).then((ok) => {
+          if (ok) {
+            window.history.replaceState({}, "", `${window.location.pathname}#deck-viewer`);
+          }
+        });
+      } else if (savedDeckKey) {
+        tryUnlockDeck(savedDeckKey, false);
+      }
+
+      document.getElementById("deckUnlockForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        tryUnlockDeck(document.getElementById("deckAccessInput").value, true);
+      });
 }
 
       const mobileBtn = document.getElementById("mobileMenuBtn");
