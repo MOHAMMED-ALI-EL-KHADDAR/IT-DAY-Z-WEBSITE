@@ -208,7 +208,7 @@
     #pdfFlipbook canvas {
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover !important;
+      object-fit: contain !important;
       display: block;
     }
   </style>
@@ -2237,10 +2237,10 @@
             ? (baseViewport.width / 2) / baseViewport.height
             : baseViewport.width / baseViewport.height;
 
-          const containerW = stage.clientWidth || bookEl.parentElement.clientWidth || 1000;
-          const maxBookWidth = Math.min(Math.max(containerW - 32, 320), 1040);
-          const pageWidth = Math.floor(maxBookWidth / 2);
-          const pageHeight = Math.min(Math.round(pageWidth / singlePageRatio), 680);
+          const ratio = baseViewport.width / baseViewport.height;
+          const maxBookW = Math.min((stage.clientWidth || 1100) - 24, 1200);
+          const pageWidth = Math.floor(maxBookW / 2);
+          const pageHeight = Math.round(pageWidth / ratio);
 
           loader.classList.add("hidden");
           loader.classList.remove("flex");
@@ -2250,12 +2250,8 @@
           const pageFlip = new St.PageFlip(bookEl, {
             width: pageWidth,
             height: pageHeight,
-            size: "stretch",
-            minWidth: 260,
-            maxWidth: pageWidth,
-            minHeight: 320,
-            maxHeight: pageHeight,
-            usePortrait: window.innerWidth < 768,
+            size: "fixed",
+            usePortrait: false,
             showCover: false,
             drawShadow: true,
             maxShadowOpacity: 0.35,
