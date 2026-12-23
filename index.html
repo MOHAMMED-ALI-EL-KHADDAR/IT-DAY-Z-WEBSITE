@@ -2152,8 +2152,7 @@
       renderContacts();
       initCountdown();
 
-      async function initPdfFlipbook(pdfSource) {
-       let unlockedPdfBuffer = null;
+      let unlockedPdfBuffer = null;
 
       async function initPdfFlipbook(pdfSource) {
         const loader = document.getElementById("flipbookLoader");
@@ -2352,7 +2351,6 @@
       } else if (savedDeckKey) {
         tryUnlockDeck(savedDeckKey, false);
       }
-}
 
       const mobileBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
