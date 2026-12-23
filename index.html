@@ -2237,9 +2237,10 @@
             ? (baseViewport.width / 2) / baseViewport.height
             : baseViewport.width / baseViewport.height;
 
-          const maxBookWidth = Math.min(bookEl.parentElement.clientWidth || 1200, 1320);
+          const containerW = stage.clientWidth || bookEl.parentElement.clientWidth || 1000;
+          const maxBookWidth = Math.min(Math.max(containerW - 32, 320), 1040);
           const pageWidth = Math.floor(maxBookWidth / 2);
-          const pageHeight = Math.round(pageWidth / singlePageRatio);
+          const pageHeight = Math.min(Math.round(pageWidth / singlePageRatio), 680);
 
           loader.classList.add("hidden");
           loader.classList.remove("flex");
@@ -2249,11 +2250,15 @@
           const pageFlip = new St.PageFlip(bookEl, {
             width: pageWidth,
             height: pageHeight,
-            size: "fixed",
-            usePortrait: false,
+            size: "stretch",
+            minWidth: 260,
+            maxWidth: pageWidth,
+            minHeight: 320,
+            maxHeight: pageHeight,
+            usePortrait: window.innerWidth < 768,
             showCover: false,
             drawShadow: true,
-            maxShadowOpacity: 0.45,
+            maxShadowOpacity: 0.35,
             mobileScrollSupport: false,
           });
 
