@@ -62,7 +62,7 @@
     "organizer": {
       "@type": "Organization",
       "name": "Computer Science Club - ENSA Tanger",
-      "url": "https://itdayz.com/"
+      "url": "https://itdayz.com/",
       "sameAs": [
         "https://www.instagram.com/itdayzensat",
         "https://www.linkedin.com/company/it-day/"
@@ -198,7 +198,23 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    #pdfFlipbook .stf__block,
+    #pdfFlipbook .stf__item,
+    #pdfFlipbook .stf__page {
+      overflow: hidden;
+    }
+
+    #pdfFlipbook canvas {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      display: block;
+    }
   </style>
+  <!-- PDF.js & StPageFlip (Cinematic Book Flip Viewer) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
 </head>
 
 <body class="antialiased selection:bg-brandBlue selection:text-white">
@@ -328,17 +344,17 @@
 
           <!-- Action Buttons -->
           <div class="flex flex-wrap items-center gap-4">
-            <a id="heroHackathonBtn" href="#hackathon"
+            <button type="button" onclick="openSponsorDeckModal('Official Sponsor')"
               class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-brandBlue to-brandPurple hover:opacity-95 text-white font-bold px-6 py-3.5 rounded-xl transition transform hover:-translate-y-0.5 shadow-xl shadow-brandBlue/25">
+              <span>Become a Partner</span>
+            </button>
+            <a id="heroHackathonBtn" href="#hackathon"
+              class="inline-flex items-center justify-center gap-2 bg-brandPurple/15 hover:bg-brandPurple/25 text-white border border-brandPurple/45 hover:border-brandBlue font-semibold px-6 py-3.5 rounded-xl transition">
               <span>Register for Hackathon</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
-            <button type="button" onclick="openSponsorDeckModal('Official Sponsor')"
-              class="inline-flex items-center justify-center gap-2 bg-brandPurple/15 hover:bg-brandPurple/25 text-white border border-brandPurple/45 hover:border-brandBlue font-semibold px-6 py-3.5 rounded-xl transition">
-              <span>Become a Partner / Request Deck</span>
-            </button>
             <a href="#planning"
               class="inline-flex items-center gap-2 text-sm font-mono text-brandBlue-light hover:text-white px-2 py-2 transition">
               <span>View Event Planning</span>
@@ -512,33 +528,7 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 3: EVENT PLANNING (IMAGE UPLOAD / COMING SOON PLACEHOLDER)
-       ===================================================================== -->
-  <section id="planning" class="py-20 sm:py-24 bg-grid-light border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandPurple block mb-2">// 03 — EVENT
-            PLANNING</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-2">
-            Official 2-Day Schedule
-          </h2>
-          <p class="text-slate-600 text-base max-w-2xl">
-            Full timetable for Saturday, April 10 and Sunday, April 11, 2027 — keynotes, workshops, hackathon
-            milestones, and breaks.
-          </p>
-        </div>
-
-        <div id="planningActionSlot" class="shrink-0"></div>
-      </div>
-
-      <!-- Planning Display Container -->
-      <div id="planningContainer"></div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTION 4: HACKATHON CHALLENGE
+       SECTION 3: HACKATHON CHALLENGE
        ===================================================================== -->
   <section id="hackathon" class="py-20 sm:py-24 bg-slate-100 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -553,7 +543,7 @@
 
         <div class="relative z-10">
           <div class="flex flex-wrap items-center gap-3 mb-4">
-            <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">// 04 — HACKATHON
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue">// 03 — HACKATHON
               CHALLENGE</span>
             <span
               class="font-mono text-xs px-3 py-0.5 rounded-full bg-brandPurple/20 text-brandPurple-light border border-brandPurple/40">APRIL
@@ -561,7 +551,7 @@
           </div>
 
           <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight max-w-3xl mb-4">
-            Public Service Resilience Under Disruption
+           HACKATHON: Public Service Resilience Under Disruption
           </h2>
           <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
             Build a resilience prototype for a local public service facing disruption — combining citizen-facing tools,
@@ -619,6 +609,32 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: EVENT PLANNING (IMAGE UPLOAD / COMING SOON PLACEHOLDER)
+       ===================================================================== -->
+  <section id="planning" class="py-20 sm:py-24 bg-grid-light border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandPurple block mb-2">// 04 — EVENT
+            PLANNING</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-2">
+            Official 2-Day Schedule
+          </h2>
+          <p class="text-slate-600 text-base max-w-2xl">
+            Full timetable for Saturday, April 10 and Sunday, April 11, 2027 — keynotes, workshops, hackathon
+            milestones, and breaks.
+          </p>
+        </div>
+
+        <div id="planningActionSlot" class="shrink-0"></div>
+      </div>
+
+      <!-- Planning Display Container -->
+      <div id="planningContainer"></div>
     </div>
   </section>
 
@@ -824,9 +840,61 @@
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <button type="button" onclick="openSponsorDeckModal('Official Sponsor')"
+          <button type="button" onclick="window.location.href='#deck-viewer'"
             class="inline-flex items-center gap-2 bg-gradient-to-r from-brandPurple to-brandBlue hover:opacity-95 text-white font-semibold text-sm px-5 py-3 rounded-xl transition shadow-md">
-            <span>Request Sponsor Deck</span>
+            <span>Sponsor Deck</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 9: CINEMATIC PDF BOOK / DECK VIEWER
+       ===================================================================== -->
+  <section id="deck-viewer" class="py-20 sm:py-24 bg-obsidian text-white border-t border-white/10">
+    <div class="max-w-[1400px] mx-auto px-2 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-brandBlue block mb-2">// 09 — SPONSORSHIP DOSSIER</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2">
+            Partner with Edition 12: Sponsorship Dossier
+          </h2>
+          <p class="text-slate-400 text-base">
+            Review audience metrics, track visibility, and partnership tiers — flip the pages or download the full deck.
+          </p>
+        </div>
+
+        <a id="flipbookDownloadBtn" href="#" download target="_blank" rel="noopener noreferrer"
+          class="hidden inline-flex items-center gap-2 bg-brandBlue hover:bg-brandBlue-light text-white font-mono text-xs font-semibold px-4 py-2.5 rounded-xl transition shrink-0">
+          <span>↓ Download PDF</span>
+        </a>
+      </div>
+
+      <!-- Loading State -->
+      <div id="flipbookLoader" class="flex flex-col items-center justify-center py-20 rounded-3xl bg-slateDark/60 border border-white/10">
+        <span class="w-8 h-8 border-2 border-brandBlue border-t-transparent rounded-full animate-spin mb-4"></span>
+        <p class="font-mono text-xs text-slate-300">Loading pages for cinematic preview...</p>
+      </div>
+
+      <!-- Flipbook Stage -->
+      <div id="flipbookStage" class="hidden flex-col items-center w-full">
+        <div class="w-full flex justify-center overflow-hidden p-2 sm:p-3 rounded-3xl bg-slateDark/50 border border-brandPurple/30 shadow-2xl">
+          <div id="pdfFlipbook" class="shadow-[0_25px_60px_rgba(0,0,0,0.85)]"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-4 mt-6">
+          <button type="button" id="flipPrevBtn"
+            class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-brandPurple text-white font-mono text-xs font-semibold transition border border-white/10">
+            ← Previous Page
+          </button>
+          <span id="flipPageIndicator" class="font-mono text-xs text-brandBlue-light min-w-[90px] text-center">
+            Page 1
+          </span>
+          <button type="button" id="flipNextBtn"
+            class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-brandBlue text-white font-mono text-xs font-semibold transition border border-white/10">
+            Next Page →
           </button>
         </div>
       </div>
@@ -893,9 +961,8 @@
       class="relative max-w-xl w-full bg-slateDark border border-brandPurple/45 rounded-3xl overflow-hidden shadow-2xl text-white my-8">
       <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-obsidian">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest text-brandPurple-light block">IT DAY’Z 12 • SPONSORSHIP
-            DECK</span>
-          <h3 class="font-display font-bold text-xl text-white">Request Sponsorship Deck</h3>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-brandPurple-light block">IT DAY’Z 12 • CORPORATE SPONSORSHIP</span>
+          <h3 class="font-display font-bold text-xl text-white">Become a Sponsor</h3>
         </div>
         <button type="button" id="closeDeckModalBtn"
           class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white font-mono text-sm flex items-center justify-center transition">✕</button>
@@ -929,12 +996,11 @@
         </div>
 
         <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Preferred Sponsorship Tier *</label>
+          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">SELECTED SPONSORSHIP PACKAGE *</label>
           <select id="deckTier" required
             class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue">
             <option value="Official Sponsor">Official Sponsor</option>
             <option value="Diamond Sponsor">Diamond Sponsor</option>
-            <option value="Platinum Sponsor">Platinum Sponsor</option>
             <option value="Gold Sponsor">Gold Sponsor</option>
             <option value="Silver Sponsor">Silver Sponsor</option>
             <option value="Media & Community Partner">Media &amp; Community Partner</option>
@@ -943,9 +1009,16 @@
 
         <div>
           <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Notes / Questions (Optional)</label>
-          <textarea id="deckNotes" rows="3" placeholder="Any specific goals, workshop ideas, or questions..."
+          <textarea id="deckNotes" rows="3" placeholder="Share your sponsorship goals, branding needs, or workshop proposal..."
             class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue"></textarea>
         </div>
+
+        <p class="text-xs font-mono text-slate-400">
+          Not sure which sponsorship tier fits best?
+          <a href="#deck-viewer" onclick="closeSponsorDeckModal()" class="text-brandBlue-light hover:underline font-semibold">
+            Check the sponsoring deck ↓
+          </a>
+        </p>
 
         <div id="deckFormFeedback" class="hidden rounded-xl p-3.5 text-xs font-mono"></div>
 
@@ -956,7 +1029,7 @@
           </button>
           <button type="submit" id="deckSubmitBtn"
             class="inline-flex items-center gap-2 bg-gradient-to-r from-brandPurple to-brandBlue hover:opacity-95 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg">
-            <span>Request Deck</span>
+            <span>Submit Sponsorship Inquiry</span>
           </button>
         </div>
       </form>
@@ -1178,6 +1251,9 @@
         },
       ],
 
+      // PDF Flipbook Preview (put your PDF inside ./PIC/ or ./DOCS/)
+      flipbookPdfUrl: "./DOCS/sponsoring-deck.pdf",
+
       // Past Sponsors & Partners from previous IT DAY'Z editions
       pastSponsors: [
         { name: "ISIC", edition: "", logoUrl: "./PIC/isic.png", website: "" },
@@ -1232,7 +1308,7 @@
         {
           name: "Anas EL HAMDAOUI",
           role: "Logistics Lead",
-          email: "elhamdaoui.anas@etu.uae.ac.ma",
+          email: "elhamdaoui.anas@itdayz.com",
           phone: "+212 6 04 76 37 96",
           linkedin: "https://www.linkedin.com/in/anas-el-hamdaoui-75043b343/",
         },
@@ -1304,6 +1380,8 @@
         { name: "DR. Oumaima El Kouari", role: "Artificial Intelligence Trainer", organization: "CMC Tanger", edition: "Edition 11", photoUrl: "./PIC/DR-Oumaima-El-Kouari.jpg" },
       ],
     };
+
+    
 
     const PILLARS_DATA = [
       {
@@ -1609,7 +1687,7 @@
             }">
               <div>
                 <div class="mb-4">
-                  <span class="font-mono text-xs font-bold tracking-wider ${isDark ? "text-brandBlue" : "text-brandPurple"}">${item.tag}</span>
+                  <span class="font-mono text-sm font-bold tracking-wider ${isDark ? "text-brandBlue" : "text-brandPurple"}">${item.tag}</span>
                 </div>
                 <h3 class="text-xl font-bold leading-snug mb-3 ${isDark ? "text-white" : "text-slate-900"}">${item.title}</h3>
                 <p class="text-sm leading-relaxed mb-6 ${isDark ? "text-slate-300" : "text-slate-600"}">${item.desc}</p>
@@ -2042,6 +2120,126 @@
       renderFAQ();
       renderContacts();
       initCountdown();
+      initPdfFlipbook();
+
+      async function initPdfFlipbook() {
+  const pdfUrl = (SITE_CONFIG.flipbookPdfUrl || "").trim();
+  const loader = document.getElementById("flipbookLoader");
+  const stage = document.getElementById("flipbookStage");
+  const bookEl = document.getElementById("pdfFlipbook");
+  const downloadBtn = document.getElementById("flipbookDownloadBtn");
+  const indicator = document.getElementById("flipPageIndicator");
+
+  if (!pdfUrl || !window.pdfjsLib || !window.St) {
+    if (loader) {
+      loader.innerHTML = `<p class="font-mono text-xs text-slate-400">Add a PDF path in <code class="text-brandBlue-light">SITE_CONFIG.flipbookPdfUrl</code> to activate the book preview.</p>`;
+    }
+    return;
+  }
+
+  if (downloadBtn) {
+    downloadBtn.href = pdfUrl;
+    downloadBtn.classList.remove("hidden");
+  }
+
+  try {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+    const totalPdfPages = pdf.numPages;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const firstPage = await pdf.getPage(1);
+    const baseViewport = firstPage.getViewport({ scale: 1 });
+    const isSpread = baseViewport.width > baseViewport.height * 1.35;
+
+    bookEl.innerHTML = "";
+    let totalBookPages = 0;
+
+    for (let i = 1; i <= totalPdfPages; i++) {
+      const page = await pdf.getPage(i);
+      const viewport = page.getViewport({ scale: 1.5 * dpr });
+
+      const fullCanvas = document.createElement("canvas");
+      fullCanvas.width = viewport.width;
+      fullCanvas.height = viewport.height;
+      await page.render({ canvasContext: fullCanvas.getContext("2d"), viewport }).promise;
+
+      if (isSpread) {
+        const halfW = Math.floor(fullCanvas.width / 2);
+        const fullH = fullCanvas.height;
+
+        for (const side of ["left", "right"]) {
+          const pageWrapper = document.createElement("div");
+          pageWrapper.className = "bg-obsidian flex items-center justify-center overflow-hidden";
+
+          const halfCanvas = document.createElement("canvas");
+          halfCanvas.width = halfW;
+          halfCanvas.height = fullH;
+          halfCanvas.getContext("2d").drawImage(
+            fullCanvas,
+            side === "left" ? 0 : halfW,
+            0,
+            halfW,
+            fullH,
+            0,
+            0,
+            halfW,
+            fullH
+          );
+
+          pageWrapper.appendChild(halfCanvas);
+          bookEl.appendChild(pageWrapper);
+          totalBookPages++;
+        }
+      } else {
+        const pageWrapper = document.createElement("div");
+        pageWrapper.className = "bg-obsidian flex items-center justify-center overflow-hidden";
+        pageWrapper.appendChild(fullCanvas);
+        bookEl.appendChild(pageWrapper);
+        totalBookPages++;
+      }
+    }
+
+    const singlePageRatio = isSpread
+      ? (baseViewport.width / 2) / baseViewport.height
+      : baseViewport.width / baseViewport.height;
+
+    const maxBookWidth = Math.min(bookEl.parentElement.clientWidth || 1200, 1320);
+    const pageWidth = Math.floor(maxBookWidth / 2);
+    const pageHeight = Math.round(pageWidth / singlePageRatio);
+
+    loader.classList.add("hidden");
+    stage.classList.remove("hidden");
+    stage.classList.add("flex");
+
+    const pageFlip = new St.PageFlip(bookEl, {
+      width: pageWidth,
+      height: pageHeight,
+      size: "fixed",
+      usePortrait: false,
+      showCover: false,
+      drawShadow: true,
+      maxShadowOpacity: 0.45,
+      mobileScrollSupport: false,
+    });
+
+    pageFlip.loadFromHTML(bookEl.querySelectorAll("div"));
+
+    const updateIndicator = () => {
+      indicator.textContent = `Page ${pageFlip.getCurrentPageIndex() + 1} / ${totalBookPages}`;
+    };
+    updateIndicator();
+
+    pageFlip.on("flip", updateIndicator);
+    document.getElementById("flipPrevBtn").onclick = () => pageFlip.flipPrev();
+    document.getElementById("flipNextBtn").onclick = () => pageFlip.flipNext();
+  } catch (err) {
+    loader.innerHTML = `<p class="font-mono text-xs text-red-400">Could not load PDF. Please reload the page.</p>`;
+    console.error("Flipbook error:", err);
+  }
+}
 
       const mobileBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
@@ -2084,7 +2282,7 @@
           });
 
           feedback.className = "rounded-xl p-3.5 text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-          feedback.textContent = "✓ Request recorded! Our sponsoring team will send the deck shortly.";
+          feedback.textContent = "✓ Sponsorship inquiry received! Our partnerships team will contact you shortly.";
           feedback.classList.remove("hidden");
           e.target.reset();
 
@@ -2098,7 +2296,7 @@
           feedback.classList.remove("hidden");
         } finally {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = `<span>Request Deck</span>`;
+          submitBtn.innerHTML = `<span>Submit Sponsorship Inquiry</span>`;
         }
       });
 
