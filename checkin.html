@@ -107,114 +107,136 @@
         </div>
       </div>
 
-      <a href="/"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition shrink-0">
-        <span>←</span>
-        <span>Site</span>
-      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="lockTerminalBtn"
+          class="hidden px-3 py-1.5 rounded-lg bg-white/5 hover:bg-rose-500/15 border border-white/10 hover:border-rose-400/40 text-xs font-mono text-slate-300 hover:text-rose-200 transition">
+          Lock
+        </button>
+        <a href="/"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition">
+          <span>←</span>
+          <span>Site</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="relative z-10 max-w-2xl mx-auto px-4 py-6 sm:py-8 space-y-5">
+  <main class="relative z-10 max-w-2xl mx-auto px-4 py-8 sm:py-10 space-y-5">
 
-    <!-- Status & Metrics Strip -->
-    <div class="grid grid-cols-2 gap-3">
-      <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-4 flex items-center justify-between shadow-lg">
-        <div>
-          <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Checked In</p>
-          <p id="scanCounter" class="font-display font-bold text-2xl sm:text-3xl text-white tabular-nums mt-0.5">0</p>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-      </div>
-
-      <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-4 flex items-center justify-between shadow-lg">
-        <div>
-          <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Camera</p>
-          <p id="cameraStatusText" class="font-mono font-semibold text-sm text-brandBlue-light mt-1">Starting…</p>
-        </div>
-        <button type="button" id="toggleCameraBtn" title="Restart Camera"
-          class="w-10 h-10 rounded-xl bg-brandBlue/15 hover:bg-brandBlue/25 border border-brandBlue/35 flex items-center justify-center text-brandBlue-light transition active:scale-95">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Staff Passcode Card -->
-    <section class="rounded-2xl bg-slateDark/90 border border-white/10 p-4 sm:p-5 shadow-xl">
-      <div class="flex items-center justify-between mb-2">
-        <label for="staffKey" class="font-mono text-[11px] uppercase tracking-widest text-slate-300 flex items-center gap-2">
-          <svg class="w-3.5 h-3.5 text-brandPurple-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-          </svg>
-          Staff Passcode
-        </label>
-        <button type="button" id="clearKeyBtn"
-          class="font-mono text-[11px] text-slate-400 hover:text-rose-400 transition">
-          Clear
-        </button>
-      </div>
-      <input id="staffKey" type="password" autocomplete="off" placeholder="Enter TICKET_STAFF_KEY"
-        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white font-mono text-sm placeholder:text-slate-600 focus:outline-none focus:border-brandBlue focus:ring-1 focus:ring-brandBlue/50 transition" />
-    </section>
-
-    <!-- Live Scanner Card -->
-    <section class="relative rounded-3xl bg-slateDark/95 border border-brandPurple/35 p-4 sm:p-5 shadow-2xl overflow-hidden">
-      <!-- Top brand gradient accent line -->
+    <!-- STEP 1: Staff Passcode Gate (shown first until verified) -->
+    <section id="authGate" class="relative rounded-3xl bg-slateDark/95 border border-brandPurple/40 p-6 sm:p-8 shadow-2xl overflow-hidden max-w-lg mx-auto">
       <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brandPurple via-brandBlue to-brandPurple"></div>
 
-      <div class="flex items-center justify-between mb-3">
-        <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Live QR Viewfinder</span>
-        <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">
-          Rear Camera Auto
-        </span>
+      <div class="space-y-2 mb-6 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-brandPurple/20 border border-brandPurple/40 flex items-center justify-center text-brandPurple-light mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+        </div>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-brandBlue-light">Authentication Required</p>
+        <h1 class="font-display font-bold text-2xl text-white">Staff Passcode Gate</h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Enter and verify <span class="font-mono text-slate-200">TICKET_STAFF_KEY</span> before activating the camera or scanning passes.
+        </p>
       </div>
 
-      <!-- Camera Viewport -->
-      <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 min-h-[260px] flex items-center justify-center">
-        <div id="reader" class="w-full"></div>
-      </div>
+      <form id="authForm" class="space-y-4">
+        <div>
+          <label for="staffKey" class="block font-mono text-[11px] uppercase tracking-widest text-slate-300 mb-2">
+            Staff Passcode
+          </label>
+          <input id="staffKey" type="password" autocomplete="off" required placeholder="Enter TICKET_STAFF_KEY"
+            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white font-mono text-sm placeholder:text-slate-600 focus:outline-none focus:border-brandBlue focus:ring-1 focus:ring-brandBlue/50 transition" />
+        </div>
 
-      <!-- Verification Result Banner (appears directly under camera for fast scanning) -->
-      <div id="resultBox" class="hidden mt-4 rounded-2xl p-4 border font-mono text-sm space-y-1 shadow-lg"></div>
+        <div id="authFeedback" class="hidden rounded-xl p-3.5 border font-mono text-xs"></div>
 
-      <!-- Manual Code Entry -->
-      <div class="mt-4 pt-4 border-t border-white/10">
-        <label for="manualCode" class="block font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2">
-          Manual Ticket Code Entry
-        </label>
-        <form id="manualForm" class="flex flex-col sm:flex-row gap-2.5">
-          <input id="manualCode" type="text" placeholder="IT12-HACK-XXXXXX or IT12-VIS-XXXXXX"
-            class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white font-mono text-sm uppercase placeholder:text-slate-600 focus:outline-none focus:border-brandBlue focus:ring-1 focus:ring-brandBlue/50 transition" />
-          <button type="submit" id="verifyBtn"
-            class="px-6 py-3 rounded-xl bg-gradient-to-r from-brandBlue to-brandPurple hover:opacity-95 disabled:opacity-50 text-white font-bold text-sm transition shadow-lg shadow-brandBlue/20 active:scale-[0.98] shrink-0">
-            Verify Pass
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Recent Scans History -->
-    <section class="rounded-2xl bg-slateDark/80 border border-white/10 p-4 sm:p-5 space-y-3">
-      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-        <h2 class="font-mono text-[11px] uppercase tracking-widest text-slate-300">
-          Recent Scans (This Session)
-        </h2>
-        <button type="button" id="clearHistoryBtn"
-          class="font-mono text-[11px] text-slate-500 hover:text-slate-300 transition">
-          Clear Log
+        <button type="submit" id="unlockBtn"
+          class="w-full px-6 py-3.5 rounded-xl bg-gradient-to-r from-brandBlue to-brandPurple hover:opacity-95 disabled:opacity-50 text-white font-bold text-sm transition shadow-lg shadow-brandBlue/20 active:scale-[0.99]">
+          Verify Passcode &amp; Open Scanner
         </button>
-      </div>
-      <ul id="historyList" class="space-y-2 font-mono text-xs text-slate-300 max-h-64 overflow-y-auto pr-1">
-        <li data-empty="1" class="text-slate-500 py-2 text-center">No scans recorded yet.</li>
-      </ul>
+      </form>
     </section>
+
+    <!-- STEP 2: Scanner Terminal (hidden until passcode is verified) -->
+    <div id="scannerTerminal" class="hidden space-y-5">
+      <!-- Status & Metrics Strip -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-4 flex items-center justify-between shadow-lg">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Checked In</p>
+            <p id="scanCounter" class="font-display font-bold text-2xl sm:text-3xl text-white tabular-nums mt-0.5">0</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-4 flex items-center justify-between shadow-lg">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Camera</p>
+            <p id="cameraStatusText" class="font-mono font-semibold text-sm text-brandBlue-light mt-1">Starting…</p>
+          </div>
+          <button type="button" id="toggleCameraBtn" title="Restart Camera"
+            class="w-10 h-10 rounded-xl bg-brandBlue/15 hover:bg-brandBlue/25 border border-brandBlue/35 flex items-center justify-center text-brandBlue-light transition active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Scanner Card -->
+      <section class="relative rounded-3xl bg-slateDark/95 border border-brandPurple/35 p-4 sm:p-5 shadow-2xl overflow-hidden">
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brandPurple via-brandBlue to-brandPurple"></div>
+
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Live QR Viewfinder</span>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">
+            Rear Camera Auto
+          </span>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 min-h-[260px] flex items-center justify-center">
+          <div id="reader" class="w-full"></div>
+        </div>
+
+        <div id="resultBox" class="hidden mt-4 rounded-2xl p-4 border font-mono text-sm space-y-1 shadow-lg"></div>
+
+        <div class="mt-4 pt-4 border-t border-white/10">
+          <label for="manualCode" class="block font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2">
+            Manual Ticket Code Entry
+          </label>
+          <form id="manualForm" class="flex flex-col sm:flex-row gap-2.5">
+            <input id="manualCode" type="text" placeholder="IT12-HACK-XXXXXX or IT12-VIS-XXXXXX"
+              class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white font-mono text-sm uppercase placeholder:text-slate-600 focus:outline-none focus:border-brandBlue focus:ring-1 focus:ring-brandBlue/50 transition" />
+            <button type="submit" id="verifyBtn"
+              class="px-6 py-3 rounded-xl bg-gradient-to-r from-brandBlue to-brandPurple hover:opacity-95 disabled:opacity-50 text-white font-bold text-sm transition shadow-lg shadow-brandBlue/20 active:scale-[0.98] shrink-0">
+              Verify Pass
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Recent Scans History -->
+      <section class="rounded-2xl bg-slateDark/80 border border-white/10 p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+          <h2 class="font-mono text-[11px] uppercase tracking-widest text-slate-300">
+            Recent Scans (This Session)
+          </h2>
+          <button type="button" id="clearHistoryBtn"
+            class="font-mono text-[11px] text-slate-500 hover:text-slate-300 transition">
+            Clear Log
+          </button>
+        </div>
+        <ul id="historyList" class="space-y-2 font-mono text-xs text-slate-300 max-h-64 overflow-y-auto pr-1">
+          <li data-empty="1" class="text-slate-500 py-2 text-center">No scans recorded yet.</li>
+        </ul>
+      </section>
+    </div>
 
     <footer class="text-center font-mono text-[10px] text-slate-500 pb-4">
       IT DAY’Z Edition 12 • ENSA Tanger • Internal Gate Operations
@@ -223,6 +245,13 @@
 
   <script>
     const STORAGE_KEY = "it12_staff_key";
+    const authGate = document.getElementById("authGate");
+    const authForm = document.getElementById("authForm");
+    const authFeedback = document.getElementById("authFeedback");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const lockTerminalBtn = document.getElementById("lockTerminalBtn");
+    const scannerTerminal = document.getElementById("scannerTerminal");
+
     const staffKeyInput = document.getElementById("staffKey");
     const manualForm = document.getElementById("manualForm");
     const manualCodeInput = document.getElementById("manualCode");
@@ -232,21 +261,107 @@
     const scanCounter = document.getElementById("scanCounter");
     const cameraStatusText = document.getElementById("cameraStatusText");
 
-    staffKeyInput.value = sessionStorage.getItem(STORAGE_KEY) || "";
-    staffKeyInput.addEventListener("input", () => {
-      sessionStorage.setItem(STORAGE_KEY, staffKeyInput.value.trim());
-    });
-
-    document.getElementById("clearKeyBtn").addEventListener("click", () => {
-      staffKeyInput.value = "";
-      sessionStorage.removeItem(STORAGE_KEY);
-    });
-
     let validCount = 0;
     let isVerifying = false;
     let lastCode = "";
     let lastScanAt = 0;
     let scanner = null;
+    let isUnlocked = false;
+
+    function setAuthFeedback(tone, text) {
+      const styles = {
+        ok: "bg-emerald-950/90 border-emerald-400/70 text-emerald-200",
+        err: "bg-rose-950/90 border-rose-400/70 text-rose-200",
+        info: "bg-sky-950/80 border-sky-400/50 text-sky-200",
+      };
+      authFeedback.className = `rounded-xl p-3.5 border font-mono text-xs ${styles[tone] || styles.err}`;
+      authFeedback.textContent = text;
+      authFeedback.classList.remove("hidden");
+    }
+
+    async function verifyStaffKey(key) {
+      const cleanKey = String(key || "").trim();
+      if (!cleanKey) {
+        return { ok: false, message: "Enter a staff passcode." };
+      }
+
+      try {
+        const res = await fetch("/api/ticket/verify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-staff-key": cleanKey,
+          },
+          body: JSON.stringify({ code: "IT12-AUTH-PROBE" }),
+        });
+
+        if (res.status === 401 || res.status === 403) {
+          return { ok: false, message: "Incorrect staff passcode." };
+        }
+        if (res.ok || res.status === 400 || res.status === 404) {
+          return { ok: true };
+        }
+        return { ok: false, message: `Could not verify passcode (HTTP ${res.status}).` };
+      } catch {
+        return { ok: false, message: "Network error while verifying passcode." };
+      }
+    }
+
+    async function unlockTerminal(key, showSuccessToast = true) {
+      sessionStorage.setItem(STORAGE_KEY, key);
+      isUnlocked = true;
+      authGate.classList.add("hidden");
+      scannerTerminal.classList.remove("hidden");
+      lockTerminalBtn.classList.remove("hidden");
+      if (showSuccessToast) {
+        resultBox.classList.add("hidden");
+      }
+      await startScanner();
+    }
+
+    async function lockTerminal(clearStored = false) {
+      isUnlocked = false;
+      if (clearStored) {
+        sessionStorage.removeItem(STORAGE_KEY);
+        staffKeyInput.value = "";
+      }
+      if (scanner) {
+        try {
+          await scanner.stop();
+        } catch {}
+        try {
+          scanner.clear();
+        } catch {}
+        scanner = null;
+      }
+      scannerTerminal.classList.add("hidden");
+      lockTerminalBtn.classList.add("hidden");
+      authGate.classList.remove("hidden");
+      authFeedback.classList.add("hidden");
+      staffKeyInput.focus();
+    }
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const key = staffKeyInput.value.trim();
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = "Checking Passcode…";
+      setAuthFeedback("info", "Verifying staff passcode with gate API…");
+
+      const check = await verifyStaffKey(key);
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = "Verify Passcode & Open Scanner";
+
+      if (!check.ok) {
+        setAuthFeedback("err", `✕ ${check.message}`);
+        return;
+      }
+
+      setAuthFeedback("ok", "✓ Passcode verified. Opening scanner…");
+      await unlockTerminal(key, true);
+    });
+
+    lockTerminalBtn.addEventListener("click", () => lockTerminal(true));
 
     function extractTicketCode(raw) {
       const text = String(raw || "").trim();
@@ -266,11 +381,7 @@
         warn: "bg-amber-950/90 border-amber-400/70 text-amber-200",
         err: "bg-rose-950/90 border-rose-400/70 text-rose-200",
       };
-      const icons = {
-        ok: "✓",
-        warn: "!",
-        err: "✕",
-      };
+      const icons = { ok: "✓", warn: "!", err: "✕" };
       resultBox.className = `mt-4 rounded-2xl p-4 border font-mono text-sm space-y-1 shadow-lg ${styles[tone] || styles.err}`;
       resultBox.innerHTML = `
         <div class="flex items-center gap-2 text-base font-bold tracking-wide">
@@ -302,15 +413,17 @@
     }
 
     async function verifyTicket(rawInput) {
+      if (!isUnlocked) return;
       const code = extractTicketCode(rawInput);
       if (!code || isVerifying) return;
 
       const now = Date.now();
       if (code === lastCode && now - lastScanAt < 2500) return;
 
-      const staffKey = staffKeyInput.value.trim();
+      const staffKey = (sessionStorage.getItem(STORAGE_KEY) || staffKeyInput.value).trim();
       if (!staffKey) {
-        renderResult("warn", "MISSING STAFF KEY", "Enter TICKET_STAFF_KEY before scanning or verifying.");
+        await lockTerminal(false);
+        setAuthFeedback("err", "✕ Session passcode missing. Please re-enter.");
         return;
       }
 
@@ -332,25 +445,31 @@
 
         const data = await res.json().catch(() => ({}));
 
+        if (res.status === 401 || res.status === 403) {
+          await lockTerminal(true);
+          setAuthFeedback("err", "✕ Staff passcode expired or invalid.");
+          return;
+        }
+
         if (res.ok && data.ok) {
-  validCount += 1;
-  scanCounter.textContent = String(validCount);
-  const teamPart = data.teamName ? ` • Team: ${data.teamName}` : "";
-  const instPart = data.institution ? ` • ${data.institution}` : "";
-  renderResult("ok", `VALID — ${data.ticketId}`, `${data.fullName || "Guest"} • ${data.type || "PASS"}${teamPart}${instPart}`);
-  pushHistory(`VALID ${data.ticketId} (${data.fullName || "Guest"})`, "ok");
-} else if (data.status === "ALREADY_USED") {
-  renderResult(
-    "warn",
-    `ALREADY USED — ${data.ticketId || code}`,
-    `${data.fullName || "Guest"} • Checked in at: ${data.checkedInAt || "earlier"}`
-  );
-  pushHistory(`USED ${data.ticketId || code}`, "warn");
-} else {
-  const reason = data.error || data.message || `HTTP ${res.status}`;
-  renderResult("err", `${data.status || `HTTP ${res.status}`} — ${code}`, reason);
-  pushHistory(`DENIED ${code} (${res.status})`, "err");
-}
+          validCount += 1;
+          scanCounter.textContent = String(validCount);
+          const teamPart = data.teamName ? ` • Team: ${data.teamName}` : "";
+          const instPart = data.institution ? ` • ${data.institution}` : "";
+          renderResult("ok", `VALID — ${data.ticketId}`, `${data.fullName || "Guest"} • ${data.type || "PASS"}${teamPart}${instPart}`);
+          pushHistory(`VALID ${data.ticketId} (${data.fullName || "Guest"})`, "ok");
+        } else if (data.status === "ALREADY_USED") {
+          renderResult(
+            "warn",
+            `ALREADY USED — ${data.ticketId || code}`,
+            `${data.fullName || "Guest"} • Checked in at: ${data.checkedInAt || "earlier"}`
+          );
+          pushHistory(`USED ${data.ticketId || code}`, "warn");
+        } else {
+          const reason = data.error || data.message || `HTTP ${res.status}`;
+          renderResult("err", `${data.status || `HTTP ${res.status}`} — ${code}`, reason);
+          pushHistory(`DENIED ${code} (${res.status})`, "err");
+        }
       } catch {
         renderResult("err", "NETWORK ERROR", "Could not reach /api/ticket/verify.");
         pushHistory(`ERROR ${code}`, "err");
@@ -371,7 +490,7 @@
     });
 
     async function startScanner() {
-      if (!window.Html5Qrcode) return;
+      if (!isUnlocked || !window.Html5Qrcode) return;
 
       cameraStatusText.textContent = "Starting…";
       cameraStatusText.className = "font-mono font-semibold text-sm text-brandBlue-light mt-1";
@@ -398,24 +517,14 @@
       };
 
       try {
-        await scanner.start(
-          { facingMode: "environment" },
-          config,
-          onScanSuccess,
-          () => {}
-        );
+        await scanner.start({ facingMode: "environment" }, config, onScanSuccess, () => {});
         cameraStatusText.textContent = "Active";
         cameraStatusText.className = "font-mono font-semibold text-sm text-emerald-400 mt-1";
-      } catch (err) {
+      } catch {
         const cameras = await Html5Qrcode.getCameras();
         if (cameras && cameras.length > 0) {
           const backCam = cameras.find((c) => /back|rear|environment/i.test(c.label));
-          await scanner.start(
-            (backCam || cameras[0]).id,
-            config,
-            onScanSuccess,
-            () => {}
-          );
+          await scanner.start((backCam || cameras[0]).id, config, onScanSuccess, () => {});
           cameraStatusText.textContent = "Active";
           cameraStatusText.className = "font-mono font-semibold text-sm text-emerald-400 mt-1";
         } else {
@@ -427,7 +536,21 @@
     }
 
     document.getElementById("toggleCameraBtn").addEventListener("click", startScanner);
-    startScanner();
+
+    // On initial load: check saved session key first; if none, stay strictly on the passcode gate
+    (async () => {
+      const savedKey = (sessionStorage.getItem(STORAGE_KEY) || "").trim();
+      if (!savedKey) return;
+      staffKeyInput.value = savedKey;
+      setAuthFeedback("info", "Checking saved staff session…");
+      const check = await verifyStaffKey(savedKey);
+      if (check.ok) {
+        await unlockTerminal(savedKey, false);
+      } else {
+        sessionStorage.removeItem(STORAGE_KEY);
+        setAuthFeedback("err", "✕ Saved passcode is no longer valid. Please re-enter.");
+      }
+    })();
   </script>
 </body>
 </html>
