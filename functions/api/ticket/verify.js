@@ -53,17 +53,25 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ ok: false, status: "BAD_REQUEST", error: "Invalid JSON body." }, 400);
   }
 
+  const action = body.action === "stats" ? "stats" : "verify";
+  const day = String(body.day || "1").trim() === "2" ? "2" : "1";
   const code = String(body.code || "").trim().toUpperCase();
-  if (!code) {
+
+  if (action === "verify" && !code) {
     return jsonResponse({ ok: false, status: "BAD_REQUEST", error: "Missing ticket code." }, 400);
   }
 
   try {
+    const payload =
+      action === "stats"
+        ? { action: "stats", day }
+        : { action: "verify", code, day };
+
     const upstream = await fetch(appsScriptUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       redirect: "follow",
-      body: JSON.stringify({ action: "verify", code }),
+      body: JSON.stringify(payload),
     });
 
     const rawText = await upstream.text();
