@@ -197,24 +197,54 @@
       historyList.innerHTML = `<li data-empty="1" class="text-slate-500">No scans yet.</li>`;
     });
 
-    function startScanner() {
-      if (!window.Html5QrcodeScanner) return;
-      if (scanner) {
-        scanner.clear().catch(() => {});
-      }
-      scanner = new Html5QrcodeScanner(
-        "reader",
-        { fps: 10, qrbox: { width: 230, height: 230 }, rememberLastUsedCamera: true },
-        false
-      );
-      scanner.render(
-        (decodedText) => {
-          manualCodeInput.value = extractTicketCode(decodedText);
-          verifyTicket(decodedText);
-        },
+    async function startScanner() {
+  if (!window.Html5Qrcode) return;
+
+  if (scanner) {
+    try {
+      await scanner.stop();
+    } catch {}
+    try {
+      scanner.clear();
+    } catch {}
+  }
+
+  scanner = new Html5Qrcode("reader");
+
+  const config = {
+    fps: 10,
+    qrbox: { width: 230, height: 230 },
+  };
+
+  const onScanSuccess = (decodedText) => {
+    manualCodeInput.value = extractTicketCode(decodedText);
+    verifyTicket(decodedText);
+  };
+
+  try {
+    // Prefer the rear camera on phones
+    await scanner.start(
+      { facingMode: "environment" },
+      config,
+      onScanSuccess,
+      () => {}
+    );
+  } catch (err) {
+    // Fallback to the first available camera (e.g., PC webcam)
+    const cameras = await Html5Qrcode.getCameras();
+    if (cameras && cameras.length > 0) {
+      const backCam = cameras.find((c) => /back|rear|environment/i.test(c.label));
+      await scanner.start(
+        (backCam || cameras[0]).id,
+        config,
+        onScanSuccess,
         () => {}
       );
+    } else {
+      renderResult("err", "CAMERA ERROR", "No camera found or permission denied.");
     }
+  }
+}
 
     document.getElementById("toggleCameraBtn").addEventListener("click", startScanner);
     startScanner();
