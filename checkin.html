@@ -108,6 +108,10 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="soundToggleBtn" title="Toggle Sound"
+          class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-emerald-300 transition">
+          Sound: ON
+        </button>
         <button type="button" id="lockTerminalBtn"
           class="hidden px-3 py-1.5 rounded-lg bg-white/5 hover:bg-rose-500/15 border border-white/10 hover:border-rose-400/40 text-xs font-mono text-slate-300 hover:text-rose-200 transition">
           Lock
@@ -245,11 +249,16 @@
 
   <script>
     const STORAGE_KEY = "it12_staff_key";
+    const SOUND_STORAGE_KEY = "it12_scanner_sound";
+    const SCAN_COOLDOWN_MS = 1200;
+    const VERIFY_TIMEOUT_MS = 4500;
+
     const authGate = document.getElementById("authGate");
     const authForm = document.getElementById("authForm");
     const authFeedback = document.getElementById("authFeedback");
     const unlockBtn = document.getElementById("unlockBtn");
     const lockTerminalBtn = document.getElementById("lockTerminalBtn");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
     const scannerTerminal = document.getElementById("scannerTerminal");
 
     const staffKeyInput = document.getElementById("staffKey");
@@ -267,6 +276,68 @@
     let lastScanAt = 0;
     let scanner = null;
     let isUnlocked = false;
+    let soundEnabled = localStorage.getItem(SOUND_STORAGE_KEY) !== "0";
+    let audioCtx = null;
+
+    function syncSoundButton() {
+      soundToggleBtn.textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
+      soundToggleBtn.className = soundEnabled
+        ? "px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-emerald-300 transition"
+        : "px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-400 transition";
+    }
+
+    function unlockAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playTone(freq, duration, type, delay = 0, gainPeak = 0.16) {
+      if (!audioCtx || audioCtx.state !== "running") return;
+      const start = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playScanSound(kind) {
+      if (!soundEnabled) return;
+      unlockAudio();
+      if (kind === "valid") {
+        playTone(880, 0.11, "sine", 0, 0.18);
+        playTone(1174.66, 0.18, "triangle", 0.09, 0.2);
+      } else if (kind === "used") {
+        playTone(440, 0.12, "sawtooth", 0, 0.12);
+        playTone(369.99, 0.16, "sawtooth", 0.13, 0.12);
+      } else {
+        playTone(260, 0.16, "square", 0, 0.11);
+        playTone(165, 0.24, "sawtooth", 0.14, 0.12);
+      }
+    }
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem(SOUND_STORAGE_KEY, soundEnabled ? "1" : "0");
+      syncSoundButton();
+      if (soundEnabled) {
+        unlockAudio();
+        playScanSound("valid");
+      }
+    });
+    syncSoundButton();
 
     function setAuthFeedback(tone, text) {
       const styles = {
@@ -285,6 +356,9 @@
         return { ok: false, message: "Enter a staff passcode." };
       }
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), VERIFY_TIMEOUT_MS);
+
       try {
         const res = await fetch("/api/ticket/verify", {
           method: "POST",
@@ -293,6 +367,7 @@
             "x-staff-key": cleanKey,
           },
           body: JSON.stringify({ code: "IT12-AUTH-PROBE" }),
+          signal: controller.signal,
         });
 
         if (res.status === 401 || res.status === 403) {
@@ -302,8 +377,11 @@
           return { ok: true };
         }
         return { ok: false, message: `Could not verify passcode (HTTP ${res.status}).` };
-      } catch {
-        return { ok: false, message: "Network error while verifying passcode." };
+      } catch (err) {
+        const isTimeout = err && err.name === "AbortError";
+        return { ok: false, message: isTimeout ? "Passcode check timed out." : "Network error while verifying passcode." };
+      } finally {
+        clearTimeout(timer);
       }
     }
 
@@ -343,6 +421,7 @@
 
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      unlockAudio();
       const key = staffKeyInput.value.trim();
       unlockBtn.disabled = true;
       unlockBtn.textContent = "Checking Passcode…";
@@ -353,6 +432,7 @@
       unlockBtn.textContent = "Verify Passcode & Open Scanner";
 
       if (!check.ok) {
+        playScanSound("invalid");
         setAuthFeedback("err", `✕ ${check.message}`);
         return;
       }
@@ -418,10 +498,11 @@
       if (!code || isVerifying) return;
 
       const now = Date.now();
-      if (code === lastCode && now - lastScanAt < 2500) return;
+      if (code === lastCode && now - lastScanAt < SCAN_COOLDOWN_MS) return;
 
       const staffKey = (sessionStorage.getItem(STORAGE_KEY) || staffKeyInput.value).trim();
       if (!staffKey) {
+        playScanSound("invalid");
         await lockTerminal(false);
         setAuthFeedback("err", "✕ Session passcode missing. Please re-enter.");
         return;
@@ -433,6 +514,9 @@
       lastCode = code;
       lastScanAt = now;
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), VERIFY_TIMEOUT_MS);
+
       try {
         const res = await fetch("/api/ticket/verify", {
           method: "POST",
@@ -441,17 +525,20 @@
             "x-staff-key": staffKey,
           },
           body: JSON.stringify({ code }),
+          signal: controller.signal,
         });
 
         const data = await res.json().catch(() => ({}));
 
         if (res.status === 401 || res.status === 403) {
+          playScanSound("invalid");
           await lockTerminal(true);
           setAuthFeedback("err", "✕ Staff passcode expired or invalid.");
           return;
         }
 
         if (res.ok && data.ok) {
+          playScanSound("valid");
           validCount += 1;
           scanCounter.textContent = String(validCount);
           const teamPart = data.teamName ? ` • Team: ${data.teamName}` : "";
@@ -459,6 +546,7 @@
           renderResult("ok", `VALID — ${data.ticketId}`, `${data.fullName || "Guest"} • ${data.type || "PASS"}${teamPart}${instPart}`);
           pushHistory(`VALID ${data.ticketId} (${data.fullName || "Guest"})`, "ok");
         } else if (data.status === "ALREADY_USED") {
+          playScanSound("used");
           renderResult(
             "warn",
             `ALREADY USED — ${data.ticketId || code}`,
@@ -466,14 +554,22 @@
           );
           pushHistory(`USED ${data.ticketId || code}`, "warn");
         } else {
+          playScanSound("invalid");
           const reason = data.error || data.message || `HTTP ${res.status}`;
           renderResult("err", `${data.status || `HTTP ${res.status}`} — ${code}`, reason);
           pushHistory(`DENIED ${code} (${res.status})`, "err");
         }
-      } catch {
-        renderResult("err", "NETWORK ERROR", "Could not reach /api/ticket/verify.");
-        pushHistory(`ERROR ${code}`, "err");
+      } catch (err) {
+        playScanSound("invalid");
+        const isTimeout = err && err.name === "AbortError";
+        renderResult(
+          "err",
+          isTimeout ? "TIMEOUT" : "NETWORK ERROR",
+          isTimeout ? "Verification timed out; retry scan." : "Could not reach /api/ticket/verify."
+        );
+        pushHistory(`${isTimeout ? "TIMEOUT" : "ERROR"} ${code}`, "err");
       } finally {
+        clearTimeout(timer);
         isVerifying = false;
         verifyBtn.disabled = false;
         verifyBtn.textContent = "Verify Pass";
@@ -482,6 +578,7 @@
 
     manualForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      unlockAudio();
       verifyTicket(manualCodeInput.value);
     });
 
@@ -507,8 +604,9 @@
       scanner = new Html5Qrcode("reader");
 
       const config = {
-        fps: 10,
-        qrbox: { width: 230, height: 230 },
+        fps: 15,
+        qrbox: { width: 250, height: 250 },
+        disableFlip: false,
       };
 
       const onScanSuccess = (decodedText) => {
