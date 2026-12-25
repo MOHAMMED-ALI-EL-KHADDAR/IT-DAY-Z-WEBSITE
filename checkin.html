@@ -165,28 +165,43 @@
 
     <!-- STEP 2: Scanner Terminal (hidden until passcode is verified) -->
     <div id="scannerTerminal" class="hidden space-y-5">
-      <!-- Status & Metrics Strip -->
-      <div class="grid grid-cols-2 gap-3">
-        <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-4 flex items-center justify-between shadow-lg">
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Checked In</p>
-            <p id="scanCounter" class="font-display font-bold text-2xl sm:text-3xl text-white tabular-nums mt-0.5">0</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+      <!-- 2-Day Attendance Metrics Strip -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-3.5 sm:p-4 shadow-lg">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Day 1</p>
+          <p id="day1Counter" class="font-display font-bold text-2xl sm:text-3xl text-emerald-300 tabular-nums mt-0.5">0</p>
+        </div>
+
+        <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-3.5 sm:p-4 shadow-lg">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Day 2</p>
+          <p id="day2Counter" class="font-display font-bold text-2xl sm:text-3xl text-brandBlue-light tabular-nums mt-0.5">0</p>
+        </div>
+
+        <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-3.5 sm:p-4 shadow-lg">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Unique</p>
+          <p id="uniqueCounter" class="font-display font-bold text-2xl sm:text-3xl text-white tabular-nums mt-0.5">0</p>
+        </div>
+      </div>
+
+      <!-- Active Day Selector + Camera Control -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slateDark/90 border border-white/10 px-4 py-3 shadow-lg">
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-slate-300">Active Day</span>
+          <div class="inline-flex rounded-xl bg-obsidian p-1 border border-white/10 font-mono text-xs">
+            <button type="button" data-day="1" class="day-btn px-3.5 py-1.5 rounded-lg bg-brandBlue text-white font-bold transition">
+              Day 1
+            </button>
+            <button type="button" data-day="2" class="day-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+              Day 2
+            </button>
           </div>
         </div>
 
-        <div class="rounded-2xl bg-slateDark/90 border border-white/10 p-4 flex items-center justify-between shadow-lg">
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Camera</p>
-            <p id="cameraStatusText" class="font-mono font-semibold text-sm text-brandBlue-light mt-1">Starting…</p>
-          </div>
+        <div class="flex items-center gap-2.5">
+          <span id="cameraStatusText" class="font-mono font-semibold text-xs text-brandBlue-light">Starting…</span>
           <button type="button" id="toggleCameraBtn" title="Restart Camera"
-            class="w-10 h-10 rounded-xl bg-brandBlue/15 hover:bg-brandBlue/25 border border-brandBlue/35 flex items-center justify-center text-brandBlue-light transition active:scale-95">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            class="w-9 h-9 rounded-xl bg-brandBlue/15 hover:bg-brandBlue/25 border border-brandBlue/35 flex items-center justify-center text-brandBlue-light transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
             </svg>
           </button>
@@ -199,8 +214,8 @@
 
         <div class="flex items-center justify-between mb-3">
           <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Live QR Viewfinder</span>
-          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">
-            Rear Camera Auto
+          <span id="activeDayBadge" class="font-mono text-[10px] px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+            MODE: DAY 1
           </span>
         </div>
 
@@ -250,6 +265,7 @@
   <script>
     const STORAGE_KEY = "it12_staff_key";
     const SOUND_STORAGE_KEY = "it12_scanner_sound";
+    const DAY_STORAGE_KEY = "it12_active_day";
     const SCAN_COOLDOWN_MS = 1200;
     const VERIFY_TIMEOUT_MS = 4500;
 
@@ -267,17 +283,52 @@
     const verifyBtn = document.getElementById("verifyBtn");
     const resultBox = document.getElementById("resultBox");
     const historyList = document.getElementById("historyList");
-    const scanCounter = document.getElementById("scanCounter");
+    const day1Counter = document.getElementById("day1Counter");
+    const day2Counter = document.getElementById("day2Counter");
+    const uniqueCounter = document.getElementById("uniqueCounter");
+    const activeDayBadge = document.getElementById("activeDayBadge");
     const cameraStatusText = document.getElementById("cameraStatusText");
+    const dayButtons = Array.from(document.querySelectorAll(".day-btn"));
 
-    let validCount = 0;
+    const seenDay1 = new Set();
+    const seenDay2 = new Set();
+    let activeDay = sessionStorage.getItem(DAY_STORAGE_KEY) === "2" ? "2" : "1";
     let isVerifying = false;
-    let lastCode = "";
+    let lastScanKey = "";
     let lastScanAt = 0;
     let scanner = null;
     let isUnlocked = false;
     let soundEnabled = localStorage.getItem(SOUND_STORAGE_KEY) !== "0";
     let audioCtx = null;
+
+    function syncDayButtons() {
+      sessionStorage.setItem(DAY_STORAGE_KEY, activeDay);
+      dayButtons.forEach((btn) => {
+        const isCurrent = btn.dataset.day === activeDay;
+        btn.className = isCurrent
+          ? "day-btn px-3.5 py-1.5 rounded-lg bg-brandBlue text-white font-bold transition"
+          : "day-btn px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
+      });
+      activeDayBadge.textContent = `MODE: DAY ${activeDay}`;
+      activeDayBadge.className = activeDay === "2"
+        ? "font-mono text-[10px] px-2.5 py-0.5 rounded bg-brandBlue/15 border border-brandBlue/30 text-brandBlue-light"
+        : "font-mono text-[10px] px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300";
+    }
+
+    dayButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDay = btn.dataset.day === "2" ? "2" : "1";
+        syncDayButtons();
+      });
+    });
+    syncDayButtons();
+
+    function updateAttendanceCounters() {
+      day1Counter.textContent = String(seenDay1.size);
+      day2Counter.textContent = String(seenDay2.size);
+      const uniqueCount = new Set([...seenDay1, ...seenDay2]).size;
+      uniqueCounter.textContent = String(uniqueCount);
+    }
 
     function syncSoundButton() {
       soundToggleBtn.textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
@@ -366,7 +417,7 @@
             "Content-Type": "application/json",
             "x-staff-key": cleanKey,
           },
-          body: JSON.stringify({ code: "IT12-AUTH-PROBE" }),
+          body: JSON.stringify({ code: "IT12-AUTH-PROBE", day: activeDay }),
           signal: controller.signal,
         });
 
@@ -497,8 +548,9 @@
       const code = extractTicketCode(rawInput);
       if (!code || isVerifying) return;
 
+      const scanKey = `${activeDay}:${code}`;
       const now = Date.now();
-      if (code === lastCode && now - lastScanAt < SCAN_COOLDOWN_MS) return;
+      if (scanKey === lastScanKey && now - lastScanAt < SCAN_COOLDOWN_MS) return;
 
       const staffKey = (sessionStorage.getItem(STORAGE_KEY) || staffKeyInput.value).trim();
       if (!staffKey) {
@@ -511,7 +563,7 @@
       isVerifying = true;
       verifyBtn.disabled = true;
       verifyBtn.textContent = "Checking…";
-      lastCode = code;
+      lastScanKey = scanKey;
       lastScanAt = now;
 
       const controller = new AbortController();
@@ -524,7 +576,7 @@
             "Content-Type": "application/json",
             "x-staff-key": staffKey,
           },
-          body: JSON.stringify({ code }),
+          body: JSON.stringify({ code, day: activeDay }),
           signal: controller.signal,
         });
 
@@ -539,25 +591,37 @@
 
         if (res.ok && data.ok) {
           playScanSound("valid");
-          validCount += 1;
-          scanCounter.textContent = String(validCount);
+          const ticketId = String(data.ticketId || code).toUpperCase();
+          const recordedDay = String(data.day || activeDay) === "2" ? "2" : "1";
+          if (recordedDay === "2") {
+            seenDay2.add(ticketId);
+          } else {
+            seenDay1.add(ticketId);
+          }
+          updateAttendanceCounters();
+
           const teamPart = data.teamName ? ` • Team: ${data.teamName}` : "";
           const instPart = data.institution ? ` • ${data.institution}` : "";
-          renderResult("ok", `VALID — ${data.ticketId}`, `${data.fullName || "Guest"} • ${data.type || "PASS"}${teamPart}${instPart}`);
-          pushHistory(`VALID ${data.ticketId} (${data.fullName || "Guest"})`, "ok");
+          renderResult(
+            "ok",
+            `DAY ${recordedDay} VALID — ${ticketId}`,
+            `${data.fullName || "Guest"} • ${data.type || "PASS"}${teamPart}${instPart}`
+          );
+          pushHistory(`D${recordedDay} VALID ${ticketId} (${data.fullName || "Guest"})`, "ok");
         } else if (data.status === "ALREADY_USED") {
           playScanSound("used");
+          const usedDay = String(data.day || activeDay);
           renderResult(
             "warn",
-            `ALREADY USED — ${data.ticketId || code}`,
+            `DAY ${usedDay} ALREADY USED — ${data.ticketId || code}`,
             `${data.fullName || "Guest"} • Checked in at: ${data.checkedInAt || "earlier"}`
           );
-          pushHistory(`USED ${data.ticketId || code}`, "warn");
+          pushHistory(`D${usedDay} USED ${data.ticketId || code}`, "warn");
         } else {
           playScanSound("invalid");
           const reason = data.error || data.message || `HTTP ${res.status}`;
           renderResult("err", `${data.status || `HTTP ${res.status}`} — ${code}`, reason);
-          pushHistory(`DENIED ${code} (${res.status})`, "err");
+          pushHistory(`D${activeDay} DENIED ${code} (${res.status})`, "err");
         }
       } catch (err) {
         playScanSound("invalid");
@@ -567,7 +631,7 @@
           isTimeout ? "TIMEOUT" : "NETWORK ERROR",
           isTimeout ? "Verification timed out; retry scan." : "Could not reach /api/ticket/verify."
         );
-        pushHistory(`${isTimeout ? "TIMEOUT" : "ERROR"} ${code}`, "err");
+        pushHistory(`D${activeDay} ${isTimeout ? "TIMEOUT" : "ERROR"} ${code}`, "err");
       } finally {
         clearTimeout(timer);
         isVerifying = false;
@@ -590,7 +654,7 @@
       if (!isUnlocked || !window.Html5Qrcode) return;
 
       cameraStatusText.textContent = "Starting…";
-      cameraStatusText.className = "font-mono font-semibold text-sm text-brandBlue-light mt-1";
+      cameraStatusText.className = "font-mono font-semibold text-xs text-brandBlue-light";
 
       if (scanner) {
         try {
@@ -617,17 +681,17 @@
       try {
         await scanner.start({ facingMode: "environment" }, config, onScanSuccess, () => {});
         cameraStatusText.textContent = "Active";
-        cameraStatusText.className = "font-mono font-semibold text-sm text-emerald-400 mt-1";
+        cameraStatusText.className = "font-mono font-semibold text-xs text-emerald-400";
       } catch {
         const cameras = await Html5Qrcode.getCameras();
         if (cameras && cameras.length > 0) {
           const backCam = cameras.find((c) => /back|rear|environment/i.test(c.label));
           await scanner.start((backCam || cameras[0]).id, config, onScanSuccess, () => {});
           cameraStatusText.textContent = "Active";
-          cameraStatusText.className = "font-mono font-semibold text-sm text-emerald-400 mt-1";
+          cameraStatusText.className = "font-mono font-semibold text-xs text-emerald-400";
         } else {
           cameraStatusText.textContent = "Offline";
-          cameraStatusText.className = "font-mono font-semibold text-sm text-rose-400 mt-1";
+          cameraStatusText.className = "font-mono font-semibold text-xs text-rose-400";
           renderResult("err", "CAMERA ERROR", "No camera found or permission denied.");
         }
       }
