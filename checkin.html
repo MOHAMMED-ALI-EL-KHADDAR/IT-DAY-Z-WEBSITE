@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT DAY'Z Edition 12 — Gate Scanner</title>
+  <link rel="icon" type="image/png" href="./PIC/Logoofficitdayz.webp" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <div class="max-w-xl mx-auto px-4 py-6 sm:py-10 space-y-5">
+    <header class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <div class="flex items-center gap-3">
+        <img src="./PIC/Logoofficitdayz.webp" alt="IT DAY'Z 12" class="w-10 h-10 rounded-xl bg-white p-1 object-contain" />
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-sky-400">IT DAY'Z 12 // GATE CHECK-IN</p>
+          <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight">Unified QR Scanner</h1>
+        </div>
+      </div>
+      <a href="/" class="text-xs font-mono text-slate-400 hover:text-white transition">← Site</a>
+    </header>
+
+    <section class="bg-slate-900/90 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label for="staffKey" class="font-mono text-xs uppercase tracking-wider text-slate-400">Staff Passcode</label>
+          <button type="button" id="clearKeyBtn" class="font-mono text-[11px] text-slate-400 hover:text-rose-300">Clear</button>
+        </div>
+        <input id="staffKey" type="password" autocomplete="off" placeholder="Enter TICKET_STAFF_KEY"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-sky-400" />
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="toggleCameraBtn"
+          class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono font-semibold text-white transition">
+          Start / Restart Camera
+        </button>
+        <span id="scanCounter" class="ml-auto font-mono text-xs text-slate-400">Checked in: 0</span>
+      </div>
+
+      <div id="reader" class="rounded-xl overflow-hidden bg-black min-h-[240px]"></div>
+
+      <form id="manualForm" class="flex gap-2 pt-1">
+        <input id="manualCode" type="text" placeholder="IT12-HACK-XXXXXX or IT12-VIS-XXXXXX"
+          class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white font-mono text-sm uppercase focus:outline-none focus:border-sky-400" />
+        <button type="submit" id="verifyBtn"
+          class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-50 text-slate-950 font-bold text-sm transition">
+          Verify
+        </button>
+      </form>
+    </section>
+
+    <section id="resultBox" class="hidden rounded-2xl p-5 border font-mono text-sm space-y-1.5"></section>
+
+    <section class="bg-slate-900/60 border border-white/10 rounded-2xl p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-mono text-xs uppercase tracking-wider text-slate-400">Recent Scans (This Session)</h2>
+        <button type="button" id="clearHistoryBtn" class="font-mono text-[11px] text-slate-500 hover:text-slate-300">Clear</button>
+      </div>
+      <ul id="historyList" class="space-y-1.5 font-mono text-xs text-slate-300">
+        <li class="text-slate-500">No scans yet.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "it12_staff_key";
+    const staffKeyInput = document.getElementById("staffKey");
+    const manualForm = document.getElementById("manualForm");
+    const manualCodeInput = document.getElementById("manualCode");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const resultBox = document.getElementById("resultBox");
+    const historyList = document.getElementById("historyList");
+    const scanCounter = document.getElementById("scanCounter");
+
+    staffKeyInput.value = sessionStorage.getItem(STORAGE_KEY) || "";
+    staffKeyInput.addEventListener("input", () => {
+      sessionStorage.setItem(STORAGE_KEY, staffKeyInput.value.trim());
+    });
+
+    document.getElementById("clearKeyBtn").addEventListener("click", () => {
+      staffKeyInput.value = "";
+      sessionStorage.removeItem(STORAGE_KEY);
+    });
+
+    let validCount = 0;
+    let isVerifying = false;
+    let lastCode = "";
+    let lastScanAt = 0;
+    let scanner = null;
+
+    function extractTicketCode(raw) {
+      const text = String(raw || "").trim();
+      const match = text.match(/IT12-[A-Z0-9]+-[A-Z0-9]+/i);
+      if (match) return match[0].toUpperCase();
+      try {
+        const url = new URL(text);
+        const paramCode = url.searchParams.get("code");
+        if (paramCode) return paramCode.trim().toUpperCase();
+      } catch {}
+      return text.toUpperCase();
+    }
+
+    function renderResult(tone, title, meta) {
+      const styles = {
+        ok: "bg-emerald-950/80 border-emerald-400 text-emerald-200",
+        warn: "bg-amber-950/80 border-amber-400 text-amber-200",
+        err: "bg-rose-950/80 border-rose-400 text-rose-200",
+      };
+      resultBox.className = `rounded-2xl p-5 border font-mono text-sm space-y-1.5 ${styles[tone] || styles.err}`;
+      resultBox.innerHTML = `
+        <div class="text-base font-bold tracking-wide">${title}</div>
+        <div class="text-xs opacity-90">${meta}</div>
+      `;
+      resultBox.classList.remove("hidden");
+    }
+
+    function pushHistory(label, tone) {
+      if (historyList.firstElementChild && historyList.firstElementChild.dataset.empty) {
+        historyList.innerHTML = "";
+      }
+      const color = tone === "ok" ? "text-emerald-300" : tone === "warn" ? "text-amber-300" : "text-rose-300";
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const li = document.createElement("li");
+      li.className = `flex items-center justify-between gap-2 border-b border-white/5 pb-1 ${color}`;
+      li.innerHTML = `<span class="truncate">${label}</span><span class="text-slate-500 shrink-0">${time}</span>`;
+      historyList.prepend(li);
+      while (historyList.children.length > 15) {
+        historyList.removeChild(historyList.lastElementChild);
+      }
+    }
+
+    async function verifyTicket(rawInput) {
+      const code = extractTicketCode(rawInput);
+      if (!code || isVerifying) return;
+
+      const now = Date.now();
+      if (code === lastCode && now - lastScanAt < 2500) return;
+
+      const staffKey = staffKeyInput.value.trim();
+      if (!staffKey) {
+        renderResult("warn", "MISSING STAFF KEY", "Enter TICKET_STAFF_KEY before scanning or verifying.");
+        return;
+      }
+
+      isVerifying = true;
+      verifyBtn.disabled = true;
+      lastCode = code;
+      lastScanAt = now;
+
+      try {
+        const res = await fetch("/api/ticket/verify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-staff-key": staffKey,
+          },
+          body: JSON.stringify({ code }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.ok) {
+          validCount += 1;
+          scanCounter.textContent = `Checked in: ${validCount}`;
+          const teamPart = data.teamName ? ` • Team: ${data.teamName}` : "";
+          const instPart = data.institution ? ` • ${data.institution}` : "";
+          renderResult("ok", `VALID — ${data.ticketId}`, `${data.fullName || "Guest"} • ${data.type || "PASS"}${teamPart}${instPart}`);
+          pushHistory(`VALID ${data.ticketId} (${data.fullName || "Guest"})`, "ok");
+        } else if (data.status === "ALREADY_USED") {
+          renderResult(
+            "warn",
+            `ALREADY USED — ${data.ticketId || code}`,
+            `${data.fullName || "Guest"} • Checked in at: ${data.checkedInAt || "earlier"}`
+          );
+          pushHistory(`USED ${data.ticketId || code}`, "warn");
+        } else {
+          renderResult("err", `${data.status || "DENIED"} — ${code}`, data.error || "Ticket could not be verified.");
+          pushHistory(`DENIED ${code}`, "err");
+        }
+      } catch {
+        renderResult("err", "NETWORK ERROR", "Could not reach /api/ticket/verify.");
+        pushHistory(`ERROR ${code}`, "err");
+      } finally {
+        isVerifying = false;
+        verifyBtn.disabled = false;
+      }
+    }
+
+    manualForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      verifyTicket(manualCodeInput.value);
+    });
+
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      historyList.innerHTML = `<li data-empty="1" class="text-slate-500">No scans yet.</li>`;
+    });
+
+    function startScanner() {
+      if (!window.Html5QrcodeScanner) return;
+      if (scanner) {
+        scanner.clear().catch(() => {});
+      }
+      scanner = new Html5QrcodeScanner(
+        "reader",
+        { fps: 10, qrbox: { width: 230, height: 230 }, rememberLastUsedCamera: true },
+        false
+      );
+      scanner.render(
+        (decodedText) => {
+          manualCodeInput.value = extractTicketCode(decodedText);
+          verifyTicket(decodedText);
+        },
+        () => {}
+      );
+    }
+
+    document.getElementById("toggleCameraBtn").addEventListener("click", startScanner);
+    startScanner();
+  </script>
+</body>
+</html>
