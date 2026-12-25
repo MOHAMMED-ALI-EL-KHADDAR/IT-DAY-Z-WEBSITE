@@ -1135,12 +1135,12 @@
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Other Team Members (Full Names, Emails
-            &amp; Phone Numbers) *</label>
-          <textarea id="hackMembers" rows="4" required
-            placeholder="Member 2: Name - email@domain.com - +212 6 XX XX XX XX&#10;Member 3: Name - email@domain.com - +212 6 XX XX XX XX"
-            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue"></textarea>
+        <div class="space-y-3 pt-1">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-mono uppercase text-slate-300">Other Team Members *</label>
+            <span class="font-mono text-[10px] text-slate-400">Each member receives their own QR pass</span>
+          </div>
+          <div id="hackMembersContainer" class="space-y-3"></div>
         </div>
 
         <div id="hackFormFeedback" class="hidden rounded-xl p-3.5 text-xs font-mono"></div>
@@ -2513,52 +2513,99 @@ document.getElementById("visitorRegForm").addEventListener("submit", async (e) =
         if (e.target.id === "hackathonModal") closeHackathonModal();
       });
 
-      document.getElementById("hackathonRegForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const submitBtn = document.getElementById("hackSubmitBtn");
-        const feedback = document.getElementById("hackFormFeedback");
+      const hackTeamSizeSelect = document.getElementById("hackTeamSize");
+const hackMembersContainer = document.getElementById("hackMembersContainer");
 
-        const payload = {
-          formType: "hackathon",
-          teamName: document.getElementById("hackTeamName").value.trim(),
-          teamSize: document.getElementById("hackTeamSize").value,
-          leaderName: document.getElementById("hackLeaderName").value.trim(),
-          leaderEmail: document.getElementById("hackLeaderEmail").value.trim(),
-          leaderPhone: document.getElementById("hackLeaderPhone").value.trim(),
-          institution: document.getElementById("hackInstitution").value.trim(),
-          members: document.getElementById("hackMembers").value.trim(),
-        };
+function renderHackMemberFields() {
+  if (!hackTeamSizeSelect || !hackMembersContainer) return;
+  const totalMembers = parseInt(hackTeamSizeSelect.value, 10) || 2;
+  const extraCount = Math.max(0, totalMembers - 1);
 
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<span>Sending...</span>`;
-        feedback.classList.add("hidden");
+  hackMembersContainer.innerHTML = Array.from({ length: extraCount }, (_, i) => {
+    const num = i + 2;
+    return `
+      <div class="p-3.5 rounded-2xl bg-obsidian/70 border border-white/10 space-y-2.5">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-brandBlue block">Member ${num}</span>
+        <div class="grid sm:grid-cols-3 gap-2.5">
+          <input type="text" data-member-name="${num}" required placeholder="Full name"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
+          <input type="email" data-member-email="${num}" required placeholder="email@domain.com"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
+          <input type="tel" data-member-phone="${num}" required placeholder="+212 6 XX XX XX XX"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-brandBlue" />
+        </div>
+      </div>`;
+  }).join("");
+}
 
-        try {
-          await fetch(SITE_CONFIG.appsScriptUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload),
-          });
+hackTeamSizeSelect.addEventListener("change", renderHackMemberFields);
+renderHackMemberFields();
 
-          feedback.className = "rounded-xl p-3.5 text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-          feedback.textContent = "✓ Registration received! Individual QR passes are being sent to all the team members.";
-          feedback.classList.remove("hidden");
-          e.target.reset();
+document.getElementById("hackathonRegForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const submitBtn = document.getElementById("hackSubmitBtn");
+  const feedback = document.getElementById("hackFormFeedback");
 
-          setTimeout(() => {
-            closeHackathonModal();
-            feedback.classList.add("hidden");
-          }, 2200);
-        } catch (err) {
-          feedback.className = "rounded-xl p-3.5 text-xs font-mono bg-red-500/15 text-red-300 border border-red-500/30";
-          feedback.textContent = "✕ Network error while submitting. Please check your connection and try again.";
-          feedback.classList.remove("hidden");
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = `<span>Submit Team Registration</span>`;
-        }
-      });
+  const memberCards = Array.from(hackMembersContainer.querySelectorAll("[data-member-name]"));
+  const membersList = memberCards.map((nameInput) => {
+    const num = nameInput.dataset.memberName;
+    const emailInput = hackMembersContainer.querySelector(`[data-member-email="${num}"]`);
+    const phoneInput = hackMembersContainer.querySelector(`[data-member-phone="${num}"]`);
+    return {
+      name: nameInput.value.trim(),
+      email: emailInput ? emailInput.value.trim() : "",
+      phone: phoneInput ? phoneInput.value.trim() : "",
+    };
+  });
+
+  // Backward-compatible formatted string for existing Apps Script parsers
+  const membersText = membersList
+    .map((m, idx) => `Member ${idx + 2}: ${m.name} - ${m.email} - ${m.phone}`)
+    .join("\n");
+
+  const payload = {
+    formType: "hackathon",
+    teamName: document.getElementById("hackTeamName").value.trim(),
+    teamSize: hackTeamSizeSelect.value,
+    leaderName: document.getElementById("hackLeaderName").value.trim(),
+    leaderEmail: document.getElementById("hackLeaderEmail").value.trim(),
+    leaderPhone: document.getElementById("hackLeaderPhone").value.trim(),
+    institution: document.getElementById("hackInstitution").value.trim(),
+    members: membersText,
+    membersList,
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = `<span>Sending...</span>`;
+  feedback.classList.add("hidden");
+
+  try {
+    await fetch(SITE_CONFIG.appsScriptUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+    });
+
+    feedback.className = "rounded-xl p-3.5 text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+    feedback.textContent = "✓ Registration received! Individual QR passes are being sent to all team members.";
+    feedback.classList.remove("hidden");
+    e.target.reset();
+    renderHackMemberFields();
+
+    setTimeout(() => {
+      closeHackathonModal();
+      feedback.classList.add("hidden");
+    }, 2200);
+  } catch (err) {
+    feedback.className = "rounded-xl p-3.5 text-xs font-mono bg-red-500/15 text-red-300 border border-red-500/30";
+    feedback.textContent = "✕ Network error while submitting. Please check your connection and try again.";
+    feedback.classList.remove("hidden");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = `<span>Submit Team Registration</span>`;
+  }
+});
 
       document.getElementById("contactForm").addEventListener("submit", async (e) => {
         e.preventDefault();
